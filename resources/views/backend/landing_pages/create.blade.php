@@ -18,6 +18,8 @@
                 <form action="{{ route('landing_pages.store') }}" method="POST">
                     @csrf
 
+                    @include('backend.landing_pages._template_picker')
+
                     <div class="form-group row">
                         <label class="col-sm-3 control-label" for="product_id">{{ translate('Select Product') }} <span class="text-danger fs-12">*</span></label>
                         <div class="col-sm-9">
@@ -48,7 +50,7 @@
                     <div class="form-group row">
                         <label class="col-sm-3 control-label" for="title">{{ translate('Campaign Title') }}</label>
                         <div class="col-sm-9">
-                            <input type="text" id="title" name="title" class="form-control" placeholder="{{ translate('Landing Page Title') }}">
+                            <input type="text" id="title" name="title" class="form-control" value="{{ old('title') }}" placeholder="{{ translate('Landing Page Title (e.g. সারাদিনের আরামের জন্য WISEMAN প্রিমিয়াম বক্সার)') }}">
                         </div>
                     </div>
 
@@ -56,7 +58,7 @@
                         <label class="col-sm-3 control-label" for="discount">{{ translate('Discount Percentage') }} <span class="text-danger fs-12">*</span></label>
                         <div class="col-sm-9">
                             <div class="input-group">
-                                <input type="number" id="discount" name="discount" class="form-control" min="0" max="100" step="0.01" placeholder="{{ translate('e.g. 20') }}" required>
+                                <input type="number" id="discount" name="discount" class="form-control" min="0" max="100" step="0.01" value="{{ old('discount', 0) }}" placeholder="{{ translate('e.g. 20') }}" required>
                                 <div class="input-group-append">
                                     <span class="input-group-text">%</span>
                                 </div>
@@ -73,28 +75,32 @@
                         </div>
                     </div>
 
-                    <div class="form-group row">
-                        <label class="col-sm-3 control-label" for="header_text">{{ translate('Header Text') }}</label>
-                        <div class="col-sm-9">
-                            <textarea id="header_text" name="header_text" rows="3" class="form-control" placeholder="{{ translate('Text shown at the top of the landing page') }}"></textarea>
+                    <div id="classic-fields-wrap">
+                        <div class="form-group row">
+                            <label class="col-sm-3 control-label" for="header_text">{{ translate('Header Text') }}</label>
+                            <div class="col-sm-9">
+                                <textarea id="header_text" name="header_text" rows="3" class="form-control" placeholder="{{ translate('Text shown at the top of the landing page') }}">{{ old('header_text') }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-3 control-label" for="description">{{ translate('Description') }}</label>
+                            <div class="col-sm-9">
+                                <textarea id="description" name="description" rows="5" class="form-control" placeholder="{{ translate('Write about the product / offer here') }}">{{ old('description') }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-3 control-label" for="footer_text">{{ translate('Footer Text') }}</label>
+                            <div class="col-sm-9">
+                                <textarea id="footer_text" name="footer_text" rows="3" class="form-control" placeholder="{{ translate('Text shown at the bottom of the landing page') }}">{{ old('footer_text') }}</textarea>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="form-group row">
-                        <label class="col-sm-3 control-label" for="description">{{ translate('Description') }}</label>
-                        <div class="col-sm-9">
-                            <textarea id="description" name="description" rows="5" class="form-control" placeholder="{{ translate('Write about the product / offer here') }}"></textarea>
-                        </div>
-                    </div>
+                    @include('backend.landing_pages._editorial_fields')
 
-                    <div class="form-group row">
-                        <label class="col-sm-3 control-label" for="footer_text">{{ translate('Footer Text') }}</label>
-                        <div class="col-sm-9">
-                            <textarea id="footer_text" name="footer_text" rows="3" class="form-control" placeholder="{{ translate('Text shown at the bottom of the landing page') }}"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="form-group mb-0 text-right">
+                    <div class="form-group mb-0 text-right mt-3">
                         <button type="submit" class="btn btn-primary">{{ translate('Save') }}</button>
                     </div>
                 </form>
@@ -106,31 +112,5 @@
 @endsection
 
 @section('script')
-<script type="text/javascript">
-    $(document).ready(function(){
-        function refresh_preview(){
-            var opt = $('#product_id option:selected');
-            var img = opt.data('img');
-            var price = parseFloat(opt.data('price'));
-            if(img){
-                $('#product_preview').removeClass('d-none');
-                $('#preview_img').attr('src', img);
-            }
-            if(!isNaN(price)){
-                $('#preview_price').text('Price: ৳' + price.toFixed(2));
-            }
-            var discount = parseFloat($('#discount').val());
-            if(!isNaN(price) && !isNaN(discount) && discount >= 0 && discount <= 100){
-                var after = price - (price * discount / 100);
-                $('#discount_preview').text('After ' + discount + '% discount: ৳' + after.toFixed(2));
-            }
-            else{
-                $('#discount_preview').text('');
-            }
-        }
-        $('#product_id').on('change', refresh_preview);
-        $('#discount').on('input', refresh_preview);
-        $('#product_id').trigger('change');
-    });
-</script>
+@include('backend.landing_pages._form_scripts')
 @endsection

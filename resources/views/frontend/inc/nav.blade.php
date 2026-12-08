@@ -1,26 +1,38 @@
-<div class="topbar-delivery position-relative text-white font-weight-500 py-2" id="topbarDelivery" style="background:#2a0f45;font-size:12px;letter-spacing:.3px;font-family:'Inter',system-ui,sans-serif;padding-left:36px;padding-right:36px;text-align:center;">
+<div class="topbar-delivery position-relative text-white font-weight-500 py-2" id="topbarDelivery" style="background:#2a0f45;font-size:12px;letter-spacing:.3px;font-family:'Inter',system-ui,sans-serif;padding-left:36px;padding-right:40px;text-align:center;z-index:1036;">
     <div class="topbar-delivery-content d-inline-block">
         <span>Delivery all over Bangladesh</span> <span class="d-inline-block px-1">·</span> <span>Cash on Delivery</span> <span class="d-inline-block px-1">·</span> <span>Easy Exchange</span>
     </div>
-    <button type="button" class="topbar-delivery-close" onclick="closeTopbarDelivery()" aria-label="Close" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#ffffff;opacity:0.85;cursor:pointer;padding:4px 8px;font-size:16px;line-height:1;display:flex;align-items:center;">
+    <button type="button" class="topbar-delivery-close" id="topbarDeliveryClose" onclick="closeTopbarDelivery(event)" aria-label="Close">
         <i class="las la-times"></i>
     </button>
 </div>
 <script>
-    function closeTopbarDelivery() {
+    function closeTopbarDelivery(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
         var el = document.getElementById('topbarDelivery');
         if (el) {
-            el.style.display = 'none';
-            try { sessionStorage.setItem('topbar_delivery_closed', '1'); } catch(e) {}
+            el.classList.add('is-closed');
+            el.style.setProperty('display', 'none', 'important');
+            try { sessionStorage.setItem('topbar_delivery_closed', '1'); } catch(err) {}
         }
     }
     (function(){
+        var el = document.getElementById('topbarDelivery');
         try {
-            if (sessionStorage.getItem('topbar_delivery_closed') === '1') {
-                var el = document.getElementById('topbarDelivery');
-                if (el) el.style.display = 'none';
+            if (sessionStorage.getItem('topbar_delivery_closed') === '1' && el) {
+                el.classList.add('is-closed');
+                el.style.setProperty('display', 'none', 'important');
             }
-        } catch(e) {}
+        } catch(err) {}
+        var btn = document.getElementById('topbarDeliveryClose');
+        if (btn) {
+            btn.addEventListener('touchend', function(e) {
+                closeTopbarDelivery(e);
+            }, { passive: false });
+        }
     })();
 </script>
 

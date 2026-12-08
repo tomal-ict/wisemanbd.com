@@ -25,6 +25,7 @@
                 <tr>
                     <th data-breakpoints="lg">#</th>
                     <th>{{ translate('Product') }}</th>
+                    <th>{{ translate('Template') }}</th>
                     <th data-breakpoints="lg">{{ translate('Title') }}</th>
                     <th>{{ translate('Discount') }}</th>
                     <th data-breakpoints="lg">{{ translate('Start Date') }}</th>
@@ -45,6 +46,13 @@
                                 </div>
                             @else
                                 <span class="text-muted">{{ translate('Product deleted') }}</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if(($landing_page->template ?? 'classic') === 'editorial')
+                                <span class="badge badge-inline badge-soft-primary">{{ translate('Design 2 (Premium PDF)') }}</span>
+                            @else
+                                <span class="badge badge-inline badge-soft-success">{{ translate('Design 1 (Classic)') }}</span>
                             @endif
                         </td>
                         <td>{{ $landing_page->title }}</td>

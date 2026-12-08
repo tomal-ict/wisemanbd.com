@@ -593,6 +593,23 @@ if (!function_exists('uploaded_asset')) {
     }
 }
 
+if (!function_exists('get_favicon_url')) {
+    function get_favicon_url()
+    {
+        $icon_id = get_setting('site_icon');
+        if ($icon_id != null) {
+            $upload = \App\Models\Upload::find($icon_id);
+            if ($upload && !empty($upload->file_name) && (!empty($upload->external_link) || file_exists(public_path($upload->file_name)))) {
+                $url = uploaded_asset($icon_id);
+                if (!empty($url)) {
+                    return $url . (strpos($url, '?') === false ? '?v=20261208' : '&v=20261208');
+                }
+            }
+        }
+        return static_asset('assets/img/wiseman/favicon.png') . '?v=20261208';
+    }
+}
+
 if (!function_exists('my_asset')) {
     /**
      * Generate an asset path for the application.

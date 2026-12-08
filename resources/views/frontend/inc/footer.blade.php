@@ -201,6 +201,12 @@
     flex-wrap: wrap;
     gap: 12px;
 }
+.wiseman-footer .copy-bottom a,
+.wiseman-footer .copy-bottom a:hover,
+.wiseman-footer .copy-bottom a:focus {
+    color: #fff;
+    text-decoration: none !important;
+}
 
 @media (max-width: 820px) {
     .wiseman-footer .fgrid {
@@ -256,19 +262,26 @@
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
                             </a>
                         @endif
-                        @if(get_setting('youtube_link') != null)
-                            <a href="{{ get_setting('youtube_link') }}" target="_blank" rel="noopener" aria-label="YouTube">
-                                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
-                            </a>
-                        @endif
-                        @if(get_setting('twitter_link') != null)
-                            <a href="{{ get_setting('twitter_link') }}" target="_blank" rel="noopener" aria-label="Twitter">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-                            </a>
-                        @endif
-                        @if(get_setting('linkedin_link') != null)
-                            <a href="{{ get_setting('linkedin_link') }}" target="_blank" rel="noopener" aria-label="LinkedIn">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                        @php
+                            $footer_wa_raw = trim((string) (get_setting('whatsapp_link') ?: get_setting('chatbot_whatsapp_number') ?: get_setting('contact_phone', '+8801811762186')));
+                            $footer_wa_url = null;
+                            if ($footer_wa_raw !== '') {
+                                if (\Illuminate\Support\Str::startsWith($footer_wa_raw, ['http://', 'https://'])) {
+                                    $footer_wa_url = $footer_wa_raw;
+                                } else {
+                                    $footer_wa_digits = preg_replace('/[^0-9]/', '', $footer_wa_raw);
+                                    if (strlen($footer_wa_digits) === 11 && strpos($footer_wa_digits, '01') === 0) {
+                                        $footer_wa_digits = '88' . $footer_wa_digits;
+                                    }
+                                    if ($footer_wa_digits !== '') {
+                                        $footer_wa_url = 'https://wa.me/' . $footer_wa_digits;
+                                    }
+                                }
+                            }
+                        @endphp
+                        @if($footer_wa_url != null)
+                            <a href="{{ $footer_wa_url }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></svg>
                             </a>
                         @endif
                     </div>
@@ -369,9 +382,27 @@
         <div class="wrap acin">
             <div class="pay">
                 <span>WE ACCEPT</span>
-                @if(get_setting('payment_method_images') != null)
-                    @foreach (explode(',', get_setting('payment_method_images')) as $key => $element)
-                        <img src="{{ uploaded_asset($element) }}" alt="Payment method">
+                @php
+                    $valid_payment_images = [];
+                    if (get_setting('payment_method_images') != null) {
+                        foreach (explode(',', get_setting('payment_method_images')) as $pm_id) {
+                            $pm_id = trim($pm_id);
+                            if ($pm_id === '') {
+                                continue;
+                            }
+                            $pm_upload = \App\Models\Upload::find($pm_id);
+                            if ($pm_upload && !empty($pm_upload->file_name) && (!empty($pm_upload->external_link) || file_exists(public_path($pm_upload->file_name)))) {
+                                $pm_url = uploaded_asset($pm_id);
+                                if (!empty($pm_url)) {
+                                    $valid_payment_images[] = $pm_url;
+                                }
+                            }
+                        }
+                    }
+                @endphp
+                @if(!empty($valid_payment_images))
+                    @foreach ($valid_payment_images as $pm_img_url)
+                        <img src="{{ $pm_img_url }}" alt="Payment method" onerror="this.style.display='none'">
                     @endforeach
                 @else
                     <img src="{{ static_asset('assets/img/wiseman/bkash.png') }}" alt="bKash">
@@ -399,13 +430,13 @@
                 @endif
             </div>
             <div class="text-right">
-                <span>Website Designed By: <a href="https://tomal-ict.com" target="_blank" rel="noopener" style="color: #fff; text-decoration: underline; font-weight: 600;">Tomal Krishna Howlader</a></span>
+                <span>Website Designed By: <a href="https://tomal-ict.com" target="_blank" rel="noopener" style="color: #fff; text-decoration: none !important; font-weight: 600;">Tomal Krishna Howlader</a></span>
             </div>
         </div>
     </div>
 </div>
 
-<div class="aiz-mobile-bottom-nav d-xl-none fixed-bottom bg-white shadow-lg border-top rounded-top" style="box-shadow: 0px -1px 10px rgb(0 0 0 / 15%)!important; max-width: 100vw; overflow: hidden;">
+<div class="aiz-mobile-bottom-nav d-xl-none fixed-bottom bg-white shadow-lg border-top rounded-top" style="box-shadow: 0px -1px 10px rgb(0 0 0 / 15%)!important; max-width: 100vw; overflow: visible !important;">
     <div class="row align-items-center gutters-5 mx-0">
         <div class="col">
             <a href="{{ route('home') }}" class="text-reset d-block text-center pb-2 pt-3">

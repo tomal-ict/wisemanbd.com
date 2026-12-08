@@ -9,6 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Favicon -->
+    <link rel="icon" href="{{ get_favicon_url() }}">
+    <link rel="shortcut icon" href="{{ get_favicon_url() }}">
+    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261208">
   	<title>{{ config('app.name', 'eCommerce') }}</title>
 
     <!-- google font -->

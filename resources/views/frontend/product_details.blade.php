@@ -408,9 +408,10 @@
                                         display: flex !important;
                                         flex-direction: row !important;
                                         align-items: center !important;
-                                        gap: 12px !important;
+                                        gap: 10px !important;
                                         flex-wrap: wrap !important;
-                                        margin-top: 15px !important;
+                                        margin-top: 10px !important;
+                                        padding-top: 0 !important;
                                     }
                                     .product-detail-reference .product-quantity-row {
                                         flex-shrink: 0 !important;
@@ -480,6 +481,8 @@
                                             flex-direction: column !important;
                                             align-items: stretch !important;
                                             gap: 10px !important;
+                                            margin-top: 8px !important;
+                                            padding-top: 0 !important;
                                         }
                                         .product-detail-reference .product-quantity-row {
                                             width: 100% !important;
@@ -489,8 +492,10 @@
                                             max-width: 180px !important;
                                         }
                                         .product-detail-reference .product-action-row {
+                                            flex: 0 0 auto !important;
+                                            height: auto !important;
                                             width: 100% !important;
-                                            margin-top: 4px !important;
+                                            margin-top: 0 !important;
                                         }
                                     }
                                 </style>
@@ -705,7 +710,9 @@
                             @if($detailedProduct->pdf != null)
                                 <a href="#tab_default_3" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset"><i class="las la-download mr-1"></i>{{ translate('Downloads')}}</a>
                             @endif
+                            @if(false) {{-- Temporarily hidden --}}
                                 <a href="#tab_default_4" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset"><i class="las la-comments mr-1"></i>{{ translate('Reviews')}}</a>
+                            @endif
                         </div>
 
                         <div class="tab-content pt-0">
@@ -735,6 +742,7 @@
                                     <a href="{{ uploaded_asset($detailedProduct->pdf) }}" class="btn btn-primary">{{  translate('Download') }}</a>
                                 </div>
                             </div>
+                            @if(false) {{-- Temporarily hidden --}}
                             <div class="tab-pane fade" id="tab_default_4">
                                 <div class="p-4">
                                     <ul class="list-group list-group-flush">
@@ -858,6 +866,7 @@
                                     @endif
                                 </div>
                             </div>
+                            @endif
 
                         </div>
                     </div>

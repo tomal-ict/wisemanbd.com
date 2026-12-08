@@ -45,7 +45,9 @@
     @endif
 <meta name="facebook-domain-verification" content="fyxav3lhjmr6gjtzvyu9o0r4utfakz" />
     <!-- Favicon -->
-    <link rel="icon" href="{{ uploaded_asset(get_setting('site_icon')) }}">
+    <link rel="icon" href="{{ get_favicon_url() }}">
+    <link rel="shortcut icon" href="{{ get_favicon_url() }}">
+    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261208">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&display=swap" rel="stylesheet">
@@ -59,7 +61,7 @@
     <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261124_02') }}">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261208_01') }}">
     @if (addon_is_activated('otp_system'))
         <link rel="stylesheet" href="{{ static_asset('assets/css/intlTelInput.min.css') }}">
     @endif
@@ -241,7 +243,7 @@
     @if (addon_is_activated('otp_system'))
         <script src="{{ static_asset('assets/js/intlTelInput.js') }}"></script>
     @endif
-    <script src="{{ static_asset('assets/js/aiz-core.js') }}"></script>
+    <script src="{{ static_asset('assets/js/aiz-core.js?v=20261208_01') }}"></script>
     
     
     

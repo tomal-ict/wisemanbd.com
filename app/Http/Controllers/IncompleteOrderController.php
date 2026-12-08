@@ -186,15 +186,17 @@ class IncompleteOrderController extends Controller
             $order_detail->shipping_type = $incomplete_order->city;
             $order_detail->shipping_cost = 0;
             $order_city = strtolower($incomplete_order->city);
-            if ($order_city == 'in dhaka city') {
-                $order_detail->shipping_cost = 60 / $total_products;
-                $shipping += 60 / $total_products;
-            } elseif ($order_city == 'sub city of dhaka') {
-                $order_detail->shipping_cost = 100 / $total_products;
-                $shipping += 100 / $total_products;
-            } elseif ($order_city == 'out of dhaka city') {
-                $order_detail->shipping_cost = 120 / $total_products;
-                $shipping += 120 / $total_products;
+            if (empty($p['free_shipping'])) {
+                if ($order_city == 'in dhaka city') {
+                    $order_detail->shipping_cost = 60 / $total_products;
+                    $shipping += 60 / $total_products;
+                } elseif ($order_city == 'sub city of dhaka') {
+                    $order_detail->shipping_cost = 100 / $total_products;
+                    $shipping += 100 / $total_products;
+                } elseif ($order_city == 'out of dhaka city') {
+                    $order_detail->shipping_cost = 120 / $total_products;
+                    $shipping += 120 / $total_products;
+                }
             }
             $order_detail->quantity = $p['qty'];
             $order_detail->delivery_status = 'confirmed';

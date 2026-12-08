@@ -1602,7 +1602,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-top: 8px;
+    padding-top: 0;
 }
 
 .product-detail-reference .product-quantity-row {
@@ -1704,7 +1704,7 @@ body {
 }
 
 .product-detail-reference .product-service-note {
-    margin-top: 18px;
+    margin-top: 14px;
     padding: 14px 16px;
     border: 1px solid #dedede;
     border-radius: 7px;
@@ -1803,6 +1803,12 @@ body {
 
     .product-detail-reference .product-action-row {
         grid-template-columns: 1fr;
+        flex: 0 0 auto !important;
+        height: auto !important;
+    }
+
+    .product-detail-reference .product-service-note {
+        margin-top: 12px;
     }
 }
 
@@ -2031,7 +2037,7 @@ body {
     flex-direction: row;
     gap: 12px;
     align-items: center;
-    padding-top: 8px;
+    padding-top: 0;
 }
 
 .product-detail-reference .product-quantity-stepper {
@@ -2508,7 +2514,7 @@ header,
     .topbar-delivery {
         font-size: 11px !important;
         padding-left: 12px !important;
-        padding-right: 32px !important;
+        padding-right: 40px !important;
     }
 
     .topbar-delivery .topbar-delivery-content {
@@ -2548,4 +2554,52 @@ header,
     .product-detail-reference .product-action-row {
         grid-template-columns: 1fr !important;
     }
+}
+
+.aiz-mobile-bottom-nav {
+    overflow: visible !important;
+}
+
+@media (max-width: 991.98px) {
+    .front-header-search:not(.active) {
+        pointer-events: none !important;
+        visibility: hidden !important;
+    }
+
+    .front-header-search.active {
+        pointer-events: auto !important;
+        visibility: visible !important;
+    }
+}
+
+.topbar-delivery {
+    position: relative;
+    z-index: 1036;
+}
+
+.topbar-delivery.is-closed {
+    display: none !important;
+}
+
+.topbar-delivery .topbar-delivery-close {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    opacity: 0.9;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }

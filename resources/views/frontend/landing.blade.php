@@ -21,7 +21,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $campaign_title }}</title>
-    <link rel="icon" href="{{ uploaded_asset(get_setting('site_icon')) }}">
+    <link rel="icon" href="{{ get_favicon_url() }}">
+    <link rel="shortcut icon" href="{{ get_favicon_url() }}">
+    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261208">
     <style>
         @font-face {
             font-family: 'Hind Siliguri';

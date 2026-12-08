@@ -321,13 +321,6 @@
                         </div>
                         <div class="input-group form-group">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="lab la-twitter"></i></span>
-                            </div>
-                            <input type="hidden" name="types[]" value="twitter_link">
-                            <input type="text" class="form-control" placeholder="http://" name="twitter_link" value="{{ get_setting('twitter_link')}}">
-                        </div>
-                        <div class="input-group form-group">
-                            <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="lab la-instagram"></i></span>
                             </div>
                             <input type="hidden" name="types[]" value="instagram_link">
@@ -335,17 +328,10 @@
                         </div>
                         <div class="input-group form-group">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="lab la-youtube"></i></span>
+                                <span class="input-group-text"><i class="lab la-whatsapp"></i></span>
                             </div>
-                            <input type="hidden" name="types[]" value="youtube_link">
-                            <input type="text" class="form-control" placeholder="http://" name="youtube_link" value="{{ get_setting('youtube_link')}}">
-                        </div>
-                        <div class="input-group form-group">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="lab la-linkedin-in"></i></span>
-                            </div>
-                            <input type="hidden" name="types[]" value="linkedin_link">
-                            <input type="text" class="form-control" placeholder="http://" name="linkedin_link" value="{{ get_setting('linkedin_link')}}">
+                            <input type="hidden" name="types[]" value="whatsapp_link">
+                            <input type="text" class="form-control" placeholder="https://wa.me/8801XXXXXXXXX or phone number" name="whatsapp_link" value="{{ get_setting('whatsapp_link') }}">
                         </div>
                     </div>
                   </div>

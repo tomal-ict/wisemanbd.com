@@ -1387,29 +1387,28 @@ $.fn.toggleAttr = function (attr, attr1, attr2) {
         },
         jsSocials: function(){
             if($('.aiz-share')[0]){
+                var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
                 $('.aiz-share').jsSocials({
                     showLabel: false,
                     showCount: false,
                     shares: [
                         {
-                            share: "email",
-                            logo: "lar la-envelope"
-                        },
-                        {
-                            share: "twitter",
-                            logo: "lab la-twitter"
-                        },
-                        {
                             share: "facebook",
                             logo: "lab la-facebook-f"
                         },
                         {
-                            share: "linkedin",
-                            logo: "lab la-linkedin-in"
+                            share: "messenger",
+                            logo: "lab la-facebook-messenger",
+                            shareUrl: isMobile
+                                ? "fb-messenger://share?link={url}"
+                                : "https://www.facebook.com/dialog/send?app_id=4979933988710837&link={url}&redirect_uri={url}",
+                            shareIn: isMobile ? "self" : "blank"
                         },
                         {
                             share: "whatsapp",
-                            logo: "lab la-whatsapp"
+                            logo: "lab la-whatsapp",
+                            shareUrl: "https://api.whatsapp.com/send?text={url} {text}",
+                            shareIn: "blank"
                         }
                     ]
                 });

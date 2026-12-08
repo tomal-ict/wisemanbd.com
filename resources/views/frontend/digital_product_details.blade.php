@@ -429,7 +429,9 @@
                             @if($detailedProduct->pdf != null)
                                 <a href="#tab_default_3" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset">{{ translate('Downloads')}}</a>
                             @endif
+                            @if(false) {{-- Temporarily hidden --}}
                             <a href="#tab_default_4" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset">{{ translate('Reviews')}}</a>
+                            @endif
                         </div>
 
                         <div class="tab-content pt-0">
@@ -460,6 +462,7 @@
                                     <a href="{{ uploaded_asset($detailedProduct->pdf) }}"  class="btn btn-primary">{{  translate('Download') }}</a>
                                 </div>
                             </div>
+                            @if(false) {{-- Temporarily hidden --}}
                             <div class="tab-pane" id="tab_default_4">
                                 <div class="p-4">
                                     <ul class="list-group list-group-flush">
@@ -584,6 +587,7 @@
                                     @endif
                                 </div>
                             </div>
+                            @endif
                         </div>
                     </div>
                     <div class="bg-white rounded shadow-sm">

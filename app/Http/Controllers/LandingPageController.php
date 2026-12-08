@@ -5,26 +5,32 @@ namespace App\Http\Controllers;
 use App\Models\IncompleteOrder;
 use App\Models\LandingPage;
 use App\Models\Product;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class LandingPageController extends Controller
 {
     public function index()
     {
+        $this->ensureTemplateColumns();
         $landing_pages = LandingPage::orderBy('created_at', 'desc')->paginate(10);
         return view('backend.landing_pages.index', compact('landing_pages'));
     }
 
     public function create()
     {
+        $this->ensureTemplateColumns();
         $products = Product::where('published', 1)->orderBy('created_at', 'desc')->get();
         return view('backend.landing_pages.create', compact('products'));
     }
 
     public function store(Request $request)
     {
+        $this->ensureTemplateColumns();
         $request->validate([
             'product_id' => 'required|exists:products,id',
+            'template'   => 'nullable|in:classic,editorial',
             'discount'   => 'required|numeric|min:0|max:100',
             'date_range' => 'required',
         ]);
@@ -35,16 +41,22 @@ class LandingPageController extends Controller
             return back()->withInput()->withErrors(['date_range' => $e->getMessage()]);
         }
 
+        $template = in_array($request->input('template'), ['classic', 'editorial'], true)
+            ? $request->input('template')
+            : 'classic';
+
         LandingPage::create([
-            'product_id'  => $request->product_id,
-            'title'       => $request->title,
-            'discount'    => $request->discount,
-            'start_date'  => $start_date,
-            'end_date'    => $end_date,
-            'header_text' => $request->header_text,
-            'footer_text' => $request->footer_text,
-            'description' => $request->description,
-            'status'      => 1,
+            'product_id'    => $request->product_id,
+            'template'      => $template,
+            'title'         => $request->title,
+            'discount'      => $request->discount,
+            'start_date'    => $start_date,
+            'end_date'      => $end_date,
+            'header_text'   => $request->header_text,
+            'footer_text'   => $request->footer_text,
+            'description'   => $request->description,
+            'template_data' => $this->extractTemplateData($request),
+            'status'        => 1,
         ]);
 
         flash(translate('Landing page created successfully'))->success();
@@ -53,6 +65,7 @@ class LandingPageController extends Controller
 
     public function edit($id)
     {
+        $this->ensureTemplateColumns();
         $landing_page = LandingPage::findOrFail($id);
         $products = Product::where('published', 1)->orderBy('created_at', 'desc')->get();
         return view('backend.landing_pages.edit', compact('landing_page', 'products'));
@@ -60,8 +73,10 @@ class LandingPageController extends Controller
 
     public function update(Request $request, $id)
     {
+        $this->ensureTemplateColumns();
         $request->validate([
             'product_id' => 'required|exists:products,id',
+            'template'   => 'nullable|in:classic,editorial',
             'discount'   => 'required|numeric|min:0|max:100',
             'date_range' => 'required',
         ]);
@@ -73,15 +88,26 @@ class LandingPageController extends Controller
         }
 
         $landing_page = LandingPage::findOrFail($id);
+        $template = in_array($request->input('template'), ['classic', 'editorial'], true)
+            ? $request->input('template')
+            : ($landing_page->template ?: 'classic');
+
+        $template_data = $this->extractTemplateData($request);
+        if ($template_data === null) {
+            $template_data = $landing_page->template_data;
+        }
+
         $landing_page->update([
-            'product_id'  => $request->product_id,
-            'title'       => $request->title,
-            'discount'    => $request->discount,
-            'start_date'  => $start_date,
-            'end_date'    => $end_date,
-            'header_text' => $request->header_text,
-            'footer_text' => $request->footer_text,
-            'description' => $request->description,
+            'product_id'    => $request->product_id,
+            'template'      => $template,
+            'title'         => $request->title,
+            'discount'      => $request->discount,
+            'start_date'    => $start_date,
+            'end_date'      => $end_date,
+            'header_text'   => $request->header_text,
+            'footer_text'   => $request->footer_text,
+            'description'   => $request->description,
+            'template_data' => $template_data,
         ]);
 
         flash(translate('Landing page updated successfully'))->success();
@@ -123,13 +149,21 @@ class LandingPageController extends Controller
             && ($start_time === false || $start_time <= time())
             && ($end_time === false || $end_time >= time());
 
-        return view('frontend.landing', compact('landing_page', 'product', 'base_price', 'discounted_price', 'campaign_open'));
+        $view = ($landing_page->template ?? 'classic') === 'editorial'
+            ? 'frontend.landing_editorial'
+            : 'frontend.landing';
+
+        return view($view, compact('landing_page', 'product', 'base_price', 'discounted_price', 'campaign_open'));
     }
 
     public function store_order(Request $request, $id)
     {
         $landing_page = LandingPage::findOrFail($id);
         $product = $landing_page->product;
+
+        if ($request->has('phone')) {
+            $request->merge(['phone' => $this->normalizeDigits((string) $request->phone)]);
+        }
 
         $request->validate([
             'name'          => 'required',
@@ -141,6 +175,15 @@ class LandingPageController extends Controller
 
         $colors = json_decode($product->colors);
         $sizes = ($product->sizes != null && is_array(json_decode($product->sizes, true))) ? json_decode($product->sizes, true) : array();
+        $is_editorial = ($landing_page->template ?? 'classic') === 'editorial';
+        $tpl = is_array($landing_page->template_data) ? $landing_page->template_data : array();
+
+        if (count($sizes) === 0 && $is_editorial) {
+            $custom_sizes_raw = array_key_exists('custom_sizes', $tpl)
+                ? (string) $tpl['custom_sizes']
+                : (string) (LandingPage::defaultEditorialData()['custom_sizes'] ?? '');
+            $sizes = array_values(array_filter(array_map('trim', explode(',', $custom_sizes_raw))));
+        }
 
         $variant_rules = array();
         $variant_messages = array();
@@ -179,6 +222,7 @@ class LandingPageController extends Controller
         $price = $product->unit_price - ($product->unit_price * $landing_page->discount / 100);
         $quantity = (int) $request->quantity;
         $total = $price * $quantity;
+        $free_shipping = $is_editorial && (!array_key_exists('free_delivery', $tpl) || !empty($tpl['free_delivery']));
 
         IncompleteOrder::create([
             'temp_user_id'  => session('temp_user_id'),
@@ -189,13 +233,14 @@ class LandingPageController extends Controller
             'city'          => $request->delivery_area,
             'delivery_area' => $request->delivery_area,
             'products'      => json_encode(array(array(
-                'product_id' => $product->id,
-                'name'       => $product->getTranslation('name'),
-                'qty'        => $quantity,
-                'price'      => $price,
-                'total'      => $total,
-                'variation'  => $request->color,
-                'size'       => $request->size,
+                'product_id'    => $product->id,
+                'name'          => $product->getTranslation('name'),
+                'qty'           => $quantity,
+                'price'         => $price,
+                'total'         => $total,
+                'variation'     => $request->color,
+                'size'          => $request->size,
+                'free_shipping' => $free_shipping ? 1 : 0,
             ))),
             'grand_total'   => $total,
         ]);
@@ -215,7 +260,7 @@ class LandingPageController extends Controller
         $landing_page = LandingPage::findOrFail($id);
         $product = $landing_page->product;
 
-        $phone = preg_replace('/[^0-9]/', '', (string) $request->phone);
+        $phone = preg_replace('/[^0-9]/', '', $this->normalizeDigits((string) $request->phone));
         if (strlen($phone) < 11) {
             return response()->json(array('ok' => false), 422);
         }
@@ -230,6 +275,9 @@ class LandingPageController extends Controller
             $product_id = $product->id;
         }
         $total = $price * $quantity;
+        $is_editorial = ($landing_page->template ?? 'classic') === 'editorial';
+        $tpl = is_array($landing_page->template_data) ? $landing_page->template_data : array();
+        $free_shipping = $is_editorial && (!array_key_exists('free_delivery', $tpl) || !empty($tpl['free_delivery']));
 
         $data = array(
             'temp_user_id'  => session('temp_user_id'),
@@ -240,13 +288,14 @@ class LandingPageController extends Controller
             'city'          => $request->delivery_area ?: null,
             'delivery_area' => $request->delivery_area ?: null,
             'products'      => json_encode(array(array(
-                'product_id' => $product_id,
-                'name'       => $product_name,
-                'qty'        => $quantity,
-                'price'      => $price,
-                'total'      => $total,
-                'variation'  => $request->color,
-                'size'       => $request->size,
+                'product_id'    => $product_id,
+                'name'          => $product_name,
+                'qty'           => $quantity,
+                'price'         => $price,
+                'total'         => $total,
+                'variation'     => $request->color,
+                'size'          => $request->size,
+                'free_shipping' => $free_shipping ? 1 : 0,
             ))),
             'grand_total'   => $total,
         );
@@ -309,5 +358,100 @@ class LandingPageController extends Controller
         }
 
         return strtotime($value);
+    }
+
+    private function normalizeDigits($value)
+    {
+        $bn = array('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯');
+        $en = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+
+        return str_replace($bn, $en, (string) $value);
+    }
+
+    private function extractTemplateData(Request $request)
+    {
+        $tpl = $request->input('tpl');
+        if (!is_array($tpl)) {
+            return null;
+        }
+
+        $boolKeys = array(
+            'free_delivery',
+            'show_fabric',
+            'show_media',
+            'show_comparison',
+            'show_reviews',
+            'show_size_chart',
+            'show_policy',
+        );
+        foreach ($boolKeys as $bk) {
+            $tpl[$bk] = !empty($tpl[$bk]) ? 1 : 0;
+        }
+
+        if (isset($tpl['trust_badges']) && is_array($tpl['trust_badges'])) {
+            $tpl['trust_badges'] = array_values(array_filter(array_map('trim', $tpl['trust_badges']), function ($v) {
+                return $v !== '';
+            }));
+        }
+
+        $repeaterKeys = array(
+            'features'        => array('title', 'subtitle'),
+            'fabric_specs'    => array('label', 'value'),
+            'comparison_rows' => array('feature', 'wiseman', 'other'),
+            'review_items'    => array('name', 'comment'),
+            'size_chart_rows' => array('size', 'col1', 'col2'),
+            'policy_rows'     => array('label', 'value'),
+        );
+
+        foreach ($repeaterKeys as $rk => $fields) {
+            if (!isset($tpl[$rk]) || !is_array($tpl[$rk])) {
+                continue;
+            }
+            $clean = array();
+            foreach ($tpl[$rk] as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $item = array();
+                $hasAny = false;
+                foreach ($fields as $f) {
+                    $val = isset($row[$f]) ? trim((string) $row[$f]) : '';
+                    $item[$f] = $val;
+                    if ($val !== '') {
+                        $hasAny = true;
+                    }
+                }
+                if ($hasAny) {
+                    $clean[] = $item;
+                }
+            }
+            $tpl[$rk] = $clean;
+        }
+
+        return $tpl;
+    }
+
+    private function ensureTemplateColumns()
+    {
+        static $checked = false;
+        if ($checked) {
+            return;
+        }
+        $checked = true;
+
+        try {
+            if (!Schema::hasColumn('landing_pages', 'template') || !Schema::hasColumn('landing_pages', 'template_data')) {
+                Schema::table('landing_pages', function (Blueprint $table) {
+                    if (!Schema::hasColumn('landing_pages', 'template')) {
+                        $table->string('template', 40)->default('classic')->after('product_id');
+                    }
+                    if (!Schema::hasColumn('landing_pages', 'template_data')) {
+                        $table->longText('template_data')->nullable()->after('description');
+                    }
+                });
+            }
+        } catch (\Throwable $e) {
+            // Safe no-op if schema inspection fails
+        }
     }
 }
