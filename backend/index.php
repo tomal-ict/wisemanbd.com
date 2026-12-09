@@ -2,6 +2,14 @@
 
 ini_set('serialize_precision', -1);
 
+// Normalize SCRIPT_NAME / PHP_SELF when routed via parent .htaccess so Laravel URLs omit '/backend'
+if (isset($_SERVER['SCRIPT_NAME'])) {
+    $_SERVER['SCRIPT_NAME'] = preg_replace('#/backend/index\.php$#', '/index.php', $_SERVER['SCRIPT_NAME']);
+}
+if (isset($_SERVER['PHP_SELF'])) {
+    $_SERVER['PHP_SELF'] = preg_replace('#/backend/index\.php#', '/index.php', $_SERVER['PHP_SELF']);
+}
+
 /**
  * Laravel - A PHP Framework For Web Artisans
  *
