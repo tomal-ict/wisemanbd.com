@@ -138,9 +138,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $campaignTitle }}</title>
-    <link rel="icon" href="{{ get_favicon_url() }}">
-    <link rel="shortcut icon" href="{{ get_favicon_url() }}">
-    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261208">
+    <link rel="icon" type="image/png" href="{{ get_favicon_url() }}">
+    <link rel="shortcut icon" type="image/png" href="{{ get_favicon_url() }}">
+    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261209">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">

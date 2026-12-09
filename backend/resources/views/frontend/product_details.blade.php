@@ -1,4 +1,4 @@
-﻿@extends('frontend.layouts.app')
+@extends('frontend.layouts.app')
 
 @section('meta_title'){{ $detailedProduct->meta_title }}@stop
 
@@ -32,6 +32,32 @@
     <meta property="og:price:amount" content="{{ single_price($detailedProduct->unit_price) }}" />
     <meta property="product:price:currency" content="{{ \App\Models\Currency::findOrFail(get_setting('system_default_currency'))->code }}" />
     <meta property="fb:app_id" content="{{ env('FACEBOOK_PIXEL_ID') }}">
+    @if(get_setting('seo_schema_enabled', 1) == 1)
+        @php
+            $pdSchema = [
+                '@context' => 'https://schema.org/',
+                '@type' => 'Product',
+                'name' => $detailedProduct->getTranslation('name'),
+                'image' => [uploaded_asset($detailedProduct->meta_img ?: $detailedProduct->thumbnail_img)],
+                'description' => $detailedProduct->meta_description ?: \Illuminate\Support\Str::limit(trim(strip_tags($detailedProduct->getTranslation('description'))), 155),
+                'sku' => (string) $detailedProduct->id,
+                'brand' => [
+                    '@type' => 'Brand',
+                    'name' => $detailedProduct->brand ? $detailedProduct->brand->getTranslation('name') : get_setting('website_name', 'WISEMAN'),
+                ],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'url' => route('product', $detailedProduct->slug),
+                    'priceCurrency' => 'BDT',
+                    'price' => (float) home_discounted_base_price($detailedProduct, false),
+                    'availability' => ((int) $detailedProduct->current_stock > 0 || ($detailedProduct->stocks && $detailedProduct->stocks->sum('qty') > 0))
+                        ? 'https://schema.org/InStock'
+                        : 'https://schema.org/OutOfStock',
+                ],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($pdSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @endif
 @endsection
 
 @section('content')
@@ -48,7 +74,7 @@
                                 @if(home_price($detailedProduct) != home_discounted_price($detailedProduct))
                                     <span class="product-sale-badge">{{ translate('Sale') }}</span>
                                 @endif
-                                <div class="aiz-carousel product-gallery" data-nav-for='.product-gallery-thumb' data-fade='true' data-auto-height='true'>
+                                <div class="aiz-carousel product-gallery" data-nav-for='.product-gallery-thumb' data-fade='true' data-auto-height='false'>
                                     @foreach ($photos as $key => $photo)
                                         <div class="carousel-box product-click-zoom">
                                             <img
@@ -533,11 +559,11 @@
                                             <span class="font-weight-bold text-dark fs-13 text-uppercase" style="letter-spacing: 0.5px;">
                                                 <i class="las la-ruler-combined text-primary mr-1 fs-15"></i> {{ translate('Size Measurement Chart') }}
                                             </span>
-                                            <a href="{{ $measurement_img_url }}" target="_blank" class="text-primary fs-12 font-weight-bold" style="text-decoration:none;">
+                                            <a href="javascript:void(0);" data-toggle="modal" data-target="#measurementChartModal" class="text-primary fs-12 font-weight-bold" style="text-decoration:none;">
                                                 <i class="las la-search-plus"></i> {{ translate('Click to enlarge') }}
                                             </a>
                                         </div>
-                                        <a href="{{ $measurement_img_url }}" target="_blank" title="{{ translate('Click to view full measurement chart') }}">
+                                        <a href="javascript:void(0);" data-toggle="modal" data-target="#measurementChartModal" title="{{ translate('Click to view full measurement chart') }}">
                                             <img src="{{ $measurement_img_url }}" alt="{{ $detailedProduct->getTranslation('name') }} - {{ translate('Measurement Chart') }}" class="img-fluid rounded w-100" style="max-height: 480px; object-fit: contain; cursor: zoom-in; display: block; margin: 0 auto;">
                                         </a>
                                     </div>
@@ -546,7 +572,9 @@
 
                             <div class="product-quick-description">
                                 <h2>{{ $detailedProduct->getTranslation('name') }}</h2>
-                                <p>{{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($detailedProduct->getTranslation('description')))), 420) }}</p>
+                                <div class="mw-100 overflow-hidden text-left aiz-editor-data">
+                                    <?php echo $detailedProduct->getTranslation('description'); ?>
+                                </div>
                             </div>
 
 
@@ -701,14 +729,14 @@
                 @else
                 <div class="col-xl-12">
                 @endif
+                    @if($detailedProduct->video_link != null || $detailedProduct->pdf != null)
                     <div class="bg-white mb-3 shadow-sm rounded">
                         <div class="nav border-bottom aiz-nav-tabs">
-                            <a href="#tab_default_1" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset active show"><i class="las la-align-left mr-1"></i>{{ translate('Description')}}</a>
                             @if($detailedProduct->video_link != null)
-                                <a href="#tab_default_2" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset"><i class="las la-play-circle mr-1"></i>{{ translate('Video')}}</a>
+                                <a href="#tab_default_2" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset active show"><i class="las la-play-circle mr-1"></i>{{ translate('Video')}}</a>
                             @endif
                             @if($detailedProduct->pdf != null)
-                                <a href="#tab_default_3" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset"><i class="las la-download mr-1"></i>{{ translate('Downloads')}}</a>
+                                <a href="#tab_default_3" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset {{ $detailedProduct->video_link == null ? 'active show' : '' }}"><i class="las la-download mr-1"></i>{{ translate('Downloads')}}</a>
                             @endif
                             @if(false) {{-- Temporarily hidden --}}
                                 <a href="#tab_default_4" data-toggle="tab" class="p-3 fs-16 fw-600 text-reset"><i class="las la-comments mr-1"></i>{{ translate('Reviews')}}</a>
@@ -716,15 +744,7 @@
                         </div>
 
                         <div class="tab-content pt-0">
-                            <div class="tab-pane fade active show" id="tab_default_1">
-                                <div class="p-4">
-                                    <div class="mw-100 overflow-hidden text-left aiz-editor-data">
-                                        <?php echo $detailedProduct->getTranslation('description'); ?>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane fade" id="tab_default_2">
+                            <div class="tab-pane fade {{ $detailedProduct->video_link != null ? 'active show' : '' }}" id="tab_default_2">
                                 <div class="p-4">
                                     <div class="embed-responsive embed-responsive-16by9">
                                         @if ($detailedProduct->video_provider == 'youtube' && isset(explode('=', $detailedProduct->video_link)[1]))
@@ -737,7 +757,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="tab_default_3">
+                            <div class="tab-pane fade {{ $detailedProduct->video_link == null && $detailedProduct->pdf != null ? 'active show' : '' }}" id="tab_default_3">
                                 <div class="p-4 text-center ">
                                     <a href="{{ uploaded_asset($detailedProduct->pdf) }}" class="btn btn-primary">{{  translate('Download') }}</a>
                                 </div>
@@ -870,6 +890,7 @@
 
                         </div>
                     </div>
+                    @endif
                     <div class="bg-white rounded shadow-sm">
                         <div class="border-bottom p-3">
                             <h3 class="fs-16 fw-600 mb-0">
@@ -943,6 +964,26 @@
 @endsection
 
 @section('modal')
+    @if(!empty($measurement_img_url))
+    <div class="modal fade" id="measurementChartModal" tabindex="-1" role="dialog" aria-labelledby="measurementChartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content position-relative border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+                <div class="modal-header py-2 px-3 bg-light">
+                    <h5 class="modal-title fw-600 fs-15" id="measurementChartModalLabel">
+                        <i class="las la-ruler-combined text-primary mr-1"></i> {{ translate('Size Measurement Chart') }}
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-2 p-md-3 text-center bg-white">
+                    <img src="{{ $measurement_img_url }}" alt="{{ $detailedProduct->getTranslation('name') }} - {{ translate('Measurement Chart') }}" class="img-fluid rounded" style="max-height: 82vh; width: auto; max-width: 100%; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
     <div class="modal fade" id="chat_modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-zoom product-modal" id="modal-size" role="document">
             <div class="modal-content position-relative">

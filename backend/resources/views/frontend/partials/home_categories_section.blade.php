@@ -1,4 +1,4 @@
-﻿@if(get_setting('home_categories') != null) 
+@if(get_setting('home_categories') != null) 
     @php $home_categories = json_decode(get_setting('home_categories'), true) ?: []; @endphp
     @foreach ($home_categories as $key => $value)
         @if ($value === 'new_arrivals')

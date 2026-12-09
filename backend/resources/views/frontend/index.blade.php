@@ -564,10 +564,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 40px;
     padding-top: 38px;
     padding-bottom: 38px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+}
+.wiseman-home .newsin > div {
+    flex: 0 0 auto;
 }
 .wiseman-home .news h3 {
     font-family: 'Cormorant Garamond', serif;
@@ -585,17 +588,21 @@
 }
 .wiseman-home .nform {
     display: flex;
-    gap: 14px;
-    flex: 1;
-    max-width: 600px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    max-width: 720px;
     min-width: 280px;
+    margin-left: auto;
 }
 .wiseman-home .nform input {
     flex: 1;
+    min-width: 0;
     border: 1px solid #d9cce9;
     border-radius: 4px;
-    padding: 0 20px;
-    height: 52px;
+    padding: 0 18px;
+    height: 48px;
     font: inherit;
     font-size: 15px;
     background: #fff;
@@ -608,7 +615,9 @@
     border: 0;
     border-radius: 4px;
     padding: 0 32px;
-    height: 52px;
+    height: 48px;
+    flex-shrink: 0;
+    white-space: nowrap;
     font-weight: 600;
     font-size: 15px;
     cursor: pointer;
@@ -618,25 +627,7 @@
     background: var(--p);
 }
 
-/* Floating WhatsApp */
-.wa-floating {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 999;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: #25d366;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 18px rgba(0,0,0,.28);
-    transition: transform .2s;
-}
-.wa-floating:hover {
-    transform: scale(1.08);
-}
+/* Floating WhatsApp now unified in chat_widget.blade.php */
 
 @media (max-width: 991px) {
     .wiseman-home .track {
@@ -716,7 +707,6 @@
         padding-top: 24px;
         padding-bottom: 24px;
     }
-}
     .wiseman-home .nform {
         flex-direction: column;
         width: 100%;
@@ -1309,11 +1299,6 @@
     </div>
 
 </div>
-
-{{-- Floating WhatsApp --}}
-<a class="wa-floating" href="https://wa.me/8801811762186" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3z"/></svg>
-</a>
 
 @endsection
 

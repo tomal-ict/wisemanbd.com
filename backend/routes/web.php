@@ -73,9 +73,8 @@ Route::get('/flash-deals', 'HomeController@all_flash_deals')->name('flash-deals'
 Route::get('/flash-deal/{slug}', 'HomeController@flash_deal_details')->name('flash-deal-details');
 
 
-Route::get('/sitemap.xml', function() {
-    return base_path('sitemap.xml');
-});
+Route::get('/sitemap.xml', 'SeoController@sitemapXml')->name('seo.sitemap');
+Route::get('/robots.txt', 'SeoController@robotsTxt')->name('seo.robots');
 
 
 Route::get('/customer-products', 'CustomerProductController@customer_products_listing')->name('customer.products');

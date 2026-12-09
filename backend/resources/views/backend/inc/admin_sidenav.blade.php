@@ -935,6 +935,12 @@
                             </li>
 
                             <li class="aiz-side-nav-item">
+                                <a href="{{route('admin.seo.index')}}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.seo.index']) }}">
+                                    <span class="aiz-side-nav-text">{{translate('SEO')}}</span>
+                                </a>
+                            </li>
+
+                            <li class="aiz-side-nav-item">
                                 <a href="{{route('activation.index')}}" class="aiz-side-nav-link">
                                     <span class="aiz-side-nav-text">{{translate('Features activation')}}</span>
                                 </a>

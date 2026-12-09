@@ -1,4 +1,4 @@
-﻿@php
+@php
     $prefix = isset($prefix) ? $prefix : 'cv';
     $show_totals = isset($show_totals) ? $show_totals : ($prefix != 'guest');
     $force_english = isset($force_english) ? $force_english : ($prefix == 'guest');

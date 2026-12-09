@@ -68,6 +68,12 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin']], function(
     Route::resource('profile', 'ProfileController');
 
     Route::post('/business-settings/update', 'BusinessSettingsController@update')->name('business_settings.update');
+
+    // SEO & Search Console Automation
+    Route::get('/seo', 'SeoController@index')->name('admin.seo.index');
+    Route::post('/seo/settings', 'SeoController@updateSettings')->name('admin.seo.update');
+    Route::post('/seo/generate', 'SeoController@generateAutoSeo')->name('admin.seo.generate');
+    Route::post('/seo/refresh-sitemap', 'SeoController@refreshSitemap')->name('admin.seo.refresh_sitemap');
     Route::post('/business-settings/update/activation', 'BusinessSettingsController@updateActivationSettings')->name('business_settings.update.activation');
     Route::get('/general-setting', 'BusinessSettingsController@general_setting')->name('general_setting.index');
     Route::get('/activation', 'BusinessSettingsController@activation')->name('activation.index');

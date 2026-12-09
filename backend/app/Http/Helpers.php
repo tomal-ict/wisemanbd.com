@@ -599,14 +599,15 @@ if (!function_exists('get_favicon_url')) {
         $icon_id = get_setting('site_icon');
         if ($icon_id != null) {
             $upload = \App\Models\Upload::find($icon_id);
-            if ($upload && !empty($upload->file_name) && (!empty($upload->external_link) || file_exists(public_path($upload->file_name)))) {
+            $ext = $upload ? strtolower(pathinfo((string) $upload->file_name, PATHINFO_EXTENSION)) : '';
+            if ($upload && !empty($upload->file_name) && in_array($ext, ['png', 'ico', 'svg', 'webp'], true) && (!empty($upload->external_link) || file_exists(public_path($upload->file_name)))) {
                 $url = uploaded_asset($icon_id);
                 if (!empty($url)) {
-                    return $url . (strpos($url, '?') === false ? '?v=20261208' : '&v=20261208');
+                    return $url . (strpos($url, '?') === false ? '?v=20261209' : '&v=20261209');
                 }
             }
         }
-        return static_asset('assets/img/wiseman/favicon.png') . '?v=20261208';
+        return static_asset('assets/img/wiseman/favicon.png') . '?v=20261209';
     }
 }
 

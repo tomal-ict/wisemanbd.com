@@ -16,10 +16,9 @@ Options -Indexes
     # Map built frontend assets cleanly
     RewriteRule ^sp-assets/(.*)$ frontend/dist/sp-assets/$1 [L]
 
-    # Root favicon & robots fallback
+    # Root favicon fallback (robots.txt & sitemap.xml are served dynamically by Laravel SeoController)
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^favicon\.ico$ backend/public/favicon.ico [L]
-    RewriteRule ^robots\.txt$ backend/robots.txt [L]
 
     # Serve root / and /index.html through Laravel backend seamlessly (keeps original Blade design & URLs clean)
     RewriteRule ^(index\.html)?$ backend/index.php [L,QSA]

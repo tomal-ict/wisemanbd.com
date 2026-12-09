@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 @if(\App\Models\Language::where('code', Session::get('locale', Config::get('app.locale')))->first()->rtl == 1)
 <html dir="rtl" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 @else
@@ -14,7 +14,20 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ get_favicon_url() }}">
+    <link rel="shortcut icon" type="image/png" href="{{ get_favicon_url() }}">
+    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261209">
+
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+    @if(get_setting('google_site_verification'))
+        <meta name="google-site-verification" content="{{ get_setting('google_site_verification') }}" />
+    @endif
+    @if(get_setting('bing_site_verification'))
+        <meta name="msvalidate.01" content="{{ get_setting('bing_site_verification') }}" />
+    @endif
     <meta name="description" content="@yield('meta_description', get_setting('meta_description') )" />
     <meta name="keywords" content="@yield('meta_keywords', get_setting('meta_keywords') )">
 
@@ -43,11 +56,7 @@
         <meta property="og:site_name" content="{{ env('APP_NAME') }}" />
         <meta property="fb:app_id" content="{{ env('FACEBOOK_PIXEL_ID') }}">
     @endif
-<meta name="facebook-domain-verification" content="fyxav3lhjmr6gjtzvyu9o0r4utfakz" />
-    <!-- Favicon -->
-    <link rel="icon" href="{{ get_favicon_url() }}">
-    <link rel="shortcut icon" href="{{ get_favicon_url() }}">
-    <link rel="apple-touch-icon" href="{{ static_asset('assets/img/wiseman/apple-touch-icon.png') }}?v=20261208">
+    <meta name="facebook-domain-verification" content="fyxav3lhjmr6gjtzvyu9o0r4utfakz" />
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&display=swap" rel="stylesheet">
@@ -61,7 +70,7 @@
     <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261208_01') }}">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261209_02') }}">
     @if (addon_is_activated('otp_system'))
         <link rel="stylesheet" href="{{ static_asset('assets/css/intlTelInput.min.css') }}">
     @endif
@@ -115,16 +124,54 @@
         .pac-container { z-index: 100000; }
     </style>
 
-@if (get_setting('google_analytics') == 1)
+@php
+    $gaTrackingId = trim((string) (get_setting('seo_ga4_id') ?: env('TRACKING_ID')));
+    $gtmId = trim((string) get_setting('seo_gtm_id'));
+@endphp
+@if (get_setting('google_analytics') == 1 && $gaTrackingId !== '')
     <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ env('TRACKING_ID') }}"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaTrackingId }}"></script>
 
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', '{{ env('TRACKING_ID') }}');
+        gtag('config', '{{ $gaTrackingId }}');
     </script>
+@endif
+
+@if ($gtmId !== '')
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ $gtmId }}');</script>
+@endif
+
+@if (get_setting('seo_schema_enabled', 1) == 1)
+    @php
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => get_setting('website_name', 'WISEMAN'),
+            'url' => url('/'),
+            'logo' => get_setting('header_logo') ? uploaded_asset(get_setting('header_logo')) : get_favicon_url(),
+        ];
+        $websiteSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => get_setting('website_name', 'WISEMAN'),
+            'url' => url('/'),
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => url('/search') . '?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endif
 
 @if (get_setting('facebook_pixel') == 1 && !in_array(request()->getHost(), ['localhost', '127.0.0.1']) && env('FACEBOOK_PIXEL_ID'))

@@ -879,22 +879,51 @@
         }
     }
 
+    function syncMeasurementPreviewFromUploader() {
+        var $previewImg = $('#measurement_section_body .file-preview img').first();
+        if ($previewImg.length && $previewImg.attr('src')) {
+            var src = $previewImg.attr('src');
+            $('#measurement_live_preview').attr('src', src);
+            $('#measurement_preview_link').attr('href', src);
+            $('#measurement_preview_wrapper').show();
+        }
+    }
+
     function removeMeasurementChart() {
         $('#measurement_cropped_data').val('');
         $('#measurement_img_input').val('');
         $('#remove_measurement_img').val('1');
         $('#measurement_preview_wrapper').hide();
         $('#measurement_live_preview').attr('src', '');
+        $('#measurement_preview_link').attr('href', '#');
         $('#measurement_file_input').val('');
         $('#measurement_file_label').text('Choose local image to crop & apply...');
+        $('#measurement_section_body .file-preview').empty();
+        $('#measurement_section_body .file-amount').text('{{ translate('Choose File') }}');
     }
 
     function onGalleryImageSelected(val) {
         if(val) {
             $('#remove_measurement_img').val('0');
             $('#measurement_cropped_data').val('');
+            setTimeout(syncMeasurementPreviewFromUploader, 150);
+            setTimeout(syncMeasurementPreviewFromUploader, 600);
         }
     }
+
+    $(document).ready(function() {
+        var measPreviewEl = document.querySelector('#measurement_section_body .file-preview');
+        if (measPreviewEl && window.MutationObserver) {
+            new MutationObserver(function() {
+                if ($('#measurement_img_input').val()) {
+                    syncMeasurementPreviewFromUploader();
+                }
+            }).observe(measPreviewEl, { childList: true, subtree: true });
+        }
+        $('#measurement_img_input').on('change', function() {
+            onGalleryImageSelected(this.value);
+        });
+    });
 
     $('#measurement_file_input').on('change', function(e) {
         var files = e.target.files;
@@ -971,6 +1000,7 @@
             }
         }
     });
+</script>
 
 <script type="text/javascript">
     $(document).ready(function (){

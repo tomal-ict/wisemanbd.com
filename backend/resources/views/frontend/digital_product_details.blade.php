@@ -1,4 +1,4 @@
-﻿@extends('frontend.layouts.app')
+@extends('frontend.layouts.app')
 
 @section('meta_title'){{ $detailedProduct->meta_title }}@stop
 

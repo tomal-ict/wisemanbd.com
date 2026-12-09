@@ -1,4 +1,4 @@
-﻿
+
 @php
     $featured_productss = \App\Models\Product::skip(0)->take(20)->get();
 @endphp

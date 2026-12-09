@@ -1,3 +1,15 @@
 User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /aiz-uploader
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /register
+Disallow: /users/login
+Disallow: /users/registration
+Disallow: /dashboard
+Disallow: /profile
 Allow: /
-Sitemap: https://ecommerce9.elitedesign.com.bd/sitemap.xml
+
+Sitemap: http://localhost/1_Asystem/wisemanbd.com/sitemap.xml
