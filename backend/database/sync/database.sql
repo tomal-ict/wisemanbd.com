@@ -2,7 +2,7 @@
 -- Ecommerce Full Database Backup & Sync File
 -- Contains table schemas, columns, indexes, and full table data.
 -- Ready for synchronization and safe merging on any server.
--- Exported at: 2026-11-27 17:38:06
+-- Exported at: 2026-12-11 16:40:47
 -- Engine: 10.11.16-MariaDB
 -- Tables: 100
 -- =============================================
@@ -437,7 +437,7 @@ INSERT IGNORE INTO `business_settings` (`id`, `type`, `value`, `lang`, `created_
 (80, 'instagram_link', 'https://instagram.com/', NULL, '2020-11-16 13:26:36', '2026-08-08 09:33:26'),
 (81, 'youtube_link', 'https://youtube.com/', NULL, '2020-11-16 13:26:36', '2026-08-08 09:33:26'),
 (82, 'linkedin_link', NULL, NULL, '2020-11-16 13:26:36', '2024-02-21 00:21:54'),
-(83, 'payment_method_images', '196,665', NULL, '2020-11-16 13:26:36', '2023-10-16 22:44:33'),
+(83, 'payment_method_images', 665, NULL, '2020-11-16 13:26:36', '2026-12-08 22:27:45'),
 (84, 'home_slider_images', '[\"931\",\"930\",\"934\",\"932\"]', NULL, '2020-11-16 13:26:36', '2026-11-27 00:02:41'),
 (85, 'home_slider_links', '[null,null,null,null]', NULL, '2020-11-16 13:26:36', '2026-11-27 00:02:41'),
 (86, 'home_banner1_images', '[\"992\"]', NULL, '2020-11-16 13:26:36', '2026-11-17 00:35:52'),
@@ -524,13 +524,14 @@ INSERT IGNORE INTO `business_settings` (`id`, `type`, `value`, `lang`, `created_
 (171, 'widget_two_labels', '[\"Track Your Order\",\"Delivery Information\",\"Exchange & Return\",\"Size Guide\",\"FAQ\"]', 'en', '2026-11-27 00:25:21', '2026-11-27 00:25:21'),
 (172, 'widget_two_links', '[\"\\/track-your-order\",\"\\/delivery-info\",\"\\/returnpolicy\",\"\\/size-guide\",\"\\/faq\"]', NULL, '2026-11-27 00:25:21', '2026-11-27 00:25:21'),
 (173, 'pathao_courier_activation', 1, NULL, '2026-11-27 17:14:57', '2026-11-27 17:15:01'),
-(174, 'pathao_sandbox', 0, NULL, '2026-11-27 17:14:57', '2026-11-27 17:28:23'),
+(174, 'pathao_sandbox', NULL, NULL, '2026-11-27 17:14:57', '2026-11-27 18:31:27'),
 (175, 'pathao_client_id', 'Jrb2lkKeWL', NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57'),
 (176, 'pathao_client_secret', 'bZEdrMGOFUqH1VFKwEfw25iiHXnrdt9JEtmJfYDK', NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57'),
 (177, 'pathao_username', 'info.wisemanbd@gmail.com', NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57'),
 (178, 'pathao_password', '01811762186@Pathao', NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57'),
 (179, 'pathao_store_id', 46640, NULL, '2026-11-27 17:14:57', '2026-11-27 17:28:23'),
-(180, 'pathao_webhook_secret', NULL, NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57');
+(180, 'pathao_webhook_secret', NULL, NULL, '2026-11-27 17:14:57', '2026-11-27 17:14:57'),
+(181, 'home_reviews_enabled', 1, NULL, '2026-12-11 16:31:01', '2026-12-11 16:31:29');
 
 -- @@TABLE:carts
 CREATE TABLE IF NOT EXISTS `carts` (
@@ -644,7 +645,8 @@ INSERT IGNORE INTO `carts` (`id`, `owner_id`, `user_id`, `temp_user_id`, `addres
 (805, 27, NULL, '8583210c7d90617c762c', 0, 303, '', 711, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-24 01:02:32', '2026-11-24 01:02:32', '৪–৫বছর'),
 (806, 27, NULL, '8583210c7d90617c762c', 0, 299, '', 680, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-24 01:02:45', '2026-11-24 01:02:45', '২–৩বছর'),
 (807, 27, NULL, '8583210c7d90617c762c', 0, 306, '', 1890, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-24 01:03:21', '2026-11-24 01:03:21', 'L'),
-(808, 27, 27, NULL, 0, 298, '', 2160, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-27 16:25:09', '2026-11-27 16:25:09', NULL);
+(808, 27, 27, NULL, 0, 298, '', 2160, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-27 16:25:09', '2026-11-27 16:25:09', NULL),
+(810, 27, 75, NULL, 0, 303, '', 711, 0, 0, '', NULL, 0, NULL, NULL, 0, 1, '2026-11-27 18:20:29', '2026-11-27 18:21:18', '১–২বছর');
 
 -- @@TABLE:categories
 CREATE TABLE IF NOT EXISTS `categories` (
@@ -49409,7 +49411,11 @@ INSERT IGNORE INTO `combined_orders` (`id`, `user_id`, `shipping_address`, `gran
 (206, 68, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 1071, '2026-11-14 12:26:50', '2026-11-14 12:26:50'),
 (207, 68, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 1771, '2026-11-14 12:41:51', '2026-11-14 12:41:51'),
 (208, 68, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 891, '2026-11-16 03:39:07', '2026-11-16 03:39:08'),
-(209, 67, '{\"name\":\"Tomal Krishna Howlader\",\"email\":\"customer@gmail.com\",\"address\":\"Home-288\\/Baksatra, Kaodiya, Saver\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Sub Area\",\"postal_code\":\"null\",\"phone\":\"01720331586\"}', 545, '2026-11-27 17:15:36', '2026-11-27 17:15:36');
+(209, 67, '{\"name\":\"Tomal Krishna Howlader\",\"email\":\"customer@gmail.com\",\"address\":\"Home-288\\/Baksatra, Kaodiya, Saver\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Sub Area\",\"postal_code\":\"null\",\"phone\":\"01720331586\"}', 545, '2026-11-27 17:15:36', '2026-11-27 17:15:36'),
+(210, 75, '{\"name\":\"Mohammad Arif\",\"email\":\"customer@gmail.com\",\"address\":\"Regus Dhaka Business Center, UTC Building. (Level-19), 8 Panthpoth,\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Inside Dhaka\",\"postal_code\":\"null\",\"phone\":\"01616318098\"}', 0, '2026-11-27 18:20:41', '2026-11-27 18:20:41'),
+(211, 75, '{\"name\":\"Mohammad Arif\",\"email\":\"customer@gmail.com\",\"address\":\"Regus Dhaka Business Center, UTC Building. (Level-19), 8 Panthpoth,\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Inside Dhaka\",\"postal_code\":\"null\",\"phone\":\"01616318098\"}', 0, '2026-11-27 18:21:18', '2026-11-27 18:21:18'),
+(212, 75, '{\"name\":\"Mohammad Arif\",\"email\":\"customer@gmail.com\",\"address\":\"Regus Dhaka Business Center, UTC Building. (Level-19), 8 Panthpoth,\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Inside Dhaka\",\"postal_code\":\"null\",\"phone\":\"01616318098\"}', 940, '2026-11-27 18:21:50', '2026-11-27 18:21:50'),
+(213, 75, '{\"name\":\"Mohammad Arif\",\"email\":\"customer@gmail.com\",\"address\":\"Regus Dhaka Business Center, UTC Building. (Level-19), 8 Panthpoth,\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Inside Dhaka\",\"postal_code\":\"null\",\"phone\":\"01616318098\"}', 940, '2026-11-27 18:32:18', '2026-11-27 18:32:18');
 
 -- @@TABLE:commission_histories
 CREATE TABLE IF NOT EXISTS `commission_histories` (
@@ -50054,7 +50060,8 @@ INSERT IGNORE INTO `customers` (`id`, `user_id`, `created_at`, `updated_at`) VAL
 (52, 71, '2026-08-31 09:30:18', '2026-08-31 09:30:18'),
 (53, 72, '2026-09-12 23:53:21', '2026-09-12 23:53:21'),
 (54, 73, '2026-09-26 16:43:19', '2026-09-26 16:43:19'),
-(55, 74, '2026-11-14 00:15:36', '2026-11-14 00:15:36');
+(55, 74, '2026-11-14 00:15:36', '2026-11-14 00:15:36'),
+(56, 75, '2026-11-27 18:20:41', '2026-11-27 18:20:41');
 
 -- @@TABLE:firebase_notifications
 CREATE TABLE IF NOT EXISTS `firebase_notifications` (
@@ -50237,12 +50244,14 @@ INSERT IGNORE INTO `incomplete_orders` (`id`, `temp_user_id`, `name`, `email`, `
 (107, '35b0157064cc600b37d8', 'Md. Abul Kalam Azad', 'customer@gmail.com', '01811762186', '122/F South Banasree, Dhaka', NULL, NULL, '[{\"product_id\":292,\"name\":\"Belt & Wallet Combo\",\"qty\":1,\"price\":1071,\"total\":1071,\"variation\":\"Black\",\"size\":null}]', 1071, '2026-11-19 10:57:20', '2026-11-19 10:57:20', NULL, 0),
 (108, '67cba00a9002be2e09f8', 'Md. Abul Kalam Azad', 'customer@gmail.com', '01811762186', '122/F South Banasree, Dhaka', NULL, NULL, '[{\"product_id\":292,\"name\":\"Belt & Wallet Combo\",\"qty\":1,\"price\":1071,\"total\":1071,\"variation\":\"Black\",\"size\":null}]', 1071, '2026-11-20 01:00:59', '2026-11-20 01:00:59', NULL, 0),
 (110, NULL, 'Md. Abul Kalam Azad', 'customer@gmail.com', '01811762186', '122/F South Banasree, Dhaka', 'In Dhaka City', 'In Dhaka City', '[{\"product_id\":293,\"name\":\"Men\'s Boxer\",\"qty\":1,\"price\":790,\"total\":790,\"variation\":null,\"size\":\"M\"}]', 790, '2026-11-20 01:04:34', '2026-11-20 01:05:01', NULL, 1),
-(111, NULL, 'Md. Abul Kalam Azad', 'customer@gmail.com', '01811762186', '122/F South Banasree, Dhaka', 'In Dhaka City', 'In Dhaka City', '[{\"product_id\":293,\"name\":\"Men\'s Boxer\",\"qty\":1,\"price\":790,\"total\":790,\"variation\":null,\"size\":\"M\"}]', 790, '2026-11-20 01:04:34', '2026-11-20 01:04:34', NULL, 0);
+(111, NULL, 'Md. Abul Kalam Azad', 'customer@gmail.com', '01811762186', '122/F South Banasree, Dhaka', 'In Dhaka City', 'In Dhaka City', '[{\"product_id\":293,\"name\":\"Men\'s Boxer\",\"qty\":1,\"price\":790,\"total\":790,\"variation\":null,\"size\":\"M\"}]', 790, '2026-11-20 01:04:34', '2026-11-20 01:04:34', NULL, 0),
+(116, 'f0201744d5fc8b4daa2c', 'Tomal Krishna Howlader', 'customer@gmail.com', '01720331586', 'Home-288/Baksatra, Kaodiya, Saver', 'In Dhaka City', 'In Dhaka City', '[{\"product_id\":306,\"name\":\"Men\'s Jaccard Cotton Panjabi Maroon\",\"qty\":1,\"price\":1323,\"total\":1323,\"variation\":null,\"size\":\"L\",\"free_shipping\":1}]', 1323, '2026-12-08 22:34:17', '2026-12-08 23:21:26', NULL, 0);
 
 -- @@TABLE:landing_pages
 CREATE TABLE IF NOT EXISTS `landing_pages` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `product_id` int(11) NOT NULL,
+  `template` varchar(40) NOT NULL DEFAULT 'classic',
   `title` varchar(191) DEFAULT NULL,
   `discount` double(8,2) NOT NULL DEFAULT 0.00,
   `start_date` timestamp NULL DEFAULT NULL,
@@ -50250,6 +50259,7 @@ CREATE TABLE IF NOT EXISTS `landing_pages` (
   `header_text` text DEFAULT NULL,
   `footer_text` text DEFAULT NULL,
   `description` longtext DEFAULT NULL,
+  `template_data` longtext DEFAULT NULL,
   `status` tinyint(4) NOT NULL DEFAULT 1,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -50258,6 +50268,7 @@ CREATE TABLE IF NOT EXISTS `landing_pages` (
 
 -- @@COLUMN:landing_pages|id|`id` int(10) unsigned NOT NULL AUTO_INCREMENT
 -- @@COLUMN:landing_pages|product_id|`product_id` int(11) NOT NULL
+-- @@COLUMN:landing_pages|template|`template` varchar(40) NOT NULL DEFAULT 'classic'
 -- @@COLUMN:landing_pages|title|`title` varchar(191) DEFAULT NULL
 -- @@COLUMN:landing_pages|discount|`discount` double(8,2) NOT NULL DEFAULT 0.00
 -- @@COLUMN:landing_pages|start_date|`start_date` timestamp NULL DEFAULT NULL
@@ -50265,15 +50276,16 @@ CREATE TABLE IF NOT EXISTS `landing_pages` (
 -- @@COLUMN:landing_pages|header_text|`header_text` text DEFAULT NULL
 -- @@COLUMN:landing_pages|footer_text|`footer_text` text DEFAULT NULL
 -- @@COLUMN:landing_pages|description|`description` longtext DEFAULT NULL
+-- @@COLUMN:landing_pages|template_data|`template_data` longtext DEFAULT NULL
 -- @@COLUMN:landing_pages|status|`status` tinyint(4) NOT NULL DEFAULT 1
 -- @@COLUMN:landing_pages|created_at|`created_at` timestamp NULL DEFAULT NULL
 -- @@COLUMN:landing_pages|updated_at|`updated_at` timestamp NULL DEFAULT NULL
 -- @@KEY:landing_pages|PRIMARY KEY (`id`)
 
 -- @@DATA:landing_pages
-INSERT IGNORE INTO `landing_pages` (`id`, `product_id`, `title`, `discount`, `start_date`, `end_date`, `header_text`, `footer_text`, `description`, `status`, `created_at`, `updated_at`) VALUES
-(9, 293, 'China Print Gown 3 PCS – স্টাইলিশ ও আরামদায়ক ৩ পিস ড্রেস সেট', 0, '2026-10-31 00:40:00', '2026-11-30 00:40:00', 'নতুন লুকে নিজেকে সাজান – China Print Gown 3 PCS\r\nস্টাইল, আরাম ও আকর্ষণীয় ডিজাইনের সুন্দর সমন্বয়। দৈনন্দিন ব্যবহার কিংবা বিশেষ মুহূর্ত—যেকোনো সময়েই মানিয়ে যাবে।', 'আপনার পছন্দের China Print Gown 3 PCS এখনই অর্ডার করুন!\r\nসীমিত স্টক থাকায় দেরি না করে আজই আপনার পছন্দের সেটটি বুক করুন।\r\nঅর্ডার করতে নিচের Order Now বাটনে ক্লিক করুন।', 'China Print Gown 3 PCS নিয়ে আসুন আপনার পোশাকে নতুনত্ব। আকর্ষণীয় প্রিন্ট ও সুন্দর ডিজাইনের এই ৩ পিস সেটটি তৈরি করা হয়েছে আরামদায়ক ব্যবহার এবং স্মার্ট লুকের কথা মাথায় রেখে।\r\n\r\n✨ প্রোডাক্টের বিশেষত্ব:\r\n\r\n👗 আকর্ষণীয় China Print ডিজাইন\r\n🌸 স্টাইলিশ ও আধুনিক লুক\r\n💖 আরামদায়ক পরিধান\r\n👌 দৈনন্দিন ও বিভিন্ন অনুষ্ঠানে ব্যবহারযোগ্য\r\n🎁 নিজের জন্য বা প্রিয়জনকে উপহার দেওয়ার জন্য চমৎকার পছন্দ\r\n\r\nআজই অর্ডার করুন এবং আপনার পোশাকের কালেকশনে যোগ করুন নতুন একটি স্টাইলিশ 3 PCS সেট।', 1, '2026-08-10 00:43:57', '2026-11-14 01:54:20'),
-(10, 306, 'Men\'s Premium Panjabi', 30, '2026-11-17 00:12:17', '2026-11-18 00:12:17', 'Men\'s Premium Panjabi', 'Men\'s Premium Panjabi', 'Men\'s Premium Panjabi', 1, '2026-11-17 00:13:57', '2026-11-17 00:13:57');
+INSERT IGNORE INTO `landing_pages` (`id`, `product_id`, `template`, `title`, `discount`, `start_date`, `end_date`, `header_text`, `footer_text`, `description`, `template_data`, `status`, `created_at`, `updated_at`) VALUES
+(9, 293, 'classic', 'China Print Gown 3 PCS – স্টাইলিশ ও আরামদায়ক ৩ পিস ড্রেস সেট', 0, '2026-10-31 00:40:00', '2026-11-30 00:40:00', 'নতুন লুকে নিজেকে সাজান – China Print Gown 3 PCS\r\nস্টাইল, আরাম ও আকর্ষণীয় ডিজাইনের সুন্দর সমন্বয়। দৈনন্দিন ব্যবহার কিংবা বিশেষ মুহূর্ত—যেকোনো সময়েই মানিয়ে যাবে।', 'আপনার পছন্দের China Print Gown 3 PCS এখনই অর্ডার করুন!\r\nসীমিত স্টক থাকায় দেরি না করে আজই আপনার পছন্দের সেটটি বুক করুন।\r\nঅর্ডার করতে নিচের Order Now বাটনে ক্লিক করুন।', 'China Print Gown 3 PCS নিয়ে আসুন আপনার পোশাকে নতুনত্ব। আকর্ষণীয় প্রিন্ট ও সুন্দর ডিজাইনের এই ৩ পিস সেটটি তৈরি করা হয়েছে আরামদায়ক ব্যবহার এবং স্মার্ট লুকের কথা মাথায় রেখে।\r\n\r\n✨ প্রোডাক্টের বিশেষত্ব:\r\n\r\n👗 আকর্ষণীয় China Print ডিজাইন\r\n🌸 স্টাইলিশ ও আধুনিক লুক\r\n💖 আরামদায়ক পরিধান\r\n👌 দৈনন্দিন ও বিভিন্ন অনুষ্ঠানে ব্যবহারযোগ্য\r\n🎁 নিজের জন্য বা প্রিয়জনকে উপহার দেওয়ার জন্য চমৎকার পছন্দ\r\n\r\nআজই অর্ডার করুন এবং আপনার পোশাকের কালেকশনে যোগ করুন নতুন একটি স্টাইলিশ 3 PCS সেট।', NULL, 1, '2026-08-10 00:43:57', '2026-11-14 01:54:20'),
+(10, 306, 'editorial', 'Men\'s Premium Panjabi', 30, '2026-11-17 00:12:17', '2026-11-18 00:12:17', 'Men\'s Premium Panjabi', 'Men\'s Premium Panjabi', 'Men\'s Premium Panjabi', '{\"subtitle\":\"\\u09a8\\u09b0\\u09ae \\u09ab\\u09cd\\u09af\\u09be\\u09ac\\u09cd\\u09b0\\u09bf\\u0995, \\u09aa\\u09be\\u09b0\\u09ab\\u09c7\\u0995\\u09cd\\u099f \\u09ab\\u09bf\\u099f\\u0964 \\u0985\\u09ab\\u09bf\\u09b8, \\u0998\\u09c1\\u09ae \\u09ac\\u09be \\u099c\\u09bf\\u09ae, \\u09b8\\u09ac \\u09b8\\u09ae\\u09af\\u09bc \\u0985\\u09b8\\u09cd\\u09ac\\u09b8\\u09cd\\u09a4\\u09bf\\u09b9\\u09c0\\u09a8 \\u09a5\\u09be\\u0995\\u09c1\\u09a8\\u0964\",\"hero_images\":null,\"unit_label\":\"\\u09ac\\u0995\\u09cd\\u09b8\",\"free_delivery\":1,\"delivery_badge\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf\",\"cta_text\":\"\\u098f\\u0996\\u09a8\\u0987 \\u0985\\u09b0\\u09cd\\u09a1\\u09be\\u09b0 \\u0995\\u09b0\\u09c1\\u09a8\",\"cta_subtext\":\"\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc\\u09c7\\u09b0 \\u099c\\u09a8\\u09cd\\u09af \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf  |  \\u09b8\\u09be\\u09b0\\u09be \\u09ac\\u09be\\u0982\\u09b2\\u09be\\u09a6\\u09c7\\u09b6\\u09c7\",\"custom_sizes\":\"S, M, L, XL, XXL\",\"trust_badges\":[\"\\u0995\\u09cd\\u09af\\u09be\\u09b6 \\u0985\\u09a8 \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf\",\"\\u09b8\\u09be\\u09b0\\u09be \\u09a6\\u09c7\\u09b6\\u09c7 \\u09b9\\u09cb\\u09ae \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf\",\"\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc\\u09c7 \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf\",\"\\u09b6\\u09cb\\u09b0\\u09c1\\u09ae \\u09a5\\u09c7\\u0995\\u09c7\\u0993 \\u0995\\u09c7\\u09a8\\u09be \\u09af\\u09be\\u09ac\\u09c7\"],\"features_heading\":\"\\u0995\\u09c7\\u09a8 WISEMAN \\u09ac\\u0995\\u09cd\\u09b8\\u09be\\u09b0?\",\"features\":[{\"title\":\"\\u09a8\\u09b0\\u09ae \\u0993 \\u0986\\u09b0\\u09be\\u09ae\\u09a6\\u09be\\u09af\\u09bc\\u0995\",\"subtitle\":\"\\u09b8\\u09be\\u09b0\\u09be\\u09a6\\u09bf\\u09a8 \\u09aa\\u09b0\\u09b2\\u09c7\\u0993 \\u0985\\u09b8\\u09cd\\u09ac\\u09b8\\u09cd\\u09a4\\u09bf \\u09b9\\u09af\\u09bc \\u09a8\\u09be\"},{\"title\":\"\\u0998\\u09be\\u09ae \\u09b6\\u09cb\\u09b7\\u09a3\",\"subtitle\":\"\\u09ef\\u09eb% \\u0995\\u099f\\u09a8, \\u09a4\\u09be\\u0987 \\u0997\\u09b0\\u09ae\\u09c7\\u0993 \\u0986\\u09b0\\u09be\\u09ae\"},{\"title\":\"\\u09aa\\u09be\\u09b0\\u09ab\\u09c7\\u0995\\u09cd\\u099f \\u09ab\\u09bf\\u099f\",\"subtitle\":\"\\u09a2\\u09bf\\u09b2\\u09c7\\u09a2\\u09be\\u09b2\\u09be\\u0993 \\u09a8\\u09be, \\u09ac\\u09c7\\u09b6\\u09bf \\u099f\\u09be\\u0987\\u099f\\u0993 \\u09a8\\u09be\"},{\"title\":\"\\u0987\\u09b2\\u09be\\u09b8\\u09cd\\u099f\\u09bf\\u0995 \\u0993\\u09af\\u09bc\\u09c7\\u09b8\\u09cd\\u099f\\u09ac\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1\",\"subtitle\":\"\\u0995\\u09cb\\u09ae\\u09b0\\u09c7 \\u09a6\\u09be\\u0997 \\u09aa\\u09a1\\u09bc\\u09c7 \\u09a8\\u09be, \\u09a8\\u09bf\\u099a\\u09c7 \\u09a8\\u09be\\u09ae\\u09c7 \\u09a8\\u09be\"},{\"title\":\"\\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a \\u0993 \\u09ab\\u09bf\\u099f\",\"subtitle\":\"\\u09eb% \\u09b8\\u09cd\\u09aa\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1\\u09c7\\u0995\\u09cd\\u09b8, \\u09b6\\u09b0\\u09c0\\u09b0\\u09c7\\u09b0 \\u09b8\\u09be\\u09a5\\u09c7 \\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a \\u0995\\u09b0\\u09c7\"},{\"title\":\"\\u09b8\\u09ac \\u0995\\u09be\\u099c\\u09c7 \\u09ac\\u09cd\\u09af\\u09ac\\u09b9\\u09be\\u09b0\",\"subtitle\":\"\\u09ac\\u09be\\u09b8\\u09be, \\u0998\\u09c1\\u09ae, \\u0985\\u09ab\\u09bf\\u09b8, \\u099c\\u09bf\\u09ae, \\u09ad\\u09cd\\u09b0\\u09ae\\u09a3\"}],\"show_fabric\":1,\"fabric_heading\":\"\\u09ab\\u09cd\\u09af\\u09be\\u09ac\\u09cd\\u09b0\\u09bf\\u0995 \\u0993 \\u0995\\u09cb\\u09af\\u09bc\\u09be\\u09b2\\u09bf\\u099f\\u09bf\",\"fabric_image\":null,\"fabric_specs\":[{\"label\":\"\\u09ab\\u09cd\\u09af\\u09be\\u09ac\\u09cd\\u09b0\\u09bf\\u0995\",\"value\":\"\\u09ef\\u09eb% \\u0995\\u099f\\u09a8, \\u09eb% \\u09b8\\u09cd\\u09aa\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1\\u09c7\\u0995\\u09cd\\u09b8\"},{\"label\":\"\\u0993\\u099c\\u09a8 (GSM)\",\"value\":\"\\u09e7\\u09ed\\u09e6-\\u09e7\\u09ee\\u09e6\"},{\"label\":\"\\u09b8\\u09be\\u0987\\u099c\",\"value\":\"S \\u09a5\\u09c7\\u0995\\u09c7 XXL\"},{\"label\":\"\\u09a7\\u09cb\\u09af\\u09bc\\u09be\\u09b0 \\u09a8\\u09bf\\u09af\\u09bc\\u09ae\",\"value\":\"\\u09a0\\u09be\\u09a8\\u09cd\\u09a1\\u09be \\u09aa\\u09be\\u09a8\\u09bf\\u09a4\\u09c7 \\u09a7\\u09c1\\u09af\\u09bc\\u09c7 \\u09a8\\u09bf\\u09a8\"}],\"show_media\":1,\"media_heading\":\"\\u099b\\u09ac\\u09bf \\u0993 \\u09ad\\u09bf\\u09a1\\u09bf\\u0993\",\"video_url\":null,\"video_caption\":\"\\u09e7\\u09e6-\\u09e7\\u09eb \\u09b8\\u09c7\\u0995\\u09c7\\u09a8\\u09cd\\u09a1\\u09c7\\u09b0 \\u09ad\\u09bf\\u09a1\\u09bf\\u0993: \\u0995\\u09be\\u09aa\\u09a1\\u09bc \\u099f\\u09c7\\u09a8\\u09c7 \\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a \\u09a6\\u09c7\\u0996\\u09be\\u09a8\\u09cb\",\"gallery_images\":null,\"gallery_labels\":\"\\u09b8\\u09be\\u09ae\\u09a8\\u09c7, \\u09aa\\u09c7\\u099b\\u09a8\\u09c7, \\u0993\\u09af\\u09bc\\u09c7\\u09b8\\u09cd\\u099f\\u09ac\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1, \\u09ae\\u09a1\\u09c7\\u09b2\",\"media_swipe_note\":\"\\u09b8\\u09cb\\u09af\\u09bc\\u09be\\u0987\\u09aa \\u0995\\u09b0\\u09c7 \\u0986\\u09b0\\u0993 \\u099b\\u09ac\\u09bf \\u0993 \\u09ad\\u09bf\\u09a1\\u09bf\\u0993 \\u09a6\\u09c7\\u0996\\u09c1\\u09a8\",\"show_comparison\":1,\"comparison_heading\":\"WISEMAN \\u09ac\\u09a8\\u09be\\u09ae \\u09b8\\u09be\\u09a7\\u09be\\u09b0\\u09a3 \\u09ac\\u0995\\u09cd\\u09b8\\u09be\\u09b0\",\"comparison_col1\":\"WISEMAN\",\"comparison_col2\":\"\\u09b8\\u09be\\u09a7\\u09be\\u09b0\\u09a3 \\u09ac\\u0995\\u09cd\\u09b8\\u09be\\u09b0\",\"comparison_rows\":[{\"feature\":\"\\u09ab\\u09cd\\u09af\\u09be\\u09ac\\u09cd\\u09b0\\u09bf\\u0995\",\"wiseman\":\"\\u09ef\\u09eb% \\u0995\\u099f\\u09a8, \\u09eb% \\u09b8\\u09cd\\u09aa\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1\\u09c7\\u0995\\u09cd\\u09b8\",\"other\":\"\\u09ae\\u09be\\u09a8 \\u0985\\u09a8\\u09bf\\u09b6\\u09cd\\u099a\\u09bf\\u09a4\"},{\"feature\":\"\\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a\",\"wiseman\":\"\\u0986\\u09b0\\u09be\\u09ae\\u09a6\\u09be\\u09af\\u09bc\\u0995 \\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a\",\"other\":\"\\u0985\\u09a8\\u09c7\\u0995 \\u09b8\\u09ae\\u09af\\u09bc \\u09b8\\u09cd\\u099f\\u09cd\\u09b0\\u09c7\\u099a \\u0995\\u09ae\"},{\"feature\":\"\\u0993\\u099c\\u09a8\",\"wiseman\":\"\\u09e7\\u09ed\\u09e6-\\u09e7\\u09ee\\u09e6 GSM\",\"other\":\"\\u0985\\u09a8\\u09c7\\u0995 \\u09b8\\u09ae\\u09af\\u09bc \\u09aa\\u09be\\u09a4\\u09b2\\u09be\"},{\"feature\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf\",\"wiseman\":\"\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc\\u09c7 \\u09ab\\u09cd\\u09b0\\u09bf\",\"other\":\"\\u09b8\\u09be\\u09a7\\u09be\\u09b0\\u09a3\\u09a4 \\u099a\\u09be\\u09b0\\u09cd\\u099c \\u09b2\\u09be\\u0997\\u09c7\"}],\"show_reviews\":1,\"reviews_heading\":\"\\u0986\\u09ae\\u09be\\u09a6\\u09c7\\u09b0 \\u0995\\u09cd\\u09b0\\u09c7\\u09a4\\u09be\\u09b0\\u09be \\u0995\\u09c0 \\u09ac\\u09b2\\u099b\\u09c7\\u09a8\",\"review_images\":null,\"review_items\":[{\"name\":\"\\u09a4\\u09be\\u09a8\\u09ad\\u09c0\\u09b0 \\u0986\\u09b9\\u09ae\\u09c7\\u09a6\",\"comment\":\"\\u09ab\\u09cd\\u09af\\u09be\\u09ac\\u09cd\\u09b0\\u09bf\\u0995\\u099f\\u09be \\u09b8\\u09a4\\u09cd\\u09af\\u09bf\\u0987 \\u0985\\u09a8\\u09c7\\u0995 \\u09a8\\u09b0\\u09ae \\u0993 \\u0986\\u09b0\\u09be\\u09ae\\u09a6\\u09be\\u09af\\u09bc\\u0995\\u0964 \\u09b8\\u09be\\u09b0\\u09be\\u09a6\\u09bf\\u09a8 \\u09aa\\u09b0\\u09c7 \\u09a5\\u09c7\\u0995\\u09c7\\u0993 \\u0995\\u09cb\\u09a8\\u09cb \\u0985\\u09b8\\u09cd\\u09ac\\u09b8\\u09cd\\u09a4\\u09bf \\u09b2\\u09be\\u0997\\u09c7 \\u09a8\\u09be\\u0964\"},{\"name\":\"\\u09b0\\u09be\\u09ab\\u09bf \\u09ae\\u09be\\u09b9\\u09ae\\u09c1\\u09a6\",\"comment\":\"\\u0993\\u09af\\u09bc\\u09c7\\u09b8\\u09cd\\u099f\\u09ac\\u09cd\\u09af\\u09be\\u09a8\\u09cd\\u09a1\\u09c7\\u09b0 \\u0995\\u09cb\\u09af\\u09bc\\u09be\\u09b2\\u09bf\\u099f\\u09bf \\u09a6\\u09be\\u09b0\\u09c1\\u09a3, \\u0995\\u09cb\\u09ae\\u09b0\\u09c7 \\u09a6\\u09be\\u0997 \\u09aa\\u09a1\\u09bc\\u09c7 \\u09a8\\u09be\\u0964 \\u0986\\u09ac\\u09be\\u09b0 \\u0985\\u09b0\\u09cd\\u09a1\\u09be\\u09b0 \\u0995\\u09b0\\u09ac\\u09cb \\u0987\\u09a8\\u09b6\\u09be\\u0986\\u09b2\\u09cd\\u09b2\\u09be\\u09b9\\u0964\"},{\"name\":\"\\u09b8\\u09be\\u0995\\u09bf\\u09ac \\u09b9\\u09be\\u09b8\\u09be\\u09a8\",\"comment\":\"\\u098f\\u0995\\u09a6\\u09ae \\u099b\\u09ac\\u09bf\\u09b0 \\u09ae\\u09a4\\u09cb \\u09aa\\u09cd\\u09b0\\u09a1\\u09be\\u0995\\u09cd\\u099f \\u09aa\\u09c7\\u09af\\u09bc\\u09c7\\u099b\\u09bf\\u0964 \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf\\u0993 \\u0996\\u09c1\\u09ac \\u09a6\\u09cd\\u09b0\\u09c1\\u09a4 \\u099b\\u09bf\\u09b2\\u0964\"}],\"show_size_chart\":1,\"size_chart_heading\":\"\\u09b8\\u09be\\u0987\\u099c \\u099a\\u09be\\u09b0\\u09cd\\u099f\",\"size_col1_heading\":\"\\u09b8\\u09be\\u0987\\u099c\",\"size_col2_heading\":\"\\u0995\\u09cb\\u09ae\\u09b0 (\\u0987\\u099e\\u09cd\\u099a\\u09bf)\",\"size_col3_heading\":\"\\u09b2\\u09ae\\u09cd\\u09ac\\u09be (\\u0987\\u099e\\u09cd\\u099a\\u09bf)\",\"size_chart_rows\":[{\"size\":\"S\",\"col1\":\"\\u09e8\\u09ee-\\u09e9\\u09e6\",\"col2\":\"\\u09e7\\u09ea.\\u09eb\"},{\"size\":\"M\",\"col1\":\"\\u09e9\\u09e6-\\u09e9\\u09e8\",\"col2\":\"\\u09e7\\u09eb\"},{\"size\":\"L\",\"col1\":\"\\u09e9\\u09e8-\\u09e9\\u09ea\",\"col2\":\"\\u09e7\\u09ec\"},{\"size\":\"XL\",\"col1\":\"\\u09e9\\u09ea-\\u09e9\\u09ec\",\"col2\":\"\\u09e7\\u09ed\"},{\"size\":\"XXL\",\"col1\":\"\\u09e9\\u09ec-\\u09ea\\u09e6\",\"col2\":\"\\u09e7\\u09ed.\\u09eb\"}],\"size_tip\":\"\\u0995\\u09cb\\u09ae\\u09b0\\u09c7\\u09b0 \\u09b8\\u09ac\\u099a\\u09c7\\u09af\\u09bc\\u09c7 \\u09b8\\u09b0\\u09c1 \\u0985\\u0982\\u09b6\\u09c7 \\u09ab\\u09bf\\u09a4\\u09be \\u09aa\\u09c7\\u0981\\u099a\\u09bf\\u09af\\u09bc\\u09c7 \\u09ae\\u09be\\u09aa\\u09c1\\u09a8\\u0964\",\"size_note\":\"\\u09a6\\u09c1\\u0987 \\u09b8\\u09be\\u0987\\u099c\\u09c7\\u09b0 \\u09ae\\u09be\\u099d\\u09be\\u09ae\\u09be\\u099d\\u09bf \\u09b9\\u09b2\\u09c7 \\u09ac\\u09a1\\u09bc \\u09b8\\u09be\\u0987\\u099c\\u099f\\u09be \\u09a8\\u09bf\\u09a8\\u0964\",\"show_policy\":1,\"order_heading\":\"\\u0985\\u09b0\\u09cd\\u09a1\\u09be\\u09b0 \\u0995\\u09b0\\u09a4\\u09c7 \\u09ab\\u09b0\\u09cd\\u09ae\\u099f\\u09bf \\u09aa\\u09c2\\u09b0\\u09a3 \\u0995\\u09b0\\u09c1\\u09a8\",\"order_shipping_note\":\"\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc\\u09c7\\u09b0 \\u099c\\u09a8\\u09cd\\u09af \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf\",\"policy_heading\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u0993 \\u098f\\u0995\\u09cd\\u09b8\\u099a\\u09c7\\u099e\\u09cd\\u099c\",\"policy_rows\":[{\"label\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09b8\\u09ae\\u09af\\u09bc\",\"value\":\"\\u09a2\\u09be\\u0995\\u09be\\u09af\\u09bc \\u09e7-\\u09e8 \\u0995\\u09be\\u09b0\\u09cd\\u09af\\u09a6\\u09bf\\u09ac\\u09b8, \\u09a2\\u09be\\u0995\\u09be\\u09b0 \\u09ac\\u09be\\u0987\\u09b0\\u09c7 \\u09e8-\\u09ea \\u0995\\u09be\\u09b0\\u09cd\\u09af\\u09a6\\u09bf\\u09ac\\u09b8\"},{\"label\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u099a\\u09be\\u09b0\\u09cd\\u099c\",\"value\":\"\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc\\u09c7\\u09b0 \\u099c\\u09a8\\u09cd\\u09af \\u09b8\\u09be\\u09b0\\u09be \\u09a6\\u09c7\\u09b6\\u09c7 \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf\"},{\"label\":\"\\u09aa\\u09c7\\u09ae\\u09c7\\u09a8\\u09cd\\u099f\",\"value\":\"\\u0995\\u09cd\\u09af\\u09be\\u09b6 \\u0985\\u09a8 \\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf, \\u09aa\\u09a3\\u09cd\\u09af \\u09b9\\u09be\\u09a4\\u09c7 \\u09aa\\u09c7\\u09af\\u09bc\\u09c7 \\u099f\\u09be\\u0995\\u09be \\u09a6\\u09bf\\u09a8\"},{\"label\":\"\\u098f\\u0995\\u09cd\\u09b8\\u099a\\u09c7\\u099e\\u09cd\\u099c\",\"value\":\"\\u0986\\u09ae\\u09be\\u09a6\\u09c7\\u09b0 \\u09ad\\u09c1\\u09b2 \\u09b9\\u09b2\\u09c7 \\u098f\\u0995\\u09cd\\u09b8\\u099a\\u09c7\\u099e\\u09cd\\u099c \\u0995\\u09b0\\u09c7 \\u09a6\\u09c7\\u09ac\\u0964 \\u09ed \\u09a6\\u09bf\\u09a8\\u09c7\\u09b0 \\u09ad\\u09bf\\u09a4\\u09b0 \\u099c\\u09be\\u09a8\\u09be\\u09a4\\u09c7 \\u09b9\\u09ac\\u09c7, \\u0985\\u09ac\\u09cd\\u09af\\u09ac\\u09b9\\u09c3\\u09a4 \\u0993 \\u099f\\u09cd\\u09af\\u09be\\u0997 \\u09a5\\u09be\\u0995\\u09a4\\u09c7 \\u09b9\\u09ac\\u09c7\\u0964 \\u09a7\\u09cb\\u09af\\u09bc\\u09be \\u09af\\u09be\\u09ac\\u09c7 \\u09a8\\u09be\\u0964\"}],\"bottom_cta_heading\":\"\\u0986\\u099c\\u0987 \\u0986\\u09b0\\u09be\\u09ae\\u099f\\u09be \\u09ac\\u09a6\\u09b2\\u09c7 \\u09ab\\u09c7\\u09b2\\u09c1\\u09a8\",\"bottom_cta_badge\":\"\\u09a1\\u09c7\\u09b2\\u09bf\\u09ad\\u09be\\u09b0\\u09bf \\u09ab\\u09cd\\u09b0\\u09bf (\\u09b8\\u09c0\\u09ae\\u09bf\\u09a4 \\u09b8\\u09ae\\u09af\\u09bc)\",\"footer_company\":\"Innovations Ltd.\",\"footer_phone\":\"01811762186\",\"footer_address\":\"\\u09e7\\u09ef\\u09e8-\\u09e7\\u09ef\\u09e9, \\u0987\\u09b7\\u09cd\\u099f\\u09be\\u09b0\\u09cd\\u09a3 \\u09ac\\u09a8\\u09ac\\u09c0\\u09a5\\u09bf \\u09b6\\u09aa\\u09bf\\u0982 \\u0995\\u09ae\\u09aa\\u09cd\\u09b2\\u09c7\\u0995\\u09cd\\u09b8, \\u09b8\\u09be\\u0989\\u09a5 \\u09ac\\u09a8\\u09b6\\u09cd\\u09b0\\u09c0, \\u09a2\\u09be\\u0995\\u09be\\u0964\",\"footer_copyright\":\"\\u00a9 \\u09e8\\u09e6\\u09e8\\u09ec WISEMAN Innovations Ltd.\"}', 1, '2026-11-17 00:13:57', '2026-12-08 22:44:14');
 
 -- @@TABLE:languages
 CREATE TABLE IF NOT EXISTS `languages` (
@@ -50367,7 +50379,8 @@ INSERT IGNORE INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (3, '2026_08_29_000001_create_size_stocks_table', 2),
 (4, '2026_08_29_000010_add_variant_to_pos_purchase_items', 3),
 (5, '2026_08_29_000020_create_pos_supplier_payments_table', 4),
-(6, '2026_08_29_000030_add_color_size_to_order_details_table', 5);
+(6, '2026_08_29_000030_add_color_size_to_order_details_table', 5),
+(7, '2026_12_08_000001_add_template_and_content_to_landing_pages_table', 6);
 
 -- @@TABLE:notifications
 CREATE TABLE IF NOT EXISTS `notifications` (
@@ -50403,6 +50416,7 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('10b0585f-955c-4e45-ad32-6249442dc43a', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":28,\"order_code\":\"20220601-17424280\",\"user_id\":29,\"seller_id\":9,\"status\":\"placed\"}', '2022-06-04 19:29:19', '2022-06-01 23:43:13', '2022-06-04 19:29:19'),
 ('114844bb-f126-4d58-ae6b-7dd14379a64d', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":176,\"order_code\":\"20261114-02234960\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-14 02:24:39', '2026-11-14 02:24:39'),
 ('154b2a7f-4f44-428f-84a9-4e48ea24af9b', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":101,\"order_code\":\"20260811-13173682\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', '2026-08-29 11:51:17', '2026-08-11 13:18:03', '2026-08-29 11:51:17'),
+('15b90f0e-7488-40de-9121-95d764ec6e97', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 18:04:59', '2026-11-27 18:04:59'),
 ('18628a2d-0aa5-409b-9c51-61801a4b2441', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":27,\"order_code\":\"20220320-12554377\",\"user_id\":27,\"seller_id\":9,\"status\":\"placed\"}', '2022-03-22 11:55:11', '2022-03-20 18:56:15', '2022-03-22 11:55:11'),
 ('1e5b84ec-21c5-47e4-a503-dff45ad152db', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":180,\"order_code\":\"20261127-17153692\",\"user_id\":67,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:17:19', '2026-11-27 17:17:19'),
 ('1e9cb0b2-f3af-441f-87d6-e03cece8ebcd', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":83,\"order_code\":\"20241127-22395728\",\"user_id\":49,\"seller_id\":27,\"status\":\"picked_up\"}', '2026-08-29 11:51:17', '2024-11-28 17:11:13', '2026-08-29 11:51:17'),
@@ -50411,6 +50425,8 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('2a4d214e-470e-4d6d-8796-731dcf3e498b', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":114,\"order_code\":\"20260822-14490815\",\"user_id\":68,\"seller_id\":27,\"status\":\"delivered\"}', NULL, '2026-08-23 02:36:19', '2026-08-23 02:36:19'),
 ('2b6353a4-042d-4162-a7bf-ab5be8fa2db5', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 42, '{\"order_id\":46,\"order_code\":\"20240304-16571048\",\"user_id\":42,\"seller_id\":27,\"status\":\"placed\"}', NULL, '2024-03-04 21:57:12', '2024-03-04 21:57:12'),
 ('2d7457c2-5db8-478b-8789-2c5bf9afa4c4', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 74, '{\"order_id\":173,\"order_code\":\"20261114-02015337\",\"user_id\":74,\"seller_id\":27,\"status\":\"placed\"}', NULL, '2026-11-14 02:01:54', '2026-11-14 02:01:54'),
+('2dc1b00c-0c58-4c45-9b40-0056f91c98e8', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 17:46:13', '2026-11-27 17:46:13'),
+('2f21e6ba-5adb-4fe2-83f9-49f1061f0bf1', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:46:59', '2026-11-27 17:46:59'),
 ('3237fc0e-1d1a-446b-a59a-bcd0565f47fb', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":21,\"order_code\":\"20220314-11281253\",\"user_id\":23,\"seller_id\":9,\"status\":\"placed\"}', '2022-03-16 11:52:58', '2022-03-14 16:28:14', '2022-03-16 11:52:58'),
 ('3a761642-c52f-46cc-86dd-000809c67605', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":106,\"order_code\":\"20260813-11383177\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', '2026-08-29 11:51:17', '2026-08-13 11:39:06', '2026-08-29 11:51:17'),
 ('3e79747d-1f75-4092-bbfa-6f2ff2a02e8e', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 29, '{\"order_id\":28,\"order_code\":\"20220601-17424280\",\"user_id\":29,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-06-01 23:43:13', '2022-06-01 23:43:13'),
@@ -50418,6 +50434,7 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('41b979b4-6290-49bb-840f-8487f512307c', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":27,\"order_code\":\"20220320-12554377\",\"user_id\":27,\"seller_id\":9,\"status\":\"placed\"}', '2023-11-25 21:57:33', '2022-03-20 18:56:15', '2023-11-25 21:57:33'),
 ('4255c641-1460-4e6e-a556-2509436f2172', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":108,\"order_code\":\"20260815-01171699\",\"user_id\":27,\"seller_id\":27,\"status\":\"confirmed\"}', '2026-08-29 11:51:16', '2026-08-15 01:31:53', '2026-08-29 11:51:16'),
 ('4440d16d-c03b-4e95-8734-263c0d1e7070', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":101,\"order_code\":\"20260811-13173682\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-08-11 13:18:03', '2026-08-11 13:18:03'),
+('4bf88fd6-8665-4723-8da2-470dcfa845c4', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 18:04:59', '2026-11-27 18:04:59'),
 ('4f2d8c0c-08e9-48d1-a79c-729dab6b875f', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 29, '{\"order_id\":28,\"order_code\":\"20220601-17424280\",\"user_id\":29,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-06-01 23:44:16', '2022-06-01 23:44:16'),
 ('4fabd471-0cf7-4531-ab67-924983730bf8', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":26,\"order_code\":\"20220320-12471447\",\"user_id\":28,\"seller_id\":9,\"status\":\"placed\"}', '2022-03-22 11:55:11', '2022-03-20 18:47:46', '2022-03-22 11:55:11'),
 ('51422120-6268-4c26-af62-a4cdd78d5ab2', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":11,\"order_code\":\"20231011-11264198\",\"user_id\":34,\"seller_id\":27,\"status\":\"placed\"}', '2023-11-25 21:57:33', '2023-10-11 11:27:11', '2023-11-25 21:57:33'),
@@ -50426,11 +50443,14 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('55c82828-138d-4c32-905f-d6cfde6ef43d', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":108,\"order_code\":\"20260815-01171699\",\"user_id\":27,\"seller_id\":27,\"status\":\"picked_up\"}', '2026-08-29 11:51:16', '2026-08-15 01:32:51', '2026-08-29 11:51:16'),
 ('56fec3a7-2cad-4aa1-8581-22be607c6374', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 67, '{\"order_id\":106,\"order_code\":\"20260813-11383177\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-08-13 11:39:06', '2026-08-13 11:39:06'),
 ('5b727c36-7c3c-4d80-ae9f-20300837783a', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":180,\"order_code\":\"20261127-17153692\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 17:16:48', '2026-11-27 17:16:48'),
+('635fe168-0699-4f1c-9904-a669a0d0a52e', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":183,\"order_code\":\"20261127-18215099\",\"user_id\":75,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 18:22:08', '2026-11-27 18:22:08'),
 ('6c35a9fb-7903-4b88-8d71-7b3072d925d2', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":108,\"order_code\":\"20260815-01171699\",\"user_id\":27,\"seller_id\":27,\"status\":\"placed\"}', '2026-08-29 11:51:16', '2026-08-15 01:17:31', '2026-08-29 11:51:16'),
 ('6efc8be2-df4a-4d3b-b618-f74d2599d415', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 67, '{\"order_id\":124,\"order_code\":\"20260829-13375885\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-08-29 13:40:46', '2026-08-29 13:40:46'),
 ('6f922556-8248-49e5-ba72-b82e891b7208', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":173,\"order_code\":\"20261114-02015337\",\"user_id\":74,\"seller_id\":27,\"status\":\"placed\"}', NULL, '2026-11-14 02:01:54', '2026-11-14 02:01:54'),
 ('70424ddc-5797-46c2-8dd8-b0765fcdab91', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":101,\"order_code\":\"20260811-13173682\",\"user_id\":68,\"seller_id\":27,\"status\":\"delivered\"}', NULL, '2026-08-11 13:18:07', '2026-08-11 13:18:07'),
+('73d9d008-f218-4597-b731-9da45aeabcf1', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":174,\"order_code\":\"20261114-02102221\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:49:16', '2026-11-27 17:49:16'),
 ('781adaf8-be4a-46a8-a873-cd19a5c259ca', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":176,\"order_code\":\"20261114-02234960\",\"user_id\":68,\"seller_id\":27,\"status\":\"delivered\"}', NULL, '2026-11-14 02:25:18', '2026-11-14 02:25:18'),
+('78bca8b8-e647-48f0-838c-fdba323957f9', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 17:46:13', '2026-11-27 17:46:13'),
 ('7af23c14-cb71-4c1c-8349-e03520649a45', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":114,\"order_code\":\"20260822-14490815\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-08-23 02:35:48', '2026-08-23 02:35:48'),
 ('7de54516-b5fb-4264-864e-24b7110ef4cb', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 67, '{\"order_id\":180,\"order_code\":\"20261127-17153692\",\"user_id\":67,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:17:19', '2026-11-27 17:17:19'),
 ('7f6cb403-cf2b-42e5-a82d-06cd02300efc', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":101,\"order_code\":\"20260811-13173682\",\"user_id\":68,\"seller_id\":27,\"status\":\"paid\"}', NULL, '2026-08-11 13:18:11', '2026-08-11 13:18:11'),
@@ -50438,6 +50458,7 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('85bc22ee-c913-4ff6-89a5-020dd1984723', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 28, '{\"order_id\":24,\"order_code\":\"20220320-11331423\",\"user_id\":28,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-03-20 17:33:46', '2022-03-20 17:33:46'),
 ('8dade85c-00d6-46a7-8b3f-61ff63e6b847', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 18, '{\"order_id\":18,\"order_code\":\"20220228-04004995\",\"user_id\":18,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-02-28 09:00:51', '2022-02-28 09:00:51'),
 ('8de20c2b-055f-4417-afae-fac77b44dcee', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":175,\"order_code\":\"20261114-02215552\",\"user_id\":74,\"seller_id\":27,\"status\":\"placed\"}', NULL, '2026-11-14 02:21:56', '2026-11-14 02:21:56'),
+('90f5b05d-6813-41dc-ab96-3a43fc7cdbb4', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":178,\"order_code\":\"20261114-12415195\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:46:59', '2026-11-27 17:46:59'),
 ('92090502-be85-4fb0-8a62-449b2357259f', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 68, '{\"order_id\":111,\"order_code\":\"20260821-19365151\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-08-21 19:39:13', '2026-08-21 19:39:13'),
 ('96464b5b-fe71-4d10-858a-d52231a07646', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":46,\"order_code\":\"20240304-16571048\",\"user_id\":42,\"seller_id\":27,\"status\":\"placed\"}', '2024-03-21 04:23:17', '2024-03-04 21:57:11', '2024-03-21 04:23:17'),
 ('9d290f56-170f-4bff-987e-990412f3af5d', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":1,\"order_code\":\"20220207-12283730\",\"user_id\":8,\"seller_id\":9,\"status\":\"placed\"}', '2022-02-09 22:57:44', '2022-02-07 17:28:41', '2022-02-09 22:57:44'),
@@ -50454,6 +50475,7 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('b79c8d78-3c4e-444a-80f6-7012c3631ab2', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":171,\"order_code\":\"20261114-00232364\",\"user_id\":68,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-14 00:28:22', '2026-11-14 00:28:22'),
 ('ba456887-682a-4af5-b846-9ab037a812d4', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 67, '{\"order_id\":180,\"order_code\":\"20261127-17153692\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 17:16:48', '2026-11-27 17:16:48'),
 ('bab7c9d1-de6d-4b29-b81c-44d28c8390ee', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":124,\"order_code\":\"20260829-13375885\",\"user_id\":67,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-08-29 13:40:46', '2026-08-29 13:40:46'),
+('bce3d6aa-fcef-4b74-ad3b-953a6de58f5b', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":174,\"order_code\":\"20261114-02102221\",\"user_id\":68,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2026-11-27 17:49:16', '2026-11-27 17:49:16'),
 ('bd099444-9993-4490-af20-06d96c1703d2', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":114,\"order_code\":\"20260822-14490815\",\"user_id\":68,\"seller_id\":27,\"status\":\"paid\"}', '2026-08-29 11:51:16', '2026-08-23 02:36:12', '2026-08-29 11:51:16'),
 ('c0767555-fd18-458b-8370-5e8611d9fb88', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 31, '{\"order_id\":9,\"order_code\":\"20231011-11012041\",\"user_id\":31,\"seller_id\":27,\"status\":\"placed\"}', NULL, '2023-10-11 11:01:54', '2023-10-11 11:01:54'),
 ('c0ea769d-82ec-4eee-8ea9-cc0c594689d4', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 49, '{\"order_id\":83,\"order_code\":\"20241127-22395728\",\"user_id\":49,\"seller_id\":27,\"status\":\"picked_up\"}', NULL, '2024-11-28 17:11:13', '2024-11-28 17:11:13'),
@@ -50469,6 +50491,7 @@ INSERT IGNORE INTO `notifications` (`id`, `type`, `notifiable_type`, `notifiable
 ('e398ee9d-64fa-45a1-b73a-73621fef7f35', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":23,\"order_code\":\"20220320-11012155\",\"user_id\":27,\"seller_id\":9,\"status\":\"placed\"}', '2023-11-25 21:57:33', '2022-03-20 17:01:54', '2023-11-25 21:57:33'),
 ('e540c12f-0448-41b6-8fcb-e74f641baa5f', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 8, '{\"order_id\":7,\"order_code\":\"20220215-09510622\",\"user_id\":8,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-02-15 14:51:09', '2022-02-15 14:51:09'),
 ('e5757f17-0837-4e57-bb90-8d31795e1235', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":12,\"order_code\":\"20231011-11320493\",\"user_id\":34,\"seller_id\":27,\"status\":\"placed\"}', '2023-11-25 21:57:33', '2023-10-11 11:32:38', '2023-11-25 21:57:33'),
+('e70d261c-1991-47d3-b55a-947c02764251', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 75, '{\"order_id\":183,\"order_code\":\"20261127-18215099\",\"user_id\":75,\"seller_id\":27,\"status\":\"confirmed\"}', NULL, '2026-11-27 18:22:08', '2026-11-27 18:22:08'),
 ('e7958ee7-816a-4640-9b4a-b60930bbc5ee', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":108,\"order_code\":\"20260815-01171699\",\"user_id\":27,\"seller_id\":27,\"status\":\"on_the_way\"}', '2026-08-29 11:51:16', '2026-08-15 01:32:59', '2026-08-29 11:51:16'),
 ('ed69f496-9a30-43f9-9538-6c95abef32a7', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 9, '{\"order_id\":2,\"order_code\":\"20220606-12230879\",\"user_id\":26,\"seller_id\":9,\"status\":\"placed\"}', NULL, '2022-06-06 18:23:39', '2022-06-06 18:23:39'),
 ('f47adfae-ca69-4b73-b28a-b97a837fe0d6', 'App\\Notifications\\OrderNotification', 'App\\Models\\User', 27, '{\"order_id\":108,\"order_code\":\"20260815-01171699\",\"user_id\":27,\"seller_id\":27,\"status\":\"delivered\"}', '2026-08-29 11:51:16', '2026-08-15 01:33:12', '2026-08-29 11:51:16'),
@@ -50496,7 +50519,10 @@ CREATE TABLE IF NOT EXISTS `order_details` (
   `product_referral_code` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `order_details_order_id_index` (`order_id`),
+  KEY `order_details_product_id_index` (`product_id`),
+  KEY `order_details_seller_id_index` (`seller_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- @@COLUMN:order_details|id|`id` int(11) NOT NULL AUTO_INCREMENT
@@ -50518,20 +50544,13 @@ CREATE TABLE IF NOT EXISTS `order_details` (
 -- @@COLUMN:order_details|created_at|`created_at` timestamp NOT NULL DEFAULT current_timestamp()
 -- @@COLUMN:order_details|updated_at|`updated_at` timestamp NOT NULL DEFAULT current_timestamp()
 -- @@KEY:order_details|PRIMARY KEY (`id`)
+-- @@KEY:order_details|KEY `order_details_order_id_index` (`order_id`)
+-- @@KEY:order_details|KEY `order_details_product_id_index` (`product_id`)
+-- @@KEY:order_details|KEY `order_details_seller_id_index` (`seller_id`)
 
 -- @@DATA:order_details
 INSERT IGNORE INTO `order_details` (`id`, `order_id`, `seller_id`, `product_id`, `variation`, `color`, `size`, `price`, `tax`, `shipping_cost`, `quantity`, `payment_status`, `delivery_status`, `shipping_type`, `pickup_point_id`, `product_referral_code`, `created_at`, `updated_at`) VALUES
-(205, 172, 27, 293, 'S', NULL, 'S', 790, 0, 60, 1, 'unpaid', 'confirmed', 'In Dhaka City', NULL, NULL, '2026-11-14 01:58:35', '2026-11-14 01:58:35'),
-(206, 173, 27, 291, 28, NULL, 28, 891, 0, 60, 1, 'unpaid', 'pending', 'home_delivery', NULL, NULL, '2026-11-14 02:01:53', '2026-11-14 02:01:53'),
-(207, 174, 27, 291, 28, NULL, 28, 891, 0, 0, 1, 'unpaid', 'pending', NULL, NULL, NULL, '2026-11-14 02:10:22', '2026-11-14 02:10:22'),
-(208, 175, 27, 305, 'S', NULL, 'S', 801, 0, 30, 1, 'unpaid', 'pending', 'home_delivery', NULL, NULL, '2026-11-14 02:21:55', '2026-11-14 02:21:55'),
-(209, 175, 27, 293, 'M', NULL, 'M', 750, 0, 30, 1, 'unpaid', 'pending', 'home_delivery', NULL, NULL, '2026-11-14 02:21:55', '2026-11-14 02:21:55'),
-(210, 176, 27, 290, 30, NULL, 30, 1782, 0, 0, 2, 'unpaid', 'delivered', NULL, NULL, NULL, '2026-11-14 02:23:49', '2026-11-14 02:25:18'),
-(211, 177, 27, 292, 'Black', 'Black', NULL, 1071, 0, 0, 1, 'unpaid', 'pending', NULL, NULL, NULL, '2026-11-14 12:26:50', '2026-11-14 12:26:50'),
-(212, 178, 27, 304, 'XL', NULL, 'XL', 880, 0, 0, 1, 'unpaid', 'pending', NULL, NULL, NULL, '2026-11-14 12:41:51', '2026-11-14 12:41:51'),
-(213, 178, 27, 290, 30, NULL, 30, 891, 0, 0, 1, 'unpaid', 'pending', NULL, NULL, NULL, '2026-11-14 12:41:51', '2026-11-14 12:41:51'),
-(214, 179, 27, 291, 30, NULL, 30, 891, 0, 0, 1, 'unpaid', 'pending', NULL, NULL, NULL, '2026-11-16 03:39:08', '2026-11-16 03:39:08'),
-(215, 180, 27, 305, 'M', NULL, 'M', 445, 0, 100, 1, 'unpaid', 'picked_up', 'Sub Area', NULL, NULL, '2026-11-27 17:15:36', '2026-11-27 17:17:19');
+(217, 184, 27, 304, 'XXL', NULL, 'XXL', 880, 0, 60, 1, 'unpaid', 'pending', 'Inside Dhaka', NULL, NULL, '2026-11-27 18:32:18', '2026-11-27 18:32:18');
 
 -- @@TABLE:orders
 CREATE TABLE IF NOT EXISTS `orders` (
@@ -50562,7 +50581,14 @@ CREATE TABLE IF NOT EXISTS `orders` (
   `shipping_type` varchar(255) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `orders_code_index` (`code`(1024)),
+  KEY `orders_user_id_index` (`user_id`),
+  KEY `orders_seller_id_index` (`seller_id`),
+  KEY `orders_delivery_status_index` (`delivery_status`),
+  KEY `orders_payment_status_index` (`payment_status`),
+  KEY `orders_created_at_index` (`created_at`),
+  KEY `orders_combined_order_id_index` (`combined_order_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 -- @@COLUMN:orders|id|`id` int(11) NOT NULL AUTO_INCREMENT
@@ -50593,18 +50619,17 @@ CREATE TABLE IF NOT EXISTS `orders` (
 -- @@COLUMN:orders|created_at|`created_at` timestamp NOT NULL DEFAULT current_timestamp()
 -- @@COLUMN:orders|updated_at|`updated_at` timestamp NOT NULL DEFAULT current_timestamp()
 -- @@KEY:orders|PRIMARY KEY (`id`)
+-- @@KEY:orders|KEY `orders_code_index` (`code`(1024))
+-- @@KEY:orders|KEY `orders_user_id_index` (`user_id`)
+-- @@KEY:orders|KEY `orders_seller_id_index` (`seller_id`)
+-- @@KEY:orders|KEY `orders_delivery_status_index` (`delivery_status`)
+-- @@KEY:orders|KEY `orders_payment_status_index` (`payment_status`)
+-- @@KEY:orders|KEY `orders_created_at_index` (`created_at`)
+-- @@KEY:orders|KEY `orders_combined_order_id_index` (`combined_order_id`)
 
 -- @@DATA:orders
 INSERT IGNORE INTO `orders` (`id`, `combined_order_id`, `user_id`, `guest_id`, `seller_id`, `shipping_address`, `delivery_status`, `payment_type`, `manual_payment`, `manual_payment_data`, `payment_status`, `payment_details`, `grand_total`, `coupon_discount`, `code`, `tracking_code`, `pathao_consignment_id`, `pathao_delivery_fee`, `pathao_order_status`, `date`, `viewed`, `delivery_viewed`, `payment_status_viewed`, `commission_calculated`, `shipping_type`, `created_at`, `updated_at`) VALUES
-(172, 201, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"In Dhaka City\",\"postal_code\":\"null\",\"phone\":\"01811762186\",\"delivery_area\":\"In Dhaka City\"}', 'confirmed', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 850, 0, '20261114-01583555', NULL, NULL, NULL, NULL, 1794599915, 0, 0, 0, 0, 'In Dhaka City', '2026-11-14 01:58:35', '2026-11-14 01:58:35'),
-(173, 202, 74, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"shuvro.sa784@gmail.com\",\"address\":\"House 93, Road 20\\/2, Block K, South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"Dhaka\",\"city\":\"Dhaka\",\"postal_code\":\"1218\",\"phone\":\"+8801811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 951, 0, '20261114-02015337', NULL, NULL, NULL, NULL, 1794600113, 0, 0, 0, 0, NULL, '2026-11-14 02:01:53', '2026-11-14 02:01:53'),
-(174, 203, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 891, 0, '20261114-02102221', NULL, NULL, NULL, NULL, 1794600622, 0, 0, 0, 0, NULL, '2026-11-14 02:10:22', '2026-11-14 02:10:22'),
-(175, 204, 74, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"shuvro.sa784@gmail.com\",\"address\":\"House 93, Road 20\\/2, Block K, South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"Dhaka\",\"city\":\"Dhaka\",\"postal_code\":\"1218\",\"phone\":\"+8801811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 1611, 0, '20261114-02215552', NULL, NULL, NULL, NULL, 1794601315, 0, 0, 0, 0, NULL, '2026-11-14 02:21:55', '2026-11-14 02:21:55'),
-(176, 205, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 'delivered', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 1782, 0, '20261114-02234960', NULL, NULL, NULL, NULL, 1794601429, 0, 0, 0, 0, NULL, '2026-11-14 02:23:49', '2026-11-14 02:25:18'),
-(177, 206, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 1071, 0, '20261114-12265098', NULL, NULL, NULL, NULL, 1794637610, 0, 0, 0, 0, NULL, '2026-11-14 12:26:50', '2026-11-14 12:26:50'),
-(178, 207, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 1771, 0, '20261114-12415195', NULL, NULL, NULL, NULL, 1794638511, 0, 0, 0, 0, NULL, '2026-11-14 12:41:51', '2026-11-14 12:41:51'),
-(179, 208, 68, NULL, 27, '{\"name\":\"Md. Abul Kalam Azad\",\"email\":\"customer@gmail.com\",\"address\":\"122\\/F South Banasree, Dhaka\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":null,\"postal_code\":\"null\",\"phone\":\"01811762186\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 891, 0, '20261116-03390899', NULL, NULL, NULL, NULL, 1794778748, 0, 0, 0, 0, NULL, '2026-11-16 03:39:08', '2026-11-16 03:39:08'),
-(180, 209, 67, NULL, 27, '{\"name\":\"Tomal Krishna Howlader\",\"email\":\"customer@gmail.com\",\"address\":\"Home-288\\/Baksatra, Kaodiya, Saver\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Sub Area\",\"postal_code\":\"null\",\"phone\":\"01720331586\"}', 'picked_up', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 545, 0, '20261127-17153692', 'DW271126WGA3G4', 'DW271126WGA3G4', 80.00, 'Pending', 1795778136, 0, 0, 0, 0, 'Sub Area', '2026-11-27 17:15:36', '2026-11-27 17:32:35');
+(184, 213, 75, NULL, 27, '{\"name\":\"Mohammad Arif\",\"email\":\"customer@gmail.com\",\"address\":\"Regus Dhaka Business Center, UTC Building. (Level-19), 8 Panthpoth,\",\"country\":\"Bangladesh\",\"state\":\"null\",\"city\":\"Inside Dhaka\",\"postal_code\":\"null\",\"phone\":\"01616318098\"}', 'pending', 'cash_on_delivery', 0, NULL, 'unpaid', NULL, 940, 0, '20261127-18321849', 'DW271126CNA3VG', 'DW271126CNA3VG', 60.00, 'Pending', 1795782738, 0, 0, 0, 0, 'Inside Dhaka', '2026-11-27 18:32:18', '2026-11-27 18:32:28');
 
 -- @@TABLE:otp_configurations
 CREATE TABLE IF NOT EXISTS `otp_configurations` (
@@ -51527,20 +51552,20 @@ INSERT IGNORE INTO `product_stocks` (`id`, `product_id`, `variant`, `sku`, `pric
 (67, 42, '', NULL, 499, 50, NULL, '2022-02-09 16:10:20', '2022-06-04 19:29:34'),
 (108, 43, '', NULL, 1699, 50, NULL, '2022-03-08 10:04:48', '2022-03-08 10:04:48'),
 (117, 45, '', NULL, 280, 63, NULL, '2022-03-17 22:35:46', '2022-06-04 19:29:34'),
-(1182, 292, 'Black', NULL, 1190, 9, NULL, '2026-08-21 19:13:27', '2026-11-14 12:26:50'),
+(1182, 292, 'Black', NULL, 1190, 10, NULL, '2026-08-21 19:13:27', '2026-11-27 18:20:00'),
 (1191, 297, '', NULL, 1890, 15, NULL, '2026-08-23 00:31:06', '2026-08-23 00:31:06'),
 (1195, 298, '', NULL, 2400, 10, NULL, '2026-08-26 11:56:45', '2026-11-14 00:32:42'),
 (1196, 299, '', NULL, 690, 10, NULL, '2026-08-27 00:07:47', '2026-08-27 00:07:47'),
 (1197, 300, '', NULL, 690, 10, NULL, '2026-08-27 00:16:08', '2026-08-27 00:16:08'),
 (1199, 301, '', NULL, 690, 6, NULL, '2026-08-27 00:21:34', '2026-08-27 00:21:34'),
 (1206, 303, '', NULL, 790, 20, NULL, '2026-08-27 00:45:02', '2026-08-27 00:45:02'),
-(1219, 305, 'S', NULL, 890, 24, NULL, '2026-08-29 11:17:06', '2026-11-14 02:21:55'),
-(1220, 305, 'M', NULL, 890, 3, NULL, '2026-08-29 11:17:07', '2026-11-27 17:15:36'),
+(1219, 305, 'S', NULL, 890, 25, NULL, '2026-08-29 11:17:06', '2026-11-27 18:20:00'),
+(1220, 305, 'M', NULL, 890, 4, NULL, '2026-08-29 11:17:07', '2026-11-27 18:20:00'),
 (1221, 305, 'L', NULL, 890, 5, NULL, '2026-08-29 11:17:07', '2026-08-29 11:17:07'),
 (1222, 305, 'XL', NULL, 890, 5, NULL, '2026-08-29 11:17:07', '2026-08-29 11:17:07'),
 (1223, 305, 'XXL', NULL, 890, 6, NULL, '2026-08-29 11:17:07', '2026-08-29 11:17:07'),
-(1238, 291, 28, 28, 990, 48, NULL, '2026-08-29 14:33:33', '2026-11-14 02:10:22'),
-(1239, 291, 30, 30, 990, 9, NULL, '2026-08-29 14:33:33', '2026-11-16 03:39:08'),
+(1238, 291, 28, 28, 990, 50, NULL, '2026-08-29 14:33:33', '2026-11-27 18:20:00'),
+(1239, 291, 30, 30, 990, 10, NULL, '2026-08-29 14:33:33', '2026-11-27 18:20:00'),
 (1240, 291, 32, 32, 990, 10, NULL, '2026-08-29 14:33:33', '2026-08-29 14:33:33'),
 (1241, 291, 34, 34, 990, 10, NULL, '2026-08-29 14:33:33', '2026-08-29 14:33:33'),
 (1242, 291, 36, 36, 990, 10, NULL, '2026-08-29 14:33:33', '2026-08-29 14:33:33'),
@@ -51557,13 +51582,13 @@ INSERT IGNORE INTO `product_stocks` (`id`, `product_id`, `variant`, `sku`, `pric
 (1265, 296, 'M', 'M', 1890, 10, NULL, '2026-08-30 02:08:35', '2026-11-14 00:32:42'),
 (1266, 296, 'L', 'L', 1890, 10, NULL, '2026-08-30 02:08:35', '2026-08-30 02:08:35'),
 (1267, 296, 'XL', 'XL', 1890, 10, NULL, '2026-08-30 02:08:35', '2026-08-30 02:08:35'),
-(1272, 293, 'S', 'S', 790, 5, NULL, '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
-(1273, 293, 'M', 'M', 790, 5, NULL, '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
+(1272, 293, 'S', 'S', 790, 6, NULL, '2026-11-14 22:00:21', '2026-11-27 18:20:00'),
+(1273, 293, 'M', 'M', 790, 6, NULL, '2026-11-14 22:00:21', '2026-11-27 18:20:00'),
 (1274, 293, 'L', 'L', 790, 5, NULL, '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
 (1275, 293, 'XL', 'XL', 790, 5, NULL, '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
 (1276, 293, 'XXL', 'XXL', 790, 5, NULL, '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
 (1277, 290, 28, 28, 990, 10, NULL, '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
-(1278, 290, 30, 30, 990, 20, NULL, '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
+(1278, 290, 30, 30, 990, 23, NULL, '2026-11-20 00:59:48', '2026-11-27 18:20:00'),
 (1279, 290, 32, 32, 990, 30, NULL, '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
 (1280, 290, 34, 34, 990, 10, NULL, '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
 (1281, 290, 36, 36, 990, 20, NULL, '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
@@ -51571,13 +51596,13 @@ INSERT IGNORE INTO `product_stocks` (`id`, `product_id`, `variant`, `sku`, `pric
 (1283, 304, 'S', '', 890, 35, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
 (1284, 304, 'M', '', 890, 31, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
 (1285, 304, 'L', '', 890, 31, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1286, 304, 'XL', '', 890, 31, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1287, 304, 'XXL', '', 890, 31, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
+(1286, 304, 'XL', '', 890, 32, NULL, '2026-11-27 16:19:53', '2026-11-27 18:20:00'),
+(1287, 304, 'XXL', '', 890, 30, NULL, '2026-11-27 16:19:53', '2026-11-27 18:32:18'),
 (1288, 304, '3XL', '', 890, 31, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1289, 306, 'S', '', 1890, 12, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1290, 306, 'M', '', 1890, 9, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1291, 306, 'L', '', 1890, 9, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(1292, 306, 'XL', '', 1890, 9, NULL, '2026-11-27 16:19:53', '2026-11-27 16:19:53');
+(1293, 306, 'S', NULL, 1890, 12, NULL, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(1294, 306, 'M', NULL, 1890, 9, NULL, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(1295, 306, 'L', NULL, 1890, 9, NULL, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(1296, 306, 'XL', NULL, 1890, 9, NULL, '2026-12-11 15:42:28', '2026-12-11 15:42:28');
 
 -- @@TABLE:product_taxes
 CREATE TABLE IF NOT EXISTS `product_taxes` (
@@ -51905,8 +51930,8 @@ INSERT IGNORE INTO `product_taxes` (`id`, `product_id`, `tax_id`, `tax`, `tax_ty
 (518, 296, 3, 0, 'amount', '2026-08-30 02:08:35', '2026-08-30 02:08:35'),
 (520, 293, 3, 0, 'amount', '2026-11-14 22:00:21', '2026-11-14 22:00:21'),
 (521, 290, 3, 0, 'amount', '2026-11-20 00:59:48', '2026-11-20 00:59:48'),
-(522, 306, 3, 0, 'amount', '2026-11-27 01:10:32', '2026-11-27 01:10:32'),
-(524, 304, 3, 0, 'amount', '2026-11-27 01:12:51', '2026-11-27 01:12:51');
+(524, 304, 3, 0, 'amount', '2026-11-27 01:12:51', '2026-11-27 01:12:51'),
+(525, 306, 3, 0, 'amount', '2026-12-11 15:42:28', '2026-12-11 15:42:28');
 
 -- @@TABLE:product_translations
 CREATE TABLE IF NOT EXISTS `product_translations` (
@@ -52111,9 +52136,9 @@ INSERT IGNORE INTO `products` (`id`, `name`, `added_by`, `user_id`, `category_id
 (300, 'Boys’ Printed Polo Shirt & Denim Shorts Set', 'admin', 27, 379, 63, 980, 980, 'youtube', NULL, 'Boys Shirt Set,Boy Dress,Boys Clothing', '<p class=\"isSelectedEnd\">Make everyday dressing more fun with this <strong>Boys’ Printed Polo Shirt &amp; Denim Shorts Set</strong>. The polo shirt features a playful all-over print with colorful cars, vehicles, and creative graphics, complemented by a vibrant contrast collar and button placket for a smart look.</p><p>The matching light-wash denim shorts feature a comfortable fit, rolled-up hems, practical side pockets, and a cute car patch detail. This versatile set is perfect for casual outings, playtime, family gatherings, and everyday summer wear.</p><p class=\"isSelectedEnd\"><strong>Key Features:</strong></p><ul data-spread=\"false\"><li>Colorful all-over printed polo shirt</li><li>Stylish contrast collar and button placket</li><li>Fun vehicle-themed graphics</li><li>Comfortable short sleeves</li><li>Light-wash denim shorts</li><li>Rolled-up hem detailing</li><li>Practical side pockets</li><li>Cute car patch on the shorts</li><li>Perfect for casual and everyday wear</li></ul>', NULL, 690, NULL, 0, '[]', '[]', '[]', '[\"\\u09e6\\u2013\\u09ec\\u09ae\\u09be\\u09b8\",\"\\u09ec\\u2013\\u09e7\\u09e8\\u09ae\\u09be\\u09b8\",\"\\u09e7\\u2013\\u09e8\\u09ac\\u099b\\u09b0\",\"\\u09e8\\u2013\\u09e9\\u09ac\\u099b\\u09b0\",\"\\u09e9\\u2013\\u09ea\\u09ac\\u099b\\u09b0\",\"\\u09ea\\u2013\\u09eb\\u09ac\\u099b\\u09b0\"]', 0, NULL, NULL, 0, 1, 1, 'quantity', 1, 1, 0, 0, 0, 20, 1, 1, 10, 'percent', NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, 0, 'Boys’ Printed Polo Shirt & Denim Shorts Set | Kids Wear', 'Shop stylish Boys’ Printed Polo Shirt & Denim Shorts Set featuring colorful vehicle prints, a smart polo design, and comfortable denim shorts. Perfect for casual outings and everyday wear.', 980, NULL, 'boys-printed-polo-shirt--denim-shorts-set', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:16:08', '2026-08-27 00:16:08', 0),
 (301, 'Girls’ Floral Bunny Print Bow Dress', 'admin', 27, 380, 63, 981, 981, 'youtube', NULL, '', '<p class=\"isSelectedEnd\">Dress your little one in adorable style with this <strong>Girls’ Floral Bunny Print Bow Dress</strong>. Designed with a soft sage-green ribbed bodice and playful short sleeves, the dress features a beautiful white skirt decorated with cute bunny, floral, and leafy prints.</p><p class=\"isSelectedEnd\">The ruffled printed shoulder details and oversized front bow add an extra touch of sweetness, while the flared skirt creates a comfortable and lovely silhouette. Perfect for birthdays, family gatherings, outings, photoshoots, and everyday occasions.</p><p class=\"isSelectedEnd\"><strong>Key Features:</strong></p><ul data-spread=\"false\"><li>Cute bunny and floral print</li><li>Soft sage-green ribbed bodice</li><li>Stylish ruffled shoulder detailing</li><li>Large decorative front bow</li><li>Flared skirt for a comfortable fit</li><li>Short-sleeve design</li><li>Sweet and elegant look for little girls</li><li>Ideal for parties, outings, and special occasions</li></ul>', NULL, 690, NULL, 0, '[]', '[]', '[]', '[\"\\u09e6\\u2013\\u09ec\\u09ae\\u09be\\u09b8\",\"\\u09e8\\u2013\\u09e9\\u09ac\\u099b\\u09b0\",\"\\u09e9\\u2013\\u09ea\\u09ac\\u099b\\u09b0\",\"\\u09ea\\u2013\\u09eb\\u09ac\\u099b\\u09b0\"]', 0, NULL, NULL, 0, 1, 1, 'quantity', 1, 1, 1, 0, 0, 'Baby Wear, Baby Clot', 1, 1, 10, 'amount', NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, 0, 'Girls’ Floral Bunny Print Bow Dress | Cute Kids Dress', 'Shop the Girls’ Floral Bunny Print Bow Dress featuring a cute bunny floral print, ruffled details, and a stylish bow. Perfect for parties, outings, and special occasions.', 981, NULL, 'girls-floral-bunny-print-bow-dress', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:20:09', '2026-11-27 00:54:23', 0),
 (303, 'Girls’ Geometric Print Bow Detail Flare Dress', 'admin', 27, 380, 63, 982, 982, 'youtube', NULL, 'Baby Clothing,Baby Dress,Girls Clothing', '<p class=\"isSelectedEnd\">Add a touch of elegance to your little girl’s wardrobe with this <strong>Girls’ Geometric Print Bow Detail Flare Dress</strong>. The dress features a distinctive geometric pattern in a rich brown and black combination, creating a stylish and sophisticated look.</p><p class=\"isSelectedEnd\">Designed with short sleeves, a comfortable round neckline, and a beautifully flared silhouette, the dress is finished with delicate contrast edging and two statement bow details at the waist. Perfect for family gatherings, parties, outings, and special occasions, this dress combines playful charm with a refined style.</p><p class=\"isSelectedEnd\"><strong>Key Features:</strong></p><ul data-spread=\"false\"><li>Stylish geometric all-over print</li><li>Elegant brown and black color combination</li><li>Short-sleeve design</li><li>Comfortable round neckline</li><li>Flared silhouette for a graceful look</li><li>Two decorative bow details at the waist</li><li>Contrast trim on sleeves and hem</li><li>Suitable for parties, outings, and special occasions</li></ul>', NULL, 790, NULL, 0, '[]', '[]', '[]', '[\"\\u09e7\\u2013\\u09e8\\u09ac\\u099b\\u09b0\",\"\\u09e8\\u2013\\u09e9\\u09ac\\u099b\\u09b0\",\"\\u09e9\\u2013\\u09ea\\u09ac\\u099b\\u09b0\",\"\\u09ea\\u2013\\u09eb\\u09ac\\u099b\\u09b0\"]', 0, NULL, NULL, 0, 1, 1, 'quantity', 1, 1, 1, 0, 0, 20, 1, 1, 10, 'percent', NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, 0, 'Girls’ Geometric Print Bow Dress | Stylish Kids Dress', 'Shop the Girls’ Geometric Print Bow Dress featuring an elegant geometric pattern, stylish bow details, contrast trim, and a beautiful flared silhouette. Perfect for parties and outings.', 982, NULL, 'girls-geometric-print-bow-detail-flare-dress', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:38:12', '2026-11-27 00:54:22', 0),
-(304, 'Men’s Classic Solid Blue Casual Shirt', 'admin', 27, 371, 68, 983, 983, 'youtube', NULL, 'Men\'s Wear,Men\'s Shirt,Men\'s Dress', '<p class=\"isSelectedEnd\">Upgrade your everyday wardrobe with this <strong>Men’s Classic Solid Blue Casual Shirt</strong>. Designed in a sophisticated blue shade, this shirt features a clean solid finish, classic spread collar, full sleeves, and a button-front closure for a timeless look.</p><p class=\"isSelectedEnd\">Its versatile design pairs effortlessly with chinos, trousers, or jeans, making it suitable for office wear, casual outings, dinners, and everyday styling. The clean silhouette offers a polished appearance while keeping your overall look comfortable and refined.</p><p class=\"isSelectedEnd\"><strong>Key Features:</strong></p><ul data-spread=\"false\"><li>Classic solid blue color</li><li>Full-sleeve design</li><li>Stylish button-down front</li><li>Classic spread collar</li><li>Clean and versatile silhouette</li><li>Easy to pair with chinos, trousers, or jeans</li><li>Suitable for casual and semi-formal occasions</li></ul>', NULL, 890, NULL, 1, '[]', '[]', '[]', '[\"S\",\"M\",\"L\",\"XL\",\"XXL\",\"3XL\"]', 1, 993, NULL, 0, 1, 1, 'hide', 1, 1, 1, 0, 190, 30, 1, 1, 10, 'amount', NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, 1, 'Men’s Classic Solid Blue Casual Shirt.  | feel', 'Upgrade your everyday wardrobe with our men\'s premium navy blue long-sleeve shirt. Tailored fit, breathable fabric, and effortless style. Shop now for free shipping!', 983, NULL, 'mens-classic-solid-blue-casual-shirt', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:54:34', '2026-11-27 01:12:51', 0),
+(304, 'Men’s Classic Solid Blue Casual Shirt', 'admin', 27, 371, 68, 983, 983, 'youtube', NULL, 'Men\'s Wear,Men\'s Shirt,Men\'s Dress', '<p class=\"isSelectedEnd\">Upgrade your everyday wardrobe with this <strong>Men’s Classic Solid Blue Casual Shirt</strong>. Designed in a sophisticated blue shade, this shirt features a clean solid finish, classic spread collar, full sleeves, and a button-front closure for a timeless look.</p><p class=\"isSelectedEnd\">Its versatile design pairs effortlessly with chinos, trousers, or jeans, making it suitable for office wear, casual outings, dinners, and everyday styling. The clean silhouette offers a polished appearance while keeping your overall look comfortable and refined.</p><p class=\"isSelectedEnd\"><strong>Key Features:</strong></p><ul data-spread=\"false\"><li>Classic solid blue color</li><li>Full-sleeve design</li><li>Stylish button-down front</li><li>Classic spread collar</li><li>Clean and versatile silhouette</li><li>Easy to pair with chinos, trousers, or jeans</li><li>Suitable for casual and semi-formal occasions</li></ul>', NULL, 890, NULL, 1, '[]', '[]', '[]', '[\"S\",\"M\",\"L\",\"XL\",\"XXL\",\"3XL\"]', 1, 993, NULL, 0, 1, 1, 'hide', 1, 1, 1, 0, 190, 30, 1, 1, 10, 'amount', NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, 3, 'Men’s Classic Solid Blue Casual Shirt.  | feel', 'Upgrade your everyday wardrobe with our men\'s premium navy blue long-sleeve shirt. Tailored fit, breathable fabric, and effortless style. Shop now for free shipping!', 983, NULL, 'mens-classic-solid-blue-casual-shirt', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:54:34', '2026-11-27 18:32:18', 0),
 (305, 'Men\'s Textured Wine Casual Long-Sleeve Shirt', 'admin', 27, 371, 68, 984, 984, 'youtube', NULL, 'Men\'s Wear,Men\'s Shirt,Men\'s Casual Shirt', '<p data-path-to-node=\"7\">Add depth and refined texture to your daily style with our Men\'s Micro-Texture Casual Shirt in deep plum. Designed for versatile styling, this shirt features a unique horizontal fine-pattern weave that gives it a sophisticated, tactile finish without sacrificing lightweight breathability.</p><p data-path-to-node=\"8\">Cut in a comfortable modern fit, it features standard button cuffs, a neat spread collar, a single patch pocket with subtle embroidery detailing, and a hem patch for a casual, untucked finish. Pair it with navy chinos for a sharp contrast or dark denim for an easygoing weekend look.</p><p data-path-to-node=\"9\"><b data-path-to-node=\"9\" data-index-in-node=\"0\">Key Features:</b></p><ul data-path-to-node=\"10\"><li><p data-path-to-node=\"10,0,0\"><b data-path-to-node=\"10,0,0\" data-index-in-node=\"0\">Color:</b> Deep Plum / Dark Burgundy</p></li><li><p data-path-to-node=\"10,1,0\"><b data-path-to-node=\"10,1,0\" data-index-in-node=\"0\">Pattern:</b> Horizontal Micro-Texture / Fine Weave</p></li><li><p data-path-to-node=\"10,2,0\"><b data-path-to-node=\"10,2,0\" data-index-in-node=\"0\">Sleeves:</b> Long Sleeve with Rollable Cuffs</p></li><li><p data-path-to-node=\"10,3,0\"><b data-path-to-node=\"10,3,0\" data-index-in-node=\"0\">Collar:</b> Casual Spread Collar</p></li><li><p data-path-to-node=\"10,4,0\"><b data-path-to-node=\"10,4,0\" data-index-in-node=\"0\">Pockets:</b> Single Chest Patch Pocket</p></li><li><p data-path-to-node=\"10,5,0\"><b data-path-to-node=\"10,5,0\" data-index-in-node=\"0\">Styling:</b> Curved Hem, suitable for wearing tucked or untucked</p></li><li><p data-path-to-node=\"10,6,0\"><b data-path-to-node=\"10,6,0\" data-index-in-node=\"0\">Fit:</b> Modern Tailored Fit</p></li></ul>', NULL, 890, NULL, 1, '[]', '[]', '[]', '[\"S\",\"M\",\"L\",\"XL\",\"XXL\"]', 0, NULL, NULL, 0, 1, 1, 'hide', 1, 1, 1, 0, 45, 20, 1, 1, 50, 'percent', 1795200636, 1798656636, NULL, NULL, NULL, NULL, 0, NULL, 2, 'Buy Men\'s Textured Wine Casual Shirt Online | feel', 'Upgrade your wardrobe with a sharp men\'s deep plum button-down shirt. Premium quality texture and comfortable fit. Order online today for fast delivery!', 984, NULL, 'mens-textured-wine-casual-long-sleeve-shirt', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-08-27 00:59:52', '2026-11-27 17:15:36', 200),
-(306, 'Men\'s Jaccard Cotton Panjabi Maroon', 'admin', 27, 374, 68, 986, 986, 'youtube', NULL, 'Panjabi,Festive Wear', '<p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">Feel&nbsp;</span>Luxury &amp; Premium Panjabi Collection, designed for those who appreciate elegance, comfort, and superior craftsmanship. Made from finest quality cotton fabrics, our Panjabis ensure you look effortlessly stylish while staying comfortable all day long.<o:p></o:p></span></p><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">&nbsp;</span></span></p><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">Fabric:</span><o:p></o:p></span></p><ul style=\"color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px;\"><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Super quality fabric for unmatched comfort<o:p></o:p></span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Intricate designs with fine detailing<o:p></o:p></span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Perfect balance of tradition and modern style</span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"color: rgb(8, 8, 9); font-family: &quot;inherit&quot;, serif; font-size: 10.5pt;\">Regular fit for a sharp and elegant look</span></li></ul>', NULL, 1890, NULL, 1, '[]', '[]', '[]', '[\"S\",\"M\",\"L\",\"XL\"]', 1, NULL, NULL, 0, 1, 1, 'hide', 1, 1, 1, 0, 39, 20, 1, 1, 0, 'amount', NULL, NULL, NULL, NULL, NULL, NULL, 0, 2, 2, 'Men\'s Jaccard Cotton Panjabi Maroon', 'WISEMAN Luxury &amp; Premium Panjabi Collection, designed for\r\nthose who appreciate elegance, comfort, and superior craftsmanship. Made from\r\nfinest quality cotton fabrics, our Panjabis ensure you look effortlessly', 986, NULL, 'mens-jaccard-cotton-panjabi-maroon', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-09-01 00:46:46', '2026-11-27 01:10:31', 0);
+(306, 'Men\'s Jaccard Cotton Panjabi Maroon', 'admin', 27, 374, 68, '986,984,983,977', 986, 'youtube', NULL, 'Panjabi,Festive Wear', '<p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">Feel&nbsp;</span>Luxury &amp; Premium Panjabi Collection, designed for those who appreciate elegance, comfort, and superior craftsmanship. Made from finest quality cotton fabrics, our Panjabis ensure you look effortlessly stylish while staying comfortable all day long.<o:p></o:p></span></p><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">&nbsp;</span></span></p><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; line-height: normal;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\"><span style=\"font-weight: bolder;\">Fabric:</span><o:p></o:p></span></p><ul style=\"color: rgb(27, 27, 40); font-family: &quot;Open Sans&quot;, sans-serif; font-size: 13px;\"><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Super quality fabric for unmatched comfort<o:p></o:p></span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Intricate designs with fine detailing<o:p></o:p></span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10.5pt; font-family: &quot;inherit&quot;, serif; color: rgb(8, 8, 9);\">Perfect balance of tradition and modern style</span></li><li style=\"margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"color: rgb(8, 8, 9); font-family: &quot;inherit&quot;, serif; font-size: 10.5pt;\">Regular fit for a sharp and elegant look</span></li></ul>', NULL, 1890, NULL, 1, '[]', '[]', '[]', '[\"S\",\"M\",\"L\",\"XL\"]', 1, NULL, NULL, 0, 1, 1, 'hide', 1, 1, 1, 0, 39, 20, 1, 1, 0, 'amount', NULL, NULL, NULL, NULL, NULL, NULL, 0, 2, 2, 'Men\'s Jaccard Cotton Panjabi Maroon', 'WISEMAN Luxury &amp; Premium Panjabi Collection, designed for\r\nthose who appreciate elegance, comfort, and superior craftsmanship. Made from\r\nfinest quality cotton fabrics, our Panjabis ensure you look effortlessly', 986, NULL, 'mens-jaccard-cotton-panjabi-maroon', 0, NULL, 0, 0, NULL, NULL, NULL, NULL, 0, '2026-09-01 00:46:46', '2026-12-11 15:42:28', 0);
 
 -- @@TABLE:proxypay_payments
 CREATE TABLE IF NOT EXISTS `proxypay_payments` (
@@ -52458,10 +52483,10 @@ INSERT IGNORE INTO `size_stocks` (`id`, `product_id`, `color`, `size`, `variant`
 (78, 304, '', 'XL', 'XL', 31, '', 890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
 (79, 304, '', 'XXL', 'XXL', 31, '', 890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
 (80, 304, '', '3XL', '3XL', 31, '', 890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(81, 306, '', 'S', 'S', 12, '', 1890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(82, 306, '', 'M', 'M', 9, '', 1890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(83, 306, '', 'L', 'L', 9, '', 1890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53'),
-(84, 306, '', 'XL', 'XL', 9, '', 1890.00, '2026-11-27 16:19:53', '2026-11-27 16:19:53');
+(85, 306, '', 'S', 'S', 12, NULL, 1890.00, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(86, 306, '', 'M', 'M', 9, NULL, 1890.00, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(87, 306, '', 'L', 'L', 9, NULL, 1890.00, '2026-12-11 15:42:28', '2026-12-11 15:42:28'),
+(88, 306, '', 'XL', 'XL', 9, NULL, 1890.00, '2026-12-11 15:42:28', '2026-12-11 15:42:28');
 
 -- @@TABLE:sizes
 CREATE TABLE IF NOT EXISTS `sizes` (
@@ -84469,7 +84494,202 @@ INSERT IGNORE INTO `translations` (`id`, `lang`, `lang_key`, `lang_value`, `crea
 (27784, 'en', 'amount_to_collect_cod', 'Amount to Collect (COD)', '2026-11-27 17:35:05', '2026-11-27 17:35:05'),
 (27785, 'en', 'item_weight_kg', 'Item Weight (kg)', '2026-11-27 17:35:05', '2026-11-27 17:35:05'),
 (27786, 'en', 'special_instructions', 'Special Instructions', '2026-11-27 17:35:05', '2026-11-27 17:35:05'),
-(27787, 'en', 'confirm__send_to_pathao', 'Confirm & Send to Pathao', '2026-11-27 17:35:05', '2026-11-27 17:35:05');
+(27787, 'en', 'confirm__send_to_pathao', 'Confirm & Send to Pathao', '2026-11-27 17:35:05', '2026-11-27 17:35:05'),
+(27788, 'en', 'send_to_pathao_courier', 'Send to Pathao Courier', '2026-11-27 17:46:09', '2026-11-27 17:46:09'),
+(27789, 'en', 'edit_details_or_resend', 'Edit details or re-send', '2026-11-27 18:19:13', '2026-11-27 18:19:13'),
+(27790, 'en', 'send_to_pathao_now', 'Send to Pathao Now', '2026-11-27 18:22:04', '2026-11-27 18:22:04'),
+(27791, 'en', 'customize_weight_or_address_before_sending', 'Customize weight or address before sending', '2026-11-27 18:22:04', '2026-11-27 18:22:04'),
+(27792, 'en', 'template', 'Template', '2026-12-08 22:40:03', '2026-12-08 22:40:03'),
+(27793, 'en', 'design_1_classic', 'Design 1 (Classic)', '2026-12-08 22:40:03', '2026-12-08 22:40:03'),
+(27794, 'en', 'design_1_classic', 'Design 1 (Classic)', '2026-12-08 22:40:03', '2026-12-08 22:40:03'),
+(27795, 'en', 'landing_page_design', 'Landing Page Design', '2026-12-08 22:42:01', '2026-12-08 22:42:01'),
+(27796, 'en', 'design_1_classic_offer', 'Design 1: Classic Offer', '2026-12-08 22:42:01', '2026-12-08 22:42:01'),
+(27797, 'en', '_______', 'বর্তমান সবুজ ও লাল অফার ল্যান্ডিং পেজ (কাউন্টডাউনসহ)।', '2026-12-08 22:42:01', '2026-12-08 22:42:01'),
+(27798, 'en', 'design_2_wiseman_editorial_pdf', 'Design 2: WISEMAN Editorial (PDF)', '2026-12-08 22:42:01', '2026-12-08 22:42:01'),
+(27799, 'en', '__________', 'নতুন প্রিমিয়াম ডিজাইন: ফিচার, ফ্যাব্রিক, তুলনা, সাইজ চার্ট ও অর্ডার ফর্ম।', '2026-12-08 22:42:01', '2026-12-08 22:42:01'),
+(27800, 'en', 'landing_page_title_eg____wiseman__', 'Landing Page Title (e.g. সারাদিনের আরামের জন্য WISEMAN প্রিমিয়াম বক্সার)', '2026-12-08 22:42:19', '2026-12-08 22:42:19'),
+(27801, 'en', 'design_2_wiseman_premium_editorial', 'Design 2 (WISEMAN Premium Editorial)', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27802, 'en', 'all_sections_below_are_prefilled_with_the_exact_layout__bengali_copy_from_your_pdf_you_can_customize_any_text_images_video_specs_comparison_rows_size_chart_or_toggle_sections_onoff', 'All sections below are pre-filled with the exact layout & Bengali copy from your PDF. You can customize any text, images, video, specs, comparison rows, size chart, or toggle sections on/off.', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27803, 'en', 'hero_price_badge__cta', 'Hero, Price Badge & CTA', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27804, 'en', 'hero_subtitle', 'Hero Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27805, 'en', 'hero_slider_images', 'Hero Slider Images', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27806, 'en', 'optional_if_empty_the_selected_products_gallery_photos_will_be_used_automatically', 'Optional. If empty, the selected product\'s gallery photos will be used automatically.', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27807, 'en', 'unit_label_eg___', 'Unit Label (e.g. বক্স / পিস)', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27808, 'en', 'free_delivery', 'Free Delivery?', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27809, 'en', '0_delivery_charge', '৳0 Delivery Charge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27810, 'en', 'price_delivery_badge', 'Price Delivery Badge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27811, 'en', 'cta_button', 'CTA Button', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27812, 'en', 'cta_subtext', 'CTA Subtext', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27813, 'en', 'fallback_if_product_has_no_sizes', 'Fallback if product has no sizes', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27814, 'en', 'trust_badges_4_grid_items', 'Trust Badges (4 Grid Items)', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27815, 'en', 'trust_badge', 'Trust badge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27816, 'en', 'trust_badge', 'Trust badge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27817, 'en', 'trust_badge', 'Trust badge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27818, 'en', 'trust_badge', 'Trust badge', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27819, 'en', 'feature_cards__wiseman', 'Feature Cards (কেন WISEMAN?)', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27820, 'en', 'add_item', 'Add Item', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27821, 'en', 'section_heading', 'Section Heading', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27822, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27823, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27824, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27825, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27826, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:38', '2026-12-08 22:42:38'),
+(27827, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27828, 'en', 'fabric__quality___', 'Fabric & Quality (ফ্যাব্রিক ও কোয়ালিটি)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27829, 'en', 'add_spec', 'Add Spec', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27830, 'en', 'section_heading', 'Section Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27831, 'en', 'fabric_closeup_image', 'Fabric Closeup Image', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27832, 'en', 'photos__video___', 'Photos & Video (ছবি ও ভিডিও)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27833, 'en', 'section_heading', 'Section Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27834, 'en', 'video_url_youtube__mp4', 'Video URL (YouTube / MP4)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27835, 'en', 'video_caption', 'Video Caption', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27836, 'en', '4_thumbnail_images', '4 Thumbnail Images', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27837, 'en', 'optional_falls_back_to_product_photos_if_left_empty', 'Optional. Falls back to product photos if left empty.', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27838, 'en', 'thumbnail_labels', 'Thumbnail Labels', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27839, 'en', 'swipe_note', 'Swipe note', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27840, 'en', 'comparison_table_wiseman__', 'Comparison Table (WISEMAN বনাম সাধারণ)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27841, 'en', 'add_row', 'Add Row', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27842, 'en', 'our_brand', 'Our Brand', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27843, 'en', 'others', 'Others', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27844, 'en', 'feature', 'Feature', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27845, 'en', 'our_value', 'Our Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27846, 'en', 'other_value', 'Other Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27847, 'en', 'feature', 'Feature', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27848, 'en', 'our_value', 'Our Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27849, 'en', 'other_value', 'Other Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27850, 'en', 'feature', 'Feature', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27851, 'en', 'our_value', 'Our Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27852, 'en', 'other_value', 'Other Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27853, 'en', 'feature', 'Feature', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27854, 'en', 'our_value', 'Our Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27855, 'en', 'other_value', 'Other Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27856, 'en', 'customer_reviews__screenshots____', 'Customer Reviews / Screenshots (আমাদের ক্রেতারা কী বলছেন)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27857, 'en', 'add_review', 'Add Review', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27858, 'en', 'section_heading', 'Section Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27859, 'en', 'review_screenshots', 'Review Screenshots', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27860, 'en', 'upload_customer_messagecommentphoto_screenshots_if_none_uploaded_the_text_reviews_below_will_display', 'Upload customer message/comment/photo screenshots. If none uploaded, the text reviews below will display.', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27861, 'en', 'review_text', 'Review Text', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27862, 'en', 'review_text', 'Review Text', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27863, 'en', 'review_text', 'Review Text', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27864, 'en', 'size_chart__', 'Size Chart (সাইজ চার্ট)', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27865, 'en', 'add_size_row', 'Add Size Row', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27866, 'en', 'measurement_tip', 'Measurement tip', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27867, 'en', 'bottom_advice_note', 'Bottom advice note', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27868, 'en', 'order_section_delivery_policy__footer', 'Order Section, Delivery Policy & Footer', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27869, 'en', 'show_policy', 'Show Policy', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27870, 'en', 'add_policy', 'Add Policy', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27871, 'en', 'order_form_heading', 'Order Form Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27872, 'en', 'order_shipping_note', 'Order Shipping Note', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27873, 'en', 'policy_heading', 'Policy Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27874, 'en', 'details', 'Details', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27875, 'en', 'details', 'Details', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27876, 'en', 'details', 'Details', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27877, 'en', 'details', 'Details', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27878, 'en', 'bottom_dark_cta_heading', 'Bottom Dark CTA Heading', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27879, 'en', 'bottom_cta_delivery_badge', 'Bottom CTA Delivery Badge', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27880, 'en', 'company_suffix', 'Company Suffix', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27881, 'en', 'phone__whatsapp', 'Phone / WhatsApp', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27882, 'en', 'showroom_address', 'Showroom Address', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27883, 'en', 'copyright', 'Copyright', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27884, 'en', 'subtitle', 'Subtitle', '2026-12-08 22:42:39', '2026-12-08 22:42:39');
+INSERT IGNORE INTO `translations` (`id`, `lang`, `lang_key`, `lang_value`, `created_at`, `updated_at`) VALUES
+(27885, 'en', 'feature', 'Feature', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27886, 'en', 'our_value', 'Our Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27887, 'en', 'other_value', 'Other Value', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27888, 'en', 'review_text', 'Review Text', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27889, 'en', 'details', 'Details', '2026-12-08 22:42:39', '2026-12-08 22:42:39'),
+(27890, 'en', 'design_2_premium_pdf', 'Design 2 (Premium PDF)', '2026-12-08 22:44:14', '2026-12-08 22:44:14'),
+(27891, 'en', 'chat_on_messenger', 'Chat on Messenger', '2026-12-09 21:42:04', '2026-12-09 21:42:04'),
+(27892, 'en', 'seo', 'SEO', '2026-12-09 22:01:28', '2026-12-09 22:01:28'),
+(27893, 'en', 'seo_google_search_console__sitemap_automation', 'SEO, Google Search Console & Sitemap Automation', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27894, 'en', 'connect_google_search_console_analytics_autogenerate_pageproduct_meta_tags_and_keep_robotstxt__sitemapxml_100_automatic', 'Connect Google Search Console, Analytics, Auto-Generate Page/Product Meta Tags, and keep robots.txt & sitemap.xml 100% automatic.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27895, 'en', 'view_sitemapxml', 'View sitemap.xml', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27896, 'en', 'view_robotstxt', 'View robots.txt', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27897, 'en', 'published_products', 'Published Products', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27898, 'en', 'missing_seo_tags', 'missing SEO tags', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27899, 'en', 'categories__brands', 'Categories & Brands', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27900, 'en', 'autoindexed_in_sitemapxml', 'Auto-indexed in sitemap.xml', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27901, 'en', 'pages_blogs__landing', 'Pages, Blogs & Landing', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27902, 'en', 'active_landing_pages', 'active landing pages', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27903, 'en', 'last_autoseo_sync', 'Last Auto-SEO Sync', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27904, 'en', 'autosynced_live', 'Auto-Synced Live', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27905, 'en', 'autoupdates_on_every_new_item', 'Auto-updates on every new item', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27906, 'en', 'google_search_console__analytics_tools', 'Google Search Console & Analytics Tools', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27907, 'en', 'google_search_console_verification', 'Google Search Console Verification', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27908, 'en', 'paste_verification_code_or_full_meta_namegooglesiteverification__tag', 'Paste verification code or full <meta name=\\\"google-site-verification\\\" ...> tag', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27909, 'en', 'paste_either_the_content_code_or_full_meta_tag_from_google_search_console_it_is_automatically_added_to_every_storefront__landing_page', 'Paste either the content code or full meta tag from Google Search Console. It is automatically added to every storefront & landing page.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27910, 'en', 'bing_webmaster_verification', 'Bing Webmaster Verification', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27911, 'en', 'optional_msvalidate01_content_code', 'Optional msvalidate.01 content code', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27912, 'en', 'enable_google_analytics', 'Enable Google Analytics', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27913, 'en', 'google_analytics_4_ga4_id', 'Google Analytics 4 (GA4) ID', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27914, 'en', 'measurement_id_from_google_analytics_4', 'Measurement ID from Google Analytics 4.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27915, 'en', 'google_tag_manager_gtm_id', 'Google Tag Manager (GTM) ID', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27916, 'en', 'structured_data_jsonld_schema', 'Structured Data (JSON-LD Schema)', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27917, 'en', 'outputs_organization_website__rich_product_jsonld_for_google_rich_results', 'Outputs Organization, WebSite & Rich Product JSON-LD for Google Rich Results', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27918, 'en', 'autoseo_on_new_products__pages', 'Auto-SEO on New Products / Pages', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27919, 'en', 'automatically_fills_missing_meta_titledescription_and_refreshes_sitemapxml__robotstxt_whenever_a_product_category_blog_or_page_is_saved', 'Automatically fills missing Meta Title/Description and refreshes sitemap.xml & robots.txt whenever a product, category, blog, or page is saved.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27920, 'en', 'storefront_global_meta__robotstxt_rules', 'Storefront Global Meta & robots.txt Rules', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27921, 'en', 'default_meta_title', 'Default Meta Title', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27922, 'en', 'default_meta_description', 'Default Meta Description', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27923, 'en', 'highend_menswear__fashion_store_in_bangladesh', 'High-end menswear & fashion store in Bangladesh...', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27924, 'en', 'default_meta_keywords', 'Default Meta Keywords', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27925, 'en', 'default_social_share_image', 'Default Social Share Image', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27926, 'en', 'robotstxt_rules', 'robots.txt Rules', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27927, 'en', 'sitemap_url_is_always_appended_automatically_at_the_bottom', 'Sitemap URL is always appended automatically at the bottom.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27928, 'en', 'save_seo_settings', 'Save SEO Settings', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27929, 'en', 'oneclick_autoseo_generator', 'One-Click Auto-SEO Generator', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27930, 'en', 'automatically_generate_seo_meta_titles_meta_descriptions_meta_images__sitemap_entries_for_all_products_categories_brands_blogs_and_pages', 'Automatically generate SEO Meta Titles, Meta Descriptions, Meta Images & Sitemap entries for all Products, Categories, Brands, Blogs, and Pages.', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27931, 'en', 'regenerate__overwrite_existing_meta_tags_too', 'Regenerate & overwrite existing meta tags too', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27932, 'en', 'generate_autoseo_now', 'Generate Auto-SEO Now', '2026-12-09 22:02:24', '2026-12-09 22:02:24'),
+(27933, 'en', 'refresh_dynamic_sitemap__robots', 'Refresh Dynamic Sitemap & Robots', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27934, 'en', 'google_search_console_urls', 'Google Search Console URLs', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27935, 'en', 'dynamic_sitemap_url_submit_in_gsc', 'Dynamic Sitemap URL (Submit in GSC)', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27936, 'en', 'dynamic_robotstxt_url', 'Dynamic robots.txt URL', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27937, 'en', 'how_to_connect_google_search_console', 'How to connect Google Search Console:', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27938, 'en', 'choose_html_tag_in_google_search_console_and_paste_the_code_above', 'Choose \"HTML tag\" in Google Search Console and paste the code above.', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27939, 'en', 'click_save_seo_settings', 'Click Save SEO Settings.', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27940, 'en', 'click_verify_in_google_search_console_and_submit_sitemapxml', 'Click Verify in Google Search Console and submit sitemap.xml.', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27941, 'en', 'copied_to_clipboard', 'Copied to clipboard', '2026-12-09 22:02:25', '2026-12-09 22:02:25'),
+(27942, 'en', 'size_chart', 'Size Chart', '2026-12-11 16:05:03', '2026-12-11 16:05:03'),
+(27943, 'en', 'homepage_customer_reviews', 'Homepage Customer Reviews', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27944, 'en', 'turn_the_homepage_reviews_section_onoff_anytime_and_manually_add_edit_or_remove_customer_reviews', 'Turn the homepage Reviews section ON/OFF anytime and manually add, edit, or remove customer reviews.', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27945, 'en', 'preview_storefront', 'Preview Storefront', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27946, 'en', 'reviews_section_visibility__heading', 'Reviews Section Visibility & Heading', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27947, 'en', 'reviews_on', 'Reviews ON', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27948, 'en', 'section_title', 'Section Title', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27949, 'en', 'section_subtitle', 'Section Subtitle', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27950, 'en', 'customer_reviews_list', 'Customer Reviews List', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27951, 'en', 'add_new_review', 'Add New Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27952, 'en', 'review', 'Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27953, 'en', 'showhide_this_review', 'Show/Hide this review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27954, 'en', 'buyer_info__location', 'Buyer Info / Location', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27955, 'en', 'rating_stars', 'Rating (Stars)', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27956, 'en', 'write_customer_review', 'Write customer review...', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27957, 'en', 'review', 'Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27958, 'en', 'showhide_this_review', 'Show/Hide this review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27959, 'en', 'buyer_info__location', 'Buyer Info / Location', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27960, 'en', 'rating_stars', 'Rating (Stars)', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27961, 'en', 'write_customer_review', 'Write customer review...', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27962, 'en', 'review', 'Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27963, 'en', 'showhide_this_review', 'Show/Hide this review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27964, 'en', 'buyer_info__location', 'Buyer Info / Location', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27965, 'en', 'rating_stars', 'Rating (Stars)', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27966, 'en', 'write_customer_review', 'Write customer review...', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27967, 'en', 'review', 'Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27968, 'en', 'showhide_this_review', 'Show/Hide this review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27969, 'en', 'buyer_info__location', 'Buyer Info / Location', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27970, 'en', 'rating_stars', 'Rating (Stars)', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27971, 'en', 'write_customer_review', 'Write customer review...', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27972, 'en', 'save_all_reviews', 'Save All Reviews', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27973, 'en', 'reviews_on', 'Reviews ON', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27974, 'en', 'reviews_off', 'Reviews OFF', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27975, 'en', 'homepage_reviews_enabled', 'Homepage reviews enabled', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27976, 'en', 'homepage_reviews_hidden', 'Homepage reviews hidden', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27977, 'en', 'review', 'Review', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27978, 'en', 'buyer_info__location', 'Buyer Info / Location', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27979, 'en', 'rating_stars', 'Rating (Stars)', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27980, 'en', 'write_customer_review', 'Write customer review...', '2026-12-11 16:29:34', '2026-12-11 16:29:34'),
+(27981, 'en', 'home_reviews', 'Home Reviews', '2026-12-11 16:29:36', '2026-12-11 16:29:36');
 
 -- @@TABLE:uploads
 CREATE TABLE IF NOT EXISTS `uploads` (
@@ -84831,7 +85051,8 @@ INSERT IGNORE INTO `uploads` (`id`, `file_original_name`, `file_name`, `user_id`
 (990, 'Wiseman Modern Classic Boxer Pack', 'uploads/all/1UzHcLBqjcCkll1qWrAREavV3G52XL3ZHWncd7M9.png', 27, 1594263, 'png', 'image', '2026-11-14 21:59:44', '2026-11-14 21:59:44', NULL),
 (991, 'Wiseman Boxer Pack Packaging Mockup', 'uploads/all/INGk4Sl4qzRqJsKCry8eE21DvjnrSPzBej4N1swZ.png', 27, 1596113, 'png', 'image', '2026-11-14 22:21:24', '2026-11-14 22:21:24', NULL),
 (992, 'WhatsApp Image 2026-11-17 at 00.34.52', 'uploads/all/3calOuARLD6VtLrurWUcBz9xvaFcPF1HrdAtHQ6d.jpg', 27, 51038, 'jpeg', 'image', '2026-11-17 00:35:34', '2026-11-17 00:35:34', NULL),
-(993, 'Screenshot 2026-11-27 005553', 'uploads/all/aTgZIjobOjqOUOk50ytfSDyj1QrzlmqkibNMO7EC.png', 27, 83416, 'png', 'image', '2026-11-27 01:12:40', '2026-11-27 01:12:40', NULL);
+(993, 'Screenshot 2026-11-27 005553', 'uploads/all/aTgZIjobOjqOUOk50ytfSDyj1QrzlmqkibNMO7EC.png', 27, 83416, 'png', 'image', '2026-11-27 01:12:40', '2026-11-27 01:12:40', NULL),
+(994, 'WhatsApp Image 2026-12-07 at 11.34.15 PM', 'uploads/all/0adEbuzdft0Otl2qJHvgPxDW6uSx6v3m0bPQkA3h.jpg', 27, 137313, 'jpeg', 'image', '2026-12-11 15:40:19', '2026-12-11 15:40:19', NULL);
 
 -- @@TABLE:users
 CREATE TABLE IF NOT EXISTS `users` (
@@ -84925,7 +85146,8 @@ INSERT IGNORE INTO `users` (`id`, `referred_by`, `provider_id`, `user_type`, `na
 (71, NULL, NULL, 'customer', 'Agargaon (main)', NULL, '2026-08-31 09:30:18', NULL, NULL, '$2y$10$T.DA4WOehHphkpNtIdwGB.3M/kq8vP7/YhU7ahY/yEohIXg5PACnW', 's9fSor27vMXoJaYXHfrXS2KFpt9Jw6rpY74J7wy9OrZYRsRV1WcM5JDq9jHN', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, +881319691002, 0, 0, NULL, NULL, 0, '2026-08-31 09:30:18', '2026-08-31 09:30:18'),
 (72, NULL, NULL, 'customer', 'Alamgir Bhuiyan', NULL, '2026-09-12 23:53:21', NULL, NULL, '$2y$10$0pIEwz7uFrb7nER5rwRWJ.miOgCS9idr/i8HW/Y9/909DYIXjjhgm', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, +881633629494, 0, 0, NULL, NULL, 0, '2026-09-12 23:53:21', '2026-09-12 23:53:21'),
 (73, NULL, NULL, 'customer', 'Md. BarkatUllah Chowdhury', NULL, '2026-09-26 16:43:19', NULL, NULL, '$2y$10$91/rBPOb.9llgPERvhgd6uoss3tVX76l5QANy7Hfeqtt2QQvsW282', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, +881647374315, 0, 0, NULL, NULL, 0, '2026-09-26 16:43:19', '2026-09-26 16:43:19'),
-(74, NULL, NULL, 'customer', 'Md. Abul Kalam Azad', 'shuvro.sa784@gmail.com', '2026-11-14 00:11:36', NULL, NULL, '$2y$10$1hk2.2nW069Jw2N51TS8gOHMSl6uTsnlZX5wz135..DEUT2Jp.iES', NULL, NULL, NULL, 987, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, NULL, NULL, 0, '2026-11-14 00:15:36', '2026-11-14 01:47:35');
+(74, NULL, NULL, 'customer', 'Md. Abul Kalam Azad', 'shuvro.sa784@gmail.com', '2026-11-14 00:11:36', NULL, NULL, '$2y$10$1hk2.2nW069Jw2N51TS8gOHMSl6uTsnlZX5wz135..DEUT2Jp.iES', NULL, NULL, NULL, 987, NULL, NULL, NULL, NULL, NULL, NULL, 0, 0, NULL, NULL, 0, '2026-11-14 00:15:36', '2026-11-14 01:47:35'),
+(75, NULL, NULL, 'customer', 'Mohammad Arif', NULL, '2026-11-27 18:20:41', NULL, NULL, '$2y$10$i3IZiyuJ6KlQ0ipubZ50o.QUXqJnOfIq0cSZw8edzqo8inUk6iq9W', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, +881616318098, 0, 0, NULL, NULL, 0, '2026-11-27 18:20:41', '2026-11-27 18:20:41');
 
 -- @@TABLE:wallets
 CREATE TABLE IF NOT EXISTS `wallets` (
