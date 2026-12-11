@@ -443,6 +443,33 @@
     aspect-ratio: 1920/540;
     object-fit: cover;
 }
+.wiseman-home .wm-hb-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 36px;
+}
+.wiseman-home .wm-hb-grid.cols-1 { grid-template-columns: 1fr; }
+.wiseman-home .wm-hb-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.wiseman-home .wm-hb-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.wiseman-home .wm-hb-card {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    line-height: 0;
+}
+.wiseman-home .wm-hb-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+@media (max-width: 767px) {
+    .wiseman-home .wm-hb-grid.cols-2,
+    .wiseman-home .wm-hb-grid.cols-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
 
 /* Reviews */
 .wiseman-home .reviews {
@@ -756,6 +783,32 @@
         $home_sections = (!empty($raw_home_sections) && is_array($raw_home_sections))
             ? $raw_home_sections
             : ['shop_by_category', 'new_arrivals', 'mega_deals', 'featured_products', 'best_selling'];
+
+        $resolveBannerGroup = function (string $imgKey, string $linkKey): array {
+            $imgs = json_decode((string) get_setting($imgKey), true);
+            $links = json_decode((string) get_setting($linkKey), true);
+            $items = [];
+            if (is_array($imgs)) {
+                foreach ($imgs as $idx => $imgId) {
+                    if (empty($imgId)) {
+                        continue;
+                    }
+                    $url = uploaded_asset($imgId);
+                    if (!empty($url)) {
+                        $items[] = [
+                            'image' => $url,
+                            'link'  => (is_array($links) && !empty($links[$idx])) ? $links[$idx] : route('search'),
+                        ];
+                    }
+                }
+            }
+            return $items;
+        };
+        $hb1 = $resolveBannerGroup('home_banner1_images', 'home_banner1_links');
+        $hb2 = $resolveBannerGroup('home_banner2_images', 'home_banner2_links');
+        $hb3 = $resolveBannerGroup('home_banner3_images', 'home_banner3_links');
+        $hb1Rendered = false;
+        $hb2Rendered = false;
     @endphp
 
     @foreach($home_sections as $section_key)
@@ -1190,14 +1243,74 @@
                 @endif
             @endif
         @endif
+
+        @if(!$hb1Rendered && ($loop->index === 0 || $section_key === 'shop_by_category' || $section_key === 'categories'))
+            @php $hb1Rendered = true; @endphp
+            @if(count($hb1) > 0)
+                <div class="wrap">
+                    <div class="wm-hb-grid cols-{{ min(3, count($hb1)) }}">
+                        @foreach($hb1 as $b)
+                            <a href="{{ $b['link'] }}" class="wm-hb-card">
+                                <img src="{{ $b['image'] }}" alt="WISEMAN Banner" loading="lazy" decoding="async">
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        @endif
+
+        @if(!$hb2Rendered && ($loop->index === 2 || $section_key === 'best_selling'))
+            @php $hb2Rendered = true; @endphp
+            @if(count($hb2) > 0)
+                <div class="wrap">
+                    <div class="wm-hb-grid cols-{{ min(3, count($hb2)) }}">
+                        @foreach($hb2 as $b)
+                            <a href="{{ $b['link'] }}" class="wm-hb-card">
+                                <img src="{{ $b['image'] }}" alt="WISEMAN Banner" loading="lazy" decoding="async">
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        @endif
     @endforeach
 
-    {{-- Delivery Banner Section --}}
+    @if(!$hb1Rendered && count($hb1) > 0)
+        <div class="wrap">
+            <div class="wm-hb-grid cols-{{ min(3, count($hb1)) }}">
+                @foreach($hb1 as $b)
+                    <a href="{{ $b['link'] }}" class="wm-hb-card">
+                        <img src="{{ $b['image'] }}" alt="WISEMAN Banner" loading="lazy" decoding="async">
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    @if(!$hb2Rendered && count($hb2) > 0)
+        <div class="wrap">
+            <div class="wm-hb-grid cols-{{ min(3, count($hb2)) }}">
+                @foreach($hb2 as $b)
+                    <a href="{{ $b['link'] }}" class="wm-hb-card">
+                        <img src="{{ $b['image'] }}" alt="WISEMAN Banner" loading="lazy" decoding="async">
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
+    {{-- Home Banner 3 (Admin Controlled - replaces hardcoded delivery-banner.jpg) --}}
+    @if(count($hb3) > 0)
     <div class="wrap">
-        <div class="dbanner">
-            <img src="{{ static_asset('assets/img/wiseman/delivery-banner.jpg') }}" alt="Wiseman — Within 48 hours delivery all over Bangladesh. Cash on Delivery, 7 days easy return. Call +8801811762186" width="1920" height="540" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder-rect.jpg') }}';">
+        <div class="wm-hb-grid cols-{{ min(3, count($hb3)) }}">
+            @foreach($hb3 as $b)
+                <a href="{{ $b['link'] }}" class="wm-hb-card">
+                    <img src="{{ $b['image'] }}" alt="WISEMAN Banner" loading="lazy" decoding="async">
+                </a>
+            @endforeach
         </div>
     </div>
+    @endif
 {{-- 8. Customer Reviews (Admin Controlled) --}}
     @php
         $homeReviewsEnabled = get_setting('home_reviews_enabled', '1') == '1';
