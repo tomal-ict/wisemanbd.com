@@ -74,6 +74,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin']], function(
     Route::post('/seo/settings', 'SeoController@updateSettings')->name('admin.seo.update');
     Route::post('/seo/generate', 'SeoController@generateAutoSeo')->name('admin.seo.generate');
     Route::post('/seo/refresh-sitemap', 'SeoController@refreshSitemap')->name('admin.seo.refresh_sitemap');
+
+    // Homepage Manual Reviews Manager
+    Route::get('/home-reviews', 'HomeReviewController@index')->name('admin.home_reviews.index');
+    Route::post('/home-reviews/update', 'HomeReviewController@update')->name('admin.home_reviews.update');
+    Route::post('/home-reviews/toggle', 'HomeReviewController@toggleStatus')->name('admin.home_reviews.toggle');
     Route::post('/business-settings/update/activation', 'BusinessSettingsController@updateActivationSettings')->name('business_settings.update.activation');
     Route::get('/general-setting', 'BusinessSettingsController@general_setting')->name('general_setting.index');
     Route::get('/activation', 'BusinessSettingsController@activation')->name('activation.index');

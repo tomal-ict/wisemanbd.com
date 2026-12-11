@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261209_02') }}">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261211_02') }}">
     @if (addon_is_activated('otp_system'))
         <link rel="stylesheet" href="{{ static_asset('assets/css/intlTelInput.min.css') }}">
     @endif
@@ -983,7 +983,44 @@
     @php
         echo get_setting('footer_script');
     @endphp
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v14.0&appId=4979933988710837&autoLogAppEvents=1" nonce="mvlbA8Xg"></script>
+<script>
+(function () {
+    // Async image decoding for smoother mobile scrolling
+    document.querySelectorAll('img:not([decoding])').forEach(function (img) {
+        img.setAttribute('decoding', 'async');
+    });
+
+    // Instant link prefetcher on hover / touchstart for zero-latency navigation
+    var prefetched = {};
+    var timer = null;
+    function canPrefetch(a) {
+        if (!a || !a.href) return false;
+        if (a.origin !== window.location.origin) return false;
+        if (a.hash && a.pathname === window.location.pathname && a.search === window.location.search) return false;
+        if (/^mailto:|^tel:|^javascript:/i.test(a.getAttribute('href') || '')) return false;
+        if (/\/(logout|admin|cart|checkout|aiz-uploader|clear-cache|delete|destroy|remove)/i.test(a.pathname)) return false;
+        return !prefetched[a.href];
+    }
+    function doPrefetch(url) {
+        if (prefetched[url]) return;
+        prefetched[url] = true;
+        var link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = url;
+        link.as = 'document';
+        document.head.appendChild(link);
+    }
+    document.addEventListener('pointerover', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!canPrefetch(a)) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { doPrefetch(a.href); }, 55);
+    }, { passive: true });
+    document.addEventListener('touchstart', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (canPrefetch(a)) doPrefetch(a.href);
+    }, { passive: true });
+})();
+</script>
 </body>
 </html>

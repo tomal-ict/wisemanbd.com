@@ -915,6 +915,11 @@
                                     <span class="aiz-side-nav-text">{{translate('Appearance')}}</span>
                                 </a>
                             </li>
+                            <li class="aiz-side-nav-item">
+                                <a href="{{ route('admin.home_reviews.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['admin.home_reviews.index']) }}">
+                                    <span class="aiz-side-nav-text">{{translate('Home Reviews')}}</span>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endif

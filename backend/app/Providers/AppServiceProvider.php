@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\FastPageCache;
 use App\Models\Blog;
 use App\Models\Brand;
+use App\Models\BusinessSetting;
 use App\Models\Category;
 use App\Models\LandingPage;
 use App\Models\Page;
@@ -50,18 +52,27 @@ class AppServiceProvider extends ServiceProvider
 
             $modelClass::saved(function () {
                 Cache::forget(SeoAutomationService::SITEMAP_CACHE_KEY);
+                Cache::put(FastPageCache::VERSION_KEY, ((int) Cache::get(FastPageCache::VERSION_KEY, 1)) + 1, 86400);
             });
 
             $modelClass::deleted(function () {
                 Cache::forget(SeoAutomationService::SITEMAP_CACHE_KEY);
+                Cache::put(FastPageCache::VERSION_KEY, ((int) Cache::get(FastPageCache::VERSION_KEY, 1)) + 1, 86400);
             });
         }
 
         LandingPage::saved(function () {
             Cache::forget(SeoAutomationService::SITEMAP_CACHE_KEY);
+            Cache::put(FastPageCache::VERSION_KEY, ((int) Cache::get(FastPageCache::VERSION_KEY, 1)) + 1, 86400);
         });
         LandingPage::deleted(function () {
             Cache::forget(SeoAutomationService::SITEMAP_CACHE_KEY);
+            Cache::put(FastPageCache::VERSION_KEY, ((int) Cache::get(FastPageCache::VERSION_KEY, 1)) + 1, 86400);
+        });
+
+        BusinessSetting::saved(function () {
+            Cache::forget('business_settings');
+            Cache::put(FastPageCache::VERSION_KEY, ((int) Cache::get(FastPageCache::VERSION_KEY, 1)) + 1, 86400);
         });
     }
 

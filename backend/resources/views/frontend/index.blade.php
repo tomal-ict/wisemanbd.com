@@ -1198,47 +1198,41 @@
             <img src="{{ static_asset('assets/img/wiseman/delivery-banner.jpg') }}" alt="Wiseman — Within 48 hours delivery all over Bangladesh. Cash on Delivery, 7 days easy return. Call +8801811762186" width="1920" height="540" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder-rect.jpg') }}';">
         </div>
     </div>
-{{-- 8. Customer Reviews --}}
+{{-- 8. Customer Reviews (Admin Controlled) --}}
+    @php
+        $homeReviewsEnabled = get_setting('home_reviews_enabled', '1') == '1';
+        $homeReviewsTitle = get_setting('home_reviews_title', 'Reviews') ?: 'Reviews';
+        $homeReviewsSubtitle = get_setting('home_reviews_subtitle', 'What our customers say') ?: 'What our customers say';
+        $homeReviewsList = array_values(array_filter(\App\Http\Controllers\HomeReviewController::getSavedReviews(), function ($item) {
+            return !array_key_exists('status', $item) || !empty($item['status']);
+        }));
+    @endphp
+    @if($homeReviewsEnabled && count($homeReviewsList) > 0)
     <div class="wrap">
         <section class="sec reviews">
-            <h2 class="stitle">Reviews</h2>
-            <p class="stag">What our customers say</p>
+            <h2 class="stitle">{{ $homeReviewsTitle }}</h2>
+            <p class="stag">{{ $homeReviewsSubtitle }}</p>
             <div class="rgrid">
-                <article class="rcard">
-                    <div class="stars" aria-label="5 out of 5">★★★★★</div>
-                    <p>The slim fit denim sits perfectly and the stretch is comfortable all day. Fabric quality feels much better than the price suggests.</p>
-                    <div class="rwho">
-                        <span class="av">R</span>
-                        <div><b>Rafiq Ahmed</b><small>Verified buyer · Dhaka</small></div>
-                    </div>
-                </article>
-                <article class="rcard">
-                    <div class="stars" aria-label="5 out of 5">★★★★★</div>
-                    <p>Ordered on Sunday and it arrived in two days. Paid cash on delivery and the packaging was neat.</p>
-                    <div class="rwho">
-                        <span class="av">T</span>
-                        <div><b>Tanvir Hasan</b><small>Verified buyer · Chattogram</small></div>
-                    </div>
-                </article>
-                <article class="rcard">
-                    <div class="stars" aria-label="5 out of 5">★★★★★</div>
-                    <p>Bought a few pieces for my son. The kids’ fabric is soft and the sizing was accurate. Will order again.</p>
-                    <div class="rwho">
-                        <span class="av">S</span>
-                        <div><b>Sadia Rahman</b><small>Verified buyer · Sylhet</small></div>
-                    </div>
-                </article>
-                <article class="rcard">
-                    <div class="stars" aria-label="4 out of 5">★★★★☆</div>
-                    <p>The belt and wallet combo looks premium and makes a great gift. Exchange was easy when I needed a different size.</p>
-                    <div class="rwho">
-                        <span class="av">I</span>
-                        <div><b>Imran Hossain</b><small>Verified buyer · Khulna</small></div>
-                    </div>
-                </article>
+                @foreach($homeReviewsList as $rev)
+                    @php
+                        $rRating = max(1, min(5, (int) ($rev['rating'] ?? 5)));
+                        $rStars = str_repeat('★', $rRating) . str_repeat('☆', 5 - $rRating);
+                        $rName = trim((string) ($rev['name'] ?? 'Customer'));
+                        $rInitial = mb_strtoupper(mb_substr($rName !== '' ? $rName : 'C', 0, 1));
+                    @endphp
+                    <article class="rcard">
+                        <div class="stars" aria-label="{{ $rRating }} out of 5">{{ $rStars }}</div>
+                        <p>{{ $rev['comment'] ?? '' }}</p>
+                        <div class="rwho">
+                            <span class="av">{{ $rInitial }}</span>
+                            <div><b>{{ $rName }}</b><small>{{ $rev['subtitle'] ?? '' }}</small></div>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </section>
     </div>
+    @endif
 
     {{-- 9. Trust Features & Newsletter --}}
     <div class="lightwrap">

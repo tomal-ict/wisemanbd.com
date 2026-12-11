@@ -468,6 +468,7 @@ function translate($key, $lang = null)
         $translation_def->lang_key = $lang_key;
         $translation_def->lang_value = $key;
         $translation_def->save();
+        $default_translations[$lang_key] = $key;
         Cache::forget('translations-'.env('DEFAULT_LANGUAGE', 'en'));
     }
 

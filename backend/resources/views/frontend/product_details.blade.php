@@ -554,19 +554,16 @@
                             @endphp
                             @if($measurement_img_url)
                                 <div class="product-measurement-chart my-3">
-                                    <div class="border rounded p-2 bg-white text-center shadow-sm" style="border-color:#e4daf0 !important;">
-                                        <div class="d-flex align-items-center justify-content-between mb-2 px-1">
-                                            <span class="font-weight-bold text-dark fs-13 text-uppercase" style="letter-spacing: 0.5px;">
-                                                <i class="las la-ruler-combined text-primary mr-1 fs-15"></i> {{ translate('Size Measurement Chart') }}
-                                            </span>
-                                            <a href="javascript:void(0);" data-toggle="modal" data-target="#measurementChartModal" class="text-primary fs-12 font-weight-bold" style="text-decoration:none;">
-                                                <i class="las la-search-plus"></i> {{ translate('Click to enlarge') }}
-                                            </a>
-                                        </div>
-                                        <a href="javascript:void(0);" data-toggle="modal" data-target="#measurementChartModal" title="{{ translate('Click to view full measurement chart') }}">
-                                            <img src="{{ $measurement_img_url }}" alt="{{ $detailedProduct->getTranslation('name') }} - {{ translate('Measurement Chart') }}" class="img-fluid rounded w-100" style="max-height: 480px; object-fit: contain; cursor: zoom-in; display: block; margin: 0 auto;">
-                                        </a>
-                                    </div>
+                                    <a href="javascript:void(0);" data-toggle="modal" data-target="#measurementChartModal"
+                                       class="d-flex align-items-center justify-content-between border rounded px-3 py-2 bg-white shadow-sm"
+                                       style="border-color:#e4daf0 !important; text-decoration:none; cursor:pointer;">
+                                        <span class="font-weight-bold text-dark fs-13 text-uppercase" style="letter-spacing: 0.5px;">
+                                            <i class="las la-ruler-combined text-primary mr-1 fs-15"></i> {{ translate('Size Chart') }}
+                                        </span>
+                                        <span class="text-primary fs-12 font-weight-bold">
+                                            <i class="las la-search-plus mr-1"></i> {{ translate('Click to zoom') }}
+                                        </span>
+                                    </a>
                                 </div>
                             @endif
 
