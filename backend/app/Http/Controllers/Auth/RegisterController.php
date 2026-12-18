@@ -86,7 +86,8 @@ class RegisterController extends Controller
             $customer->save();
         }
         else {
-            if (addon_is_activated('otp_system')){
+            $phoneVerificationEnabled = (int) get_setting('registration_phone_verification') === 1;
+            if ($phoneVerificationEnabled && addon_is_activated('otp_system')) {
                 $user = User::create([
                     'name' => $data['name'],
                     'phone' => '+'.$data['country_code'].$data['phone'],
@@ -100,6 +101,17 @@ class RegisterController extends Controller
 
                 $otpController = new OTPVerificationController;
                 $otpController->send_code($user);
+            } else {
+                $user = User::create([
+                    'name' => $data['name'],
+                    'phone' => '+'.$data['country_code'].$data['phone'],
+                    'password' => Hash::make($data['password']),
+                    'email_verified_at' => date('Y-m-d H:i:s'),
+                ]);
+
+                $customer = new Customer;
+                $customer->user_id = $user->id;
+                $customer->save();
             }
         }
         
@@ -169,7 +181,11 @@ class RegisterController extends Controller
     protected function registered(Request $request, $user)
     {
         if ($user->email == null) {
-            return redirect()->route('verification');
+            if ((int) get_setting('registration_phone_verification') === 1 && addon_is_activated('otp_system')) {
+                return redirect()->route('verification');
+            }
+            flash(translate('Registration successful.'))->success();
+            return session('link') != null ? redirect(session('link')) : redirect()->route('home');
         }elseif(session('link') != null){
             return redirect(session('link'));
         }else {

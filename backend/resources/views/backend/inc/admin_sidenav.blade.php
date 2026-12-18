@@ -1079,6 +1079,11 @@
                                         </a>
                                     </li>
                                     <li class="aiz-side-nav-item">
+                                        <a href="{{route('redx_configuration.index')}}" class="aiz-side-nav-link {{ areActiveRoutes(['redx_configuration.index'])}}">
+                                            <span class="aiz-side-nav-text">{{translate('RedX Configuration')}}</span>
+                                        </a>
+                                    </li>
+                                    <li class="aiz-side-nav-item">
                                         <a href="{{route('countries.index')}}" class="aiz-side-nav-link {{ areActiveRoutes(['countries.index','countries.edit','countries.update'])}}">
                                             <span class="aiz-side-nav-text">{{translate('Shipping Countries')}}</span>
                                         </a>

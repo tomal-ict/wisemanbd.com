@@ -198,6 +198,12 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin']], function(
     Route::get('/pathao/zones', 'PathaoController@getZones')->name('pathao.zones');
     Route::get('/pathao/areas', 'PathaoController@getAreas')->name('pathao.areas');
 
+    // RedX Courier Routes
+    Route::post('/orders/send-to-redx', 'RedxController@sendToRedx')->name('orders.send_to_redx');
+    Route::post('/redx/track', 'RedxController@track')->name('redx.track');
+    Route::get('/redx/areas', 'RedxController@getAreas')->name('redx.areas');
+    Route::post('/redx/stores', 'RedxController@getStores')->name('redx.stores');
+
 
     // Pickup point orders
     Route::get('orders_by_pickup_point', 'OrderController@pickup_point_order_index')->name('pick_up_point.order_index');
@@ -362,6 +368,9 @@ Route::get('/sizes/destroy/{id}', 'AttributeController@destroy_size')->name('siz
 
     //Pathao Courier Configuration
     Route::get('/pathao-configuration', 'BusinessSettingsController@pathao_configuration')->name('pathao_configuration.index');
+
+    //RedX Courier Configuration
+    Route::get('/redx-configuration', 'RedxController@configuration')->name('redx_configuration.index');
 
     // Route::resource('pages', 'PageController');
     // Route::get('/pages/destroy/{id}', 'PageController@destroy')->name('pages.destroy');

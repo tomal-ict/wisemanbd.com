@@ -181,6 +181,22 @@
     <div class="col-lg-4">
         <div class="card">
             <div class="card-header">
+                <h3 class="mb-0 h6 text-center">{{translate('Registration SMS Verification')}}</h3>
+            </div>
+            <div class="card-body text-center">
+                <label class="aiz-switch aiz-switch-success mb-0">
+                    <input type="checkbox" onchange="updateSettings(this, 'registration_phone_verification')" <?php if(get_setting('registration_phone_verification') == 1) echo "checked";?>>
+                    <span class="slider round"></span>
+                </label>
+                <div class="alert" style="color: #004085;background-color: #cce5ff;border-color: #b8daff;margin-bottom:0;margin-top:10px;">
+                    {{ translate('When enabled, users registering with a phone number will receive an SMS verification code.') }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
                 <h3 class="mb-0 h6 text-center">{{translate('Product Query Activation')}}</h3>
             </div>
             <div class="card-body text-center">
@@ -635,6 +651,38 @@
                 </label>
                 <div class="alert" style="color: #004085;background-color: #cce5ff;border-color: #b8daff;margin-bottom:0;margin-top:10px;">
                     {{ translate('You need to configure Pathao Courier API correctly to enable this feature.') }} <a href="{{ route('pathao_configuration.index') }}">{{ translate('Configure Now') }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h6 text-center">{{ translate('RedX Courier Activation') }}</h3>
+            </div>
+            <div class="card-body text-center">
+                <label class="aiz-switch aiz-switch-success mb-0">
+                    <input type="checkbox" onchange="updateSettings(this, 'redx_courier_activation')" <?php if(get_setting('redx_courier_activation') == 1) echo "checked";?> >
+                    <span class="slider round"></span>
+                </label>
+                <div class="alert" style="color: #004085;background-color: #cce5ff;border-color: #b8daff;margin-bottom:0;margin-top:10px;">
+                    {{ translate('You need to configure RedX Courier API correctly to enable this feature.') }} <a href="{{ route('redx_configuration.index') }}">{{ translate('Configure Now') }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0 h6 text-center">{{ translate('AI Chatbot Activation') }}</h3>
+            </div>
+            <div class="card-body text-center">
+                <label class="aiz-switch aiz-switch-success mb-0">
+                    <input type="checkbox" onchange="updateSettings(this, 'ai_chatbot_activation')" <?php if(get_setting('ai_chatbot_activation') == 1) echo "checked";?> >
+                    <span class="slider round"></span>
+                </label>
+                <div class="alert" style="color: #004085;background-color: #cce5ff;border-color: #b8daff;margin-bottom:0;margin-top:10px;">
+                    {{ translate('Enable or disable the AI Chatbot & Live Chat widget on your storefront.') }} <a href="{{ route('chatbot.ai') }}">{{ translate('Configure Now') }}</a>
                 </div>
             </div>
         </div>

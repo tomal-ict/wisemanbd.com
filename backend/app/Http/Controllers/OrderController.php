@@ -620,7 +620,8 @@ class OrderController extends Controller
             $shippingAddress['email']       = $request->email;
             $shippingAddress['address']     = $request->address;
             $shippingAddress['country']     = "Bangladesh";
-            $shippingAddress['state']       = "null";
+            $shippingAddress['division']    = $request->input('division', '');
+            $shippingAddress['state']       = $request->input('state', 'null');
             $shippingAddress['city']        = $request->city;
             $shippingAddress['postal_code'] = "null";
             $shippingAddress['phone']       = $request->phone;

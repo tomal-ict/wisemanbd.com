@@ -121,6 +121,17 @@
                                     </a>
                                 @endif
                             @endif
+                            @if(get_setting('redx_courier_activation') == 1)
+                                @if(!empty($order->redx_tracking_id))
+                                    <span class="btn btn-soft-info btn-icon btn-circle btn-sm" title="RedX: {{ $order->redx_tracking_id }} ({{ $order->redx_parcel_status ?? 'Sent' }})">
+                                        <i class="las la-truck text-info"></i>
+                                    </span>
+                                @else
+                                    <a href="javascript:void(0);" class="btn btn-soft-warning btn-icon btn-circle btn-sm btn-send-redx" data-id="{{ $order->id }}" data-code="{{ $order->code }}" title="{{ translate('Send to RedX Courier') }}">
+                                        <i class="las la-truck"></i>
+                                    </a>
+                                @endif
+                            @endif
                             <a class="btn btn-soft-primary btn-icon btn-circle btn-sm" href="{{route('inhouse_orders.show', encrypt($order->id))}}" title="{{ translate('View') }}">
                                 <i class="las la-eye"></i>
                             </a>
@@ -171,6 +182,35 @@
             }).fail(function(xhr) {
                 $btn.removeClass('disabled').html('<i class="las la-paper-plane"></i>');
                 var msg = 'Failed to communicate with Pathao API.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    msg = xhr.responseJSON.message;
+                }
+                AIZ.plugins.notify('danger', msg);
+            });
+        });
+
+        $(document).on('click', '.btn-send-redx', function() {
+            var $btn = $(this);
+            var orderId = $btn.data('id');
+            var code = $btn.data('code');
+            if (!confirm('Send Order #' + code + ' to RedX Courier?')) {
+                return;
+            }
+            $btn.addClass('disabled').html('<span class="spinner-border spinner-border-sm" role="status"></span>');
+            $.post('{{ route("orders.send_to_redx") }}', {
+                _token: '{{ csrf_token() }}',
+                order_id: orderId
+            }, function(res) {
+                if (res.success) {
+                    AIZ.plugins.notify('success', res.message);
+                    $btn.replaceWith('<span class="btn btn-soft-info btn-icon btn-circle btn-sm" title="RedX: ' + res.tracking_id + '"><i class="las la-truck text-info"></i></span>');
+                } else {
+                    $btn.removeClass('disabled').html('<i class="las la-truck"></i>');
+                    AIZ.plugins.notify('danger', res.message || 'Failed to dispatch order to RedX');
+                }
+            }).fail(function(xhr) {
+                $btn.removeClass('disabled').html('<i class="las la-truck"></i>');
+                var msg = 'Failed to communicate with RedX API.';
                 if (xhr.responseJSON && xhr.responseJSON.message) {
                     msg = xhr.responseJSON.message;
                 }

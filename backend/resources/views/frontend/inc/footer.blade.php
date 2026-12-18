@@ -630,6 +630,56 @@
         }
         $guest_online_payment_options = $guest_payment_options;
         if ($guest_cod_available) { $guest_payment_options['cash_on_delivery'] = 'Cash on Delivery'; }
+
+        $guest_bd_states = \App\Models\State::where('status', 1)
+            ->where('country_id', 18)
+            ->orderBy('name')
+            ->get(['id', 'name']);
+        if ($guest_bd_states->isEmpty()) {
+            $guest_bd_states = \App\Models\State::where('status', 1)->orderBy('name')->get(['id', 'name']);
+        }
+        $division_district_map = [
+            'Dhaka'      => ['dhaka', 'dhaka north', 'dhaka south', 'faridpur', 'gazipur', 'gopalganj', 'kishorganj', 'kishoreganj', 'madaripur', 'manikganj', 'munshiganj', 'narayanganj', 'narsingdi', 'rajbari', 'shariatpur', 'tangayal', 'tangail'],
+            'Chattogram' => ['bandarban', 'brahman bariya', 'brahmanbaria', 'chandpur', 'chattagam', 'chattogram', 'chittagong', 'chittagong division', 'feni', 'khagrachhari', 'koks bazar', "cox's bazar", 'coxs bazar', 'komilla', 'cumilla', 'comilla', 'lakshmipur', 'noakhali', 'rangamati'],
+            'Rajshahi'   => ['bogora', 'bogura', 'bogra', 'jaipur hat', 'joypurhat', 'nator', 'natore', 'naugaon', 'naogaon', 'nawabganj', 'chapainawabganj', 'pabna', 'rajshahi', 'sirajganj'],
+            'Khulna'     => ['bagar hat', 'bagerhat', 'chuadanga', 'jessor', 'jashore', 'jessore', 'jhanaydah', 'jhenaidah', 'khulna', 'kushtiya', 'kushtia', 'magura', 'meherpur', 'naral', 'narail', 'satkhira'],
+            'Barishal'   => ['barguna', 'barisal', 'barishal', 'bhola', 'jhalakati', 'jhalokati', 'patuakhali', 'pirojpur'],
+            'Sylhet'     => ['habiganj', 'maulvi bazar', 'moulvibazar', 'silhat', 'sylhet', 'sunamganj'],
+            'Rangpur'    => ['dinajpur', 'gaybanda', 'gaibandha', 'kurigram', 'lalmanir hat', 'lalmonirhat', 'nilphamari', 'panchagarh', 'rangpur', 'thakurgaon'],
+            'Mymensingh' => ['jamalpur', 'maimansingh', 'mymensingh', 'netrakona', 'netrokona', 'sherpur'],
+        ];
+        $guest_divisions = [];
+        foreach ($division_district_map as $divName => $keywords) {
+            $guest_divisions[$divName] = [];
+        }
+        foreach ($guest_bd_states as $st) {
+            $stLower = strtolower(trim((string) $st->name));
+            if ($stLower === 'dhaka') {
+                foreach (['Dhaka North', 'Dhaka South'] as $dhakaPart) {
+                    if (!in_array($dhakaPart, $guest_divisions['Dhaka'], true)) {
+                        $guest_divisions['Dhaka'][] = $dhakaPart;
+                    }
+                }
+                continue;
+            }
+            $matchedDiv = null;
+            foreach ($division_district_map as $divName => $keywords) {
+                if (in_array($stLower, $keywords, true)) {
+                    $matchedDiv = $divName;
+                    break;
+                }
+            }
+            if ($matchedDiv === null) {
+                if (!isset($guest_divisions['Other'])) {
+                    $guest_divisions['Other'] = [];
+                }
+                $matchedDiv = 'Other';
+            }
+            if (!in_array($st->name, $guest_divisions[$matchedDiv], true)) {
+                $guest_divisions[$matchedDiv][] = $st->name;
+            }
+        }
+        $guest_divisions = array_filter($guest_divisions, function ($list) { return !empty($list); });
     @endphp
     @if ($guest_carts->count() > 0)
         @include('frontend.partials.cart_coupon_box', ['carts' => $guest_carts, 'prefix' => 'guest'])
@@ -651,6 +701,28 @@
             <label><strong>Mobile Number * </strong></label>
             <input type="tel" id="phone" name="phone" class="form-control" placeholder="Mobile Number *" pattern="[0-9]{11}" required title="Example: 01xxxxxxxxxx">
             
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label><strong>Division *</strong></label>
+                    <select name="division" id="guest-division-select" class="form-control" required>
+                        <option value="">Select Division</option>
+                        @foreach($guest_divisions as $divName => $divDistricts)
+                            <option value="{{ $divName }}">{{ $divName }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label><strong>District *</strong></label>
+                    <select name="state" id="guest-district-select" class="form-control" required disabled>
+                        <option value="">Select Division First</option>
+                    </select>
+                </div>
+            </div>
         </div>
         
         @if($guest_delivery_area_enabled)
@@ -1039,5 +1111,23 @@
 
     $(document).on('input change', '#guest-modal form input, #guest-modal form select', guest_save_incomplete_order);
     $('#guest-modal').on('hidden.bs.modal', guest_save_incomplete_order);
+
+    (function(){
+        var divisionDistricts = @json($guest_divisions);
+        $(document).on('change', '#guest-division-select', function(){
+            var div = $(this).val();
+            var $dist = $('#guest-district-select');
+            $dist.empty();
+            if (!div || !divisionDistricts[div] || !divisionDistricts[div].length) {
+                $dist.append('<option value="">Select Division First</option>').prop('disabled', true);
+                return;
+            }
+            $dist.append('<option value="">Select District</option>');
+            divisionDistricts[div].forEach(function(name){
+                $dist.append($('<option></option>').val(name).text(name));
+            });
+            $dist.prop('disabled', false);
+        });
+    })();
 
 </script>

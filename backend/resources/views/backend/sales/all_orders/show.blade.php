@@ -65,6 +65,9 @@
         {{-- Pathao Courier Card --}}
         @include('backend.sales.partials.pathao_order_card')
 
+        {{-- RedX Courier Card --}}
+        @include('backend.sales.partials.redx_order_card')
+
         <div class="mb-3">
             @php
                                 $removedXML = '<?xml version="1.0" encoding="UTF-8"?>';

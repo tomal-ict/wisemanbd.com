@@ -1,3 +1,4 @@
+@if ((int) get_setting('ai_chatbot_activation', 1) === 1)
 @php
     $chatbot_status = get_setting('chatbot_status');
     $chatbot_messenger_link = get_setting('chatbot_messenger_link');
@@ -74,4 +75,5 @@
         </script>
         <!-- End of Tawk.to Live / AI Chatbot Script -->
     @endif
+@endif
 @endif
