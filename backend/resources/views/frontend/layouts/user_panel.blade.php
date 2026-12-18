@@ -1,4 +1,5 @@
 @extends('frontend.layouts.app')
+@section('is_user_panel', true)
 @section('content')
 <section class="py-5">
     <div class="container">

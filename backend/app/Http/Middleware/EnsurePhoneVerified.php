@@ -26,8 +26,18 @@ class EnsurePhoneVerified
             Auth::user()->user_type == 'customer' &&
             Auth::user() instanceof MustVerifyEmail &&
             ! Auth::user()->hasVerifiedEmail()) {
-            session(['link' => url()->current()]);
-            return redirect()->route('verification');
+            $user = Auth::user();
+            $requiresPhoneVerify = ($user->email == null) && ((int) get_setting('registration_phone_verification') === 1);
+            $requiresEmailVerify = ($user->email != null) && ((int) get_setting('email_verification') === 1);
+
+            if ($requiresPhoneVerify) {
+                session(['link' => url()->current()]);
+                return redirect()->route('verification');
+            }
+            if ($requiresEmailVerify) {
+                session(['link' => url()->current()]);
+                return redirect()->route('verification.notice');
+            }
         }
 
         return $next($request);

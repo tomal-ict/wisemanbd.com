@@ -181,7 +181,7 @@
     <div class="col-lg-4">
         <div class="card">
             <div class="card-header">
-                <h3 class="mb-0 h6 text-center">{{translate('Registration SMS Verification')}}</h3>
+                <h3 class="mb-0 h6 text-center">{{translate('Registration & Login SMS Verification')}}</h3>
             </div>
             <div class="card-body text-center">
                 <label class="aiz-switch aiz-switch-success mb-0">
@@ -189,7 +189,7 @@
                     <span class="slider round"></span>
                 </label>
                 <div class="alert" style="color: #004085;background-color: #cce5ff;border-color: #b8daff;margin-bottom:0;margin-top:10px;">
-                    {{ translate('When enabled, users registering with a phone number will receive an SMS verification code.') }}
+                    {{ translate('When enabled, users registering or logging in with a phone number will require SMS OTP verification.') }}
                 </div>
             </div>
         </div>

@@ -204,7 +204,11 @@
     <div class="aiz-main-wrapper d-flex flex-column">
 
         <!-- Header -->
-        @include('frontend.inc.nav')
+        @hasSection('is_user_panel')
+            @include('frontend.inc.user_panel_header')
+        @else
+            @include('frontend.inc.nav')
+        @endif
 
         <main class="frontend-content">
             @yield('content')

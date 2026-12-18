@@ -88,7 +88,7 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
-        'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'verified' => EnsurePhoneVerified::class,
         'phone_verified' => EnsurePhoneVerified::class,
         'wm.encrypted' => \App\Http\Middleware\EncryptedStorefrontApi::class,
     ];

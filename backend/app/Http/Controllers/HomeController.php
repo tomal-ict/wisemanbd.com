@@ -63,7 +63,10 @@ class HomeController extends Controller
     public function login()
     {
         if(Auth::check()){
-            return redirect()->route('home');
+            if (in_array(Auth::user()->user_type, ['admin', 'staff'], true)) {
+                return redirect()->route('admin.dashboard');
+            }
+            return redirect()->route('dashboard');
         }
         return view('frontend.user_login');
     }

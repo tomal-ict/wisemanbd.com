@@ -57,6 +57,9 @@ class VerificationController extends Controller
                             : view('auth.verify');
         }
         else {
+            if ((int) get_setting('registration_phone_verification') !== 1) {
+                return redirect($this->redirectPath());
+            }
             $otpController = new OTPVerificationController;
             $otpController->send_code($request->user());
             return redirect()->route('verification');
