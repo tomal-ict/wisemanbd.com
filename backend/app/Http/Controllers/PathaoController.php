@@ -41,6 +41,9 @@ class PathaoController extends Controller
 
         $options = [
             'store_id' => $request->store_id,
+            'recipient_name' => $request->recipient_name,
+            'recipient_phone' => $request->recipient_phone,
+            'recipient_address' => $request->recipient_address,
             'recipient_city' => $request->recipient_city,
             'recipient_zone' => $request->recipient_zone,
             'recipient_area' => $request->recipient_area,

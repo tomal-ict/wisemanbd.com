@@ -43,6 +43,9 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-lg-6">
+                    @php
+                        $custShip = parse_shipping_address($order->shipping_address);
+                    @endphp
                     <table class="table table-borderless">
                         <tr>
                             <td class="w-50 fw-600">{{ translate('Order Code')}}:</td>
@@ -50,7 +53,7 @@
                         </tr>
                         <tr>
                             <td class="w-50 fw-600">{{ translate('Customer')}}:</td>
-                            <td>{{ json_decode($order->shipping_address)->name }}</td>
+                            <td>{{ $custShip['name'] }}</td>
                         </tr>
                         <tr>
                             <td class="w-50 fw-600">{{ translate('Email')}}:</td>
@@ -58,9 +61,23 @@
                                 <td>{{ $order->user->email }}</td>
                             @endif
                         </tr>
+                        @if($custShip['district'] !== '')
                         <tr>
-                            <td class="w-50 fw-600">{{ translate('Shipping address')}}:</td>
-                            <td>{{ json_decode($order->shipping_address)->address }}, {{ json_decode($order->shipping_address)->city }}, {{ json_decode($order->shipping_address)->postal_code }}, {{ json_decode($order->shipping_address)->country }}</td>
+                            <td class="w-50 fw-600">{{ translate('District')}}:</td>
+                            <td>{{ $custShip['district'] }}</td>
+                        </tr>
+                        @endif
+                        @php
+                            $custAddressLine = implode(', ', array_filter([
+                                $custShip['address'],
+                                $custShip['delivery_area'],
+                                $custShip['postal_code'],
+                                $custShip['country'],
+                            ], function ($v) { return $v !== ''; }));
+                        @endphp
+                        <tr>
+                            <td class="w-50 fw-600">{{ translate('Full Address')}}:</td>
+                            <td>{{ $custAddressLine }}</td>
                         </tr>
                     </table>
                 </div>

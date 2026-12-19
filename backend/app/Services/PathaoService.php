@@ -259,24 +259,56 @@ class PathaoService
     }
 
     /**
-     * Resolve Pathao City and Zone IDs from shipping address
+     * Resolve Pathao City and Zone IDs from shipping address and district.
      */
-    public function resolveCityAndZone(?string $cityName, ?string $addressText = ''): array
+    public function resolveCityAndZone(?string $cityName, ?string $addressText = '', ?string $districtName = ''): array
     {
         $cities = $this->getCities();
         $targetCityId = 1; // Default: Dhaka
         $targetZoneId = 303; // Default: Banasree (or default store zone)
+        $matchedCity = false;
 
-        $combinedText = strtolower(trim(($cityName ?? '') . ' ' . ($addressText ?? '')));
+        $districtAliases = district_search_aliases($districtName);
+        $combinedText = strtolower(trim(($cityName ?? '') . ' ' . ($addressText ?? '') . ' ' . ($districtName ?? '')));
 
         if (!empty($cities)) {
-            foreach ($cities as $city) {
-                $name = strtolower(trim($city['city_name'] ?? ''));
-                if (!empty($name) && str_contains($combinedText, $name)) {
-                    $targetCityId = (int) $city['city_id'];
-                    break;
+            if (!empty($districtAliases)) {
+                foreach ($cities as $city) {
+                    $name = strtolower(trim($city['city_name'] ?? ''));
+                    if ($name !== '' && in_array($name, $districtAliases, true)) {
+                        $targetCityId = (int) $city['city_id'];
+                        $matchedCity = true;
+                        break;
+                    }
+                }
+                if (!$matchedCity) {
+                    foreach ($cities as $city) {
+                        $name = strtolower(trim($city['city_name'] ?? ''));
+                        foreach ($districtAliases as $alias) {
+                            if ($name !== '' && $alias !== '' && (str_contains($name, $alias) || str_contains($alias, $name))) {
+                                $targetCityId = (int) $city['city_id'];
+                                $matchedCity = true;
+                                break 2;
+                            }
+                        }
+                    }
                 }
             }
+
+            if (!$matchedCity) {
+                foreach ($cities as $city) {
+                    $name = strtolower(trim($city['city_name'] ?? ''));
+                    if (!empty($name) && str_contains($combinedText, $name)) {
+                        $targetCityId = (int) $city['city_id'];
+                        $matchedCity = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if ($targetCityId !== 1) {
+            $targetZoneId = 0;
         }
 
         $zones = $this->getZones($targetCityId);
@@ -320,8 +352,9 @@ class PathaoService
             ];
         }
 
-        $shipping = json_decode($order->shipping_address);
-        $phone = $this->formatPhone($shipping->phone ?? '');
+        $ship = parse_shipping_address($order->shipping_address);
+        $rawPhone = !empty($options['recipient_phone']) ? (string) $options['recipient_phone'] : $ship['phone'];
+        $phone = $this->formatPhone($rawPhone);
         if (strlen($phone) !== 11) {
             return [
                 'success' => false,
@@ -329,9 +362,13 @@ class PathaoService
             ];
         }
 
-        $address = trim($shipping->address ?? '');
+        $recipientName = trim((string) ($options['recipient_name'] ?? ($ship['name'] !== '' ? $ship['name'] : 'Customer')));
+        $address = trim((string) ($options['recipient_address'] ?? ''));
+        if ($address === '') {
+            $address = format_courier_address($order->shipping_address);
+        }
         if (strlen($address) < 10) {
-            $address = $address . ', ' . ($shipping->city ?? '') . ', ' . ($shipping->country ?? 'Bangladesh');
+            $address = $address . ', ' . ($ship['country'] !== '' ? $ship['country'] : 'Bangladesh');
         }
         if (strlen($address) < 10) {
             $address = str_pad($address, 10, ' ');
@@ -346,7 +383,7 @@ class PathaoService
             $cityId = $cityId ?: 1;
             $zoneId = $zoneId ?: 1;
         } elseif (!$cityId || !$zoneId) {
-            $resolved = $this->resolveCityAndZone($shipping->city ?? '', $address);
+            $resolved = $this->resolveCityAndZone($ship['delivery_area'], $address, $ship['district']);
             $cityId = $cityId ?: $resolved['city_id'];
             $zoneId = $zoneId ?: $resolved['zone_id'];
         }
@@ -364,7 +401,7 @@ class PathaoService
         $payload = [
             'store_id' => (int) $storeId,
             'merchant_order_id' => $merchantOrderId,
-            'recipient_name' => (string) ($shipping->name ?? 'Customer'),
+            'recipient_name' => $recipientName,
             'recipient_phone' => (string) $phone,
             'recipient_address' => (string) $address,
             'recipient_city' => (int) $cityId,

@@ -3,6 +3,9 @@
     $pathao_activated = $pathaoService->isActivated();
     $is_sandbox = $pathaoService->isSandbox();
     $shipping = json_decode($order->shipping_address);
+    $ship = parse_shipping_address($order->shipping_address);
+    $courierAddress = format_courier_address($order->shipping_address);
+    $districtAliases = district_search_aliases($ship['district']);
 @endphp
 
 @if($pathao_activated)
@@ -107,7 +110,10 @@
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="font-weight-bold fs-12">{{ translate('Delivery Address') }} <span class="text-danger">*</span></label>
-                            <textarea class="form-control" name="recipient_address" rows="2" required>{{ $shipping->address ?? '' }}</textarea>
+                            <textarea class="form-control" name="recipient_address" rows="2" required>{{ $courierAddress }}</textarea>
+                            @if($ship['district'] !== '')
+                                <small class="text-muted">{{ translate('Customer Selected District') }}: <strong>{{ $ship['district'] }}</strong></small>
+                            @endif
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="font-weight-bold fs-12">{{ translate('Pathao City') }} <span class="text-danger">*</span></label>
@@ -227,18 +233,33 @@
         });
     }
 
+    var pathaoDistrictAliases = @json($districtAliases);
+
     function loadPathaoCities() {
         if (pathaoCitiesLoaded) return;
         $.get('{{ route("pathao.cities") }}', function(cities) {
             if (cities && cities.length > 0) {
                 var $citySelect = $('#pathao_recipient_city');
                 $citySelect.empty();
+                var matchedCityId = null;
                 $.each(cities, function(i, city) {
-                    var selected = (city.city_id == 1) ? 'selected' : '';
+                    var cName = String(city.city_name || '').toLowerCase().trim();
+                    if (!matchedCityId && pathaoDistrictAliases.length) {
+                        var isMatch = pathaoDistrictAliases.some(function(alias) {
+                            return cName === alias || cName.indexOf(alias) !== -1 || alias.indexOf(cName) !== -1;
+                        });
+                        if (isMatch) {
+                            matchedCityId = city.city_id;
+                        }
+                    }
+                });
+                var targetCityId = matchedCityId || 1;
+                $.each(cities, function(i, city) {
+                    var selected = (city.city_id == targetCityId) ? 'selected' : '';
                     $citySelect.append('<option value="' + city.city_id + '" ' + selected + '>' + city.city_name + '</option>');
                 });
                 pathaoCitiesLoaded = true;
-                loadPathaoZones(1, 1);
+                loadPathaoZones(targetCityId, targetCityId == 1 ? 1 : null);
             }
         });
     }

@@ -2343,6 +2343,103 @@ body {
     background: #f0f4f8;
 }
 
+#guest-modal .guest-district-combobox {
+    position: relative;
+}
+
+#guest-modal .guest-district-input {
+    padding-right: 60px;
+    background-color: #ffffff;
+}
+
+#guest-modal .guest-district-input:focus {
+    border-color: #6a2c9e;
+    box-shadow: 0 0 0 0.2rem rgba(106, 44, 158, 0.14);
+}
+
+#guest-modal .guest-district-clear,
+#guest-modal .guest-district-toggle {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: #6b6b75;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+#guest-modal .guest-district-toggle {
+    right: 6px;
+    width: 28px;
+    font-size: 14px;
+}
+
+#guest-modal .guest-district-clear {
+    right: 32px;
+    width: 24px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+#guest-modal .guest-district-clear:hover,
+#guest-modal .guest-district-toggle:hover {
+    color: #2a0f45;
+}
+
+#guest-modal .guest-district-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 230px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #d7dce3;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    padding: 4px;
+}
+
+#guest-modal .guest-district-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #1f2937;
+    font-size: 13.5px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+}
+
+#guest-modal .guest-district-option:hover,
+#guest-modal .guest-district-option.is-active {
+    background: #f4eefa;
+    color: #2a0f45;
+}
+
+#guest-modal .guest-district-option.is-selected {
+    background: #6a2c9e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#guest-modal .guest-district-empty {
+    padding: 10px 12px;
+    color: #6b6b75;
+    font-size: 13px;
+    text-align: center;
+}
+
 body.modal-open .floating-cart-widget,
 body.modal-open .chatbot-widget,
 body.modal-open #scrollTopBtn {
@@ -2713,4 +2810,218 @@ header,
     justify-content: center;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* ========== Policy / Legal Document Pages ========== */
+.wiseman-policy-page {
+    background: #f7f4fb;
+    padding: 28px 0 56px;
+}
+
+.wiseman-policy-shell {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.wiseman-policy-header {
+    margin-bottom: 20px;
+}
+
+.wiseman-policy-breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0 0 8px;
+    font-family: 'Inter', 'Open Sans', system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wiseman-policy-breadcrumb .breadcrumb-item a {
+    color: #6b6b75;
+    text-decoration: none;
+}
+
+.wiseman-policy-breadcrumb .breadcrumb-item a:hover {
+    color: #6a2c9e;
+}
+
+.wiseman-policy-breadcrumb .breadcrumb-item.active {
+    color: #6a2c9e;
+    font-weight: 500;
+}
+
+.wiseman-policy-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: #9c95a8;
+}
+
+.wiseman-policy-title {
+    font-family: 'Inter', 'Open Sans', system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: #2a0f45;
+    margin: 0;
+}
+
+.wiseman-policy-card {
+    background: #ffffff;
+    border: 1px solid #e8e4ee;
+    border-top: 3px solid #6a2c9e;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(42, 15, 69, 0.04);
+    padding: 36px 44px;
+    overflow: hidden;
+}
+
+.wiseman-policy-content {
+    font-family: 'Inter', 'Open Sans', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: #3b2557;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.wiseman-policy-content > p:first-child {
+    background: #f7f4fb;
+    border-left: 3px solid #6a2c9e;
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 0 0 24px !important;
+    color: #2a0f45;
+}
+
+.wiseman-policy-content h1,
+.wiseman-policy-content h2 {
+    font-family: inherit !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: #2a0f45 !important;
+    margin: 24px 0 8px !important;
+    padding-top: 18px;
+    border-top: 1px solid #f0ebf7;
+    background: transparent !important;
+}
+
+.wiseman-policy-content > p:first-child + h2,
+.wiseman-policy-content > h2:first-child {
+    margin-top: 0 !important;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.wiseman-policy-content h3,
+.wiseman-policy-content h4 {
+    font-family: inherit !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    color: #2a0f45 !important;
+    margin: 18px 0 6px !important;
+    background: transparent !important;
+}
+
+.wiseman-policy-content p {
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    color: #3b2557 !important;
+    margin: 0 0 10px !important;
+    background: transparent !important;
+}
+
+.wiseman-policy-content p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.wiseman-policy-content span {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    background: transparent !important;
+}
+
+.wiseman-policy-content ul,
+.wiseman-policy-content ol {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+}
+
+.wiseman-policy-content li {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #3b2557;
+    margin-bottom: 6px;
+}
+
+.wiseman-policy-content strong,
+.wiseman-policy-content b {
+    font-weight: 600;
+    color: #2a0f45;
+}
+
+.wiseman-policy-content a {
+    color: #6a2c9e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.wiseman-policy-content a:hover {
+    color: #2a0f45;
+}
+
+@media (max-width: 767.98px) {
+    .wiseman-policy-page {
+        padding: 20px 0 42px;
+    }
+
+    .wiseman-policy-title {
+        font-size: 24px;
+    }
+
+    .wiseman-policy-card {
+        padding: 26px 24px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wiseman-policy-page {
+        padding: 16px 0 36px;
+    }
+
+    .wiseman-policy-header {
+        margin-bottom: 14px;
+    }
+
+    .wiseman-policy-title {
+        font-size: 22px;
+    }
+
+    .wiseman-policy-card {
+        padding: 22px 18px;
+        border-radius: 8px;
+    }
+
+    .wiseman-policy-content,
+    .wiseman-policy-content p,
+    .wiseman-policy-content li {
+        font-size: 14.5px !important;
+        line-height: 1.7 !important;
+    }
+
+    .wiseman-policy-content > p:first-child {
+        padding: 12px 14px;
+        margin-bottom: 20px !important;
+    }
+
+    .wiseman-policy-content h1,
+    .wiseman-policy-content h2 {
+        font-size: 16px !important;
+        margin: 20px 0 6px !important;
+        padding-top: 14px;
+    }
 }

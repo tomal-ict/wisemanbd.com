@@ -335,8 +335,8 @@ class OrderController extends Controller
             $shippingAddress['name']        = $request->name ?: Auth::user()->name;
             $shippingAddress['email']       = $request->email ?: Auth::user()->email;
             $shippingAddress['address']     = $request->address;
-            $shippingAddress['country']     = $request->country ?? '';
-            $shippingAddress['state']       = $request->state ?? '';
+            $shippingAddress['country']     = $request->country ?: 'Bangladesh';
+            $shippingAddress['state']       = trim((string) ($request->state ?? ''));
             $shippingAddress['city']        = $request->city ?? '';
             $shippingAddress['postal_code'] = $request->postal_code ?? '';
             $shippingAddress['phone']       = $request->phone ?: Auth::user()->phone;
@@ -621,7 +621,7 @@ class OrderController extends Controller
             $shippingAddress['address']     = $request->address;
             $shippingAddress['country']     = "Bangladesh";
             $shippingAddress['division']    = $request->input('division', '');
-            $shippingAddress['state']       = $request->input('state', 'null');
+            $shippingAddress['state']       = trim((string) $request->input('state', ''));
             $shippingAddress['city']        = $request->city;
             $shippingAddress['postal_code'] = "null";
             $shippingAddress['phone']       = $request->phone;

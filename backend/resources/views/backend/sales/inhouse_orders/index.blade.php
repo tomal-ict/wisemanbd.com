@@ -74,10 +74,16 @@
                             {{ count($order->orderDetails->where('seller_id', $admin_user_id)) }}
                         </td>
                         <td>
+                            @php
+                                $orderShip = parse_shipping_address($order->shipping_address);
+                            @endphp
                             @if ($order->user != null)
                                 {{ $order->user->name }}
                             @else
                                 Guest ({{ $order->guest_id }})
+                            @endif
+                            @if ($orderShip['district'] !== '')
+                                <div class="fs-11 text-muted">{{ translate('District') }}: {{ $orderShip['district'] }}</div>
                             @endif
                         </td>
                         <td>

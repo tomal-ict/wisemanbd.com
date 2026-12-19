@@ -631,98 +631,114 @@
         $guest_online_payment_options = $guest_payment_options;
         if ($guest_cod_available) { $guest_payment_options['cash_on_delivery'] = 'Cash on Delivery'; }
 
-        $guest_bd_states = \App\Models\State::where('status', 1)
-            ->where('country_id', 18)
-            ->orderBy('name')
-            ->get(['id', 'name']);
-        if ($guest_bd_states->isEmpty()) {
-            $guest_bd_states = \App\Models\State::where('status', 1)->orderBy('name')->get(['id', 'name']);
-        }
-        $division_district_map = [
-            'Dhaka'      => ['dhaka', 'dhaka north', 'dhaka south', 'faridpur', 'gazipur', 'gopalganj', 'kishorganj', 'kishoreganj', 'madaripur', 'manikganj', 'munshiganj', 'narayanganj', 'narsingdi', 'rajbari', 'shariatpur', 'tangayal', 'tangail'],
-            'Chattogram' => ['bandarban', 'brahman bariya', 'brahmanbaria', 'chandpur', 'chattagam', 'chattogram', 'chittagong', 'chittagong division', 'feni', 'khagrachhari', 'koks bazar', "cox's bazar", 'coxs bazar', 'komilla', 'cumilla', 'comilla', 'lakshmipur', 'noakhali', 'rangamati'],
-            'Rajshahi'   => ['bogora', 'bogura', 'bogra', 'jaipur hat', 'joypurhat', 'nator', 'natore', 'naugaon', 'naogaon', 'nawabganj', 'chapainawabganj', 'pabna', 'rajshahi', 'sirajganj'],
-            'Khulna'     => ['bagar hat', 'bagerhat', 'chuadanga', 'jessor', 'jashore', 'jessore', 'jhanaydah', 'jhenaidah', 'khulna', 'kushtiya', 'kushtia', 'magura', 'meherpur', 'naral', 'narail', 'satkhira'],
-            'Barishal'   => ['barguna', 'barisal', 'barishal', 'bhola', 'jhalakati', 'jhalokati', 'patuakhali', 'pirojpur'],
-            'Sylhet'     => ['habiganj', 'maulvi bazar', 'moulvibazar', 'silhat', 'sylhet', 'sunamganj'],
-            'Rangpur'    => ['dinajpur', 'gaybanda', 'gaibandha', 'kurigram', 'lalmanir hat', 'lalmonirhat', 'nilphamari', 'panchagarh', 'rangpur', 'thakurgaon'],
-            'Mymensingh' => ['jamalpur', 'maimansingh', 'mymensingh', 'netrakona', 'netrokona', 'sherpur'],
+        $guest_bd_districts = [
+            ['name' => 'Bagerhat', 'aliases' => ['bagar hat', 'bagherhat']],
+            ['name' => 'Bandarban', 'aliases' => []],
+            ['name' => 'Barguna', 'aliases' => []],
+            ['name' => 'Barishal', 'aliases' => ['barisal']],
+            ['name' => 'Bhola', 'aliases' => []],
+            ['name' => 'Bogura', 'aliases' => ['bogra', 'bogora']],
+            ['name' => 'Brahmanbaria', 'aliases' => ['brahman bariya', 'b baria']],
+            ['name' => 'Chandpur', 'aliases' => []],
+            ['name' => 'Chapainawabganj', 'aliases' => ['chapai nawabganj', 'nawabganj']],
+            ['name' => 'Chattogram', 'aliases' => ['chittagong', 'chattagam']],
+            ['name' => 'Chuadanga', 'aliases' => []],
+            ['name' => "Cox's Bazar", 'aliases' => ['coxs bazar', 'coxsbazar', 'koks bazar']],
+            ['name' => 'Cumilla', 'aliases' => ['comilla', 'komilla']],
+            ['name' => 'Dhaka', 'aliases' => []],
+            ['name' => 'Dinajpur', 'aliases' => []],
+            ['name' => 'Faridpur', 'aliases' => []],
+            ['name' => 'Feni', 'aliases' => []],
+            ['name' => 'Gaibandha', 'aliases' => ['gaybanda']],
+            ['name' => 'Gazipur', 'aliases' => []],
+            ['name' => 'Gopalganj', 'aliases' => []],
+            ['name' => 'Habiganj', 'aliases' => []],
+            ['name' => 'Jamalpur', 'aliases' => []],
+            ['name' => 'Jashore', 'aliases' => ['jessore', 'jessor']],
+            ['name' => 'Jhalokati', 'aliases' => ['jhalakati', 'jhalokathi']],
+            ['name' => 'Jhenaidah', 'aliases' => ['jhanaydah', 'jinaidah']],
+            ['name' => 'Joypurhat', 'aliases' => ['jaipur hat', 'jaipurhat']],
+            ['name' => 'Khagrachhari', 'aliases' => ['khagrachari']],
+            ['name' => 'Khulna', 'aliases' => []],
+            ['name' => 'Kishoreganj', 'aliases' => ['kishorganj']],
+            ['name' => 'Kurigram', 'aliases' => []],
+            ['name' => 'Kushtia', 'aliases' => ['kushtiya']],
+            ['name' => 'Lakshmipur', 'aliases' => ['laxmipur']],
+            ['name' => 'Lalmonirhat', 'aliases' => ['lalmanir hat']],
+            ['name' => 'Madaripur', 'aliases' => []],
+            ['name' => 'Magura', 'aliases' => []],
+            ['name' => 'Manikganj', 'aliases' => []],
+            ['name' => 'Meherpur', 'aliases' => []],
+            ['name' => 'Moulvibazar', 'aliases' => ['maulvi bazar', 'moulvi bazar']],
+            ['name' => 'Munshiganj', 'aliases' => []],
+            ['name' => 'Mymensingh', 'aliases' => ['maimansingh']],
+            ['name' => 'Naogaon', 'aliases' => ['naugaon']],
+            ['name' => 'Narail', 'aliases' => ['naral']],
+            ['name' => 'Narayanganj', 'aliases' => []],
+            ['name' => 'Narsingdi', 'aliases' => []],
+            ['name' => 'Natore', 'aliases' => ['nator']],
+            ['name' => 'Netrokona', 'aliases' => ['netrakona']],
+            ['name' => 'Nilphamari', 'aliases' => []],
+            ['name' => 'Noakhali', 'aliases' => []],
+            ['name' => 'Pabna', 'aliases' => []],
+            ['name' => 'Panchagarh', 'aliases' => []],
+            ['name' => 'Patuakhali', 'aliases' => []],
+            ['name' => 'Pirojpur', 'aliases' => []],
+            ['name' => 'Rajbari', 'aliases' => []],
+            ['name' => 'Rajshahi', 'aliases' => []],
+            ['name' => 'Rangamati', 'aliases' => []],
+            ['name' => 'Rangpur', 'aliases' => []],
+            ['name' => 'Satkhira', 'aliases' => []],
+            ['name' => 'Shariatpur', 'aliases' => []],
+            ['name' => 'Sherpur', 'aliases' => []],
+            ['name' => 'Sirajganj', 'aliases' => []],
+            ['name' => 'Sunamganj', 'aliases' => []],
+            ['name' => 'Sylhet', 'aliases' => ['silhat']],
+            ['name' => 'Tangail', 'aliases' => ['tangayal']],
+            ['name' => 'Thakurgaon', 'aliases' => []],
         ];
-        $guest_divisions = [];
-        foreach ($division_district_map as $divName => $keywords) {
-            $guest_divisions[$divName] = [];
-        }
-        foreach ($guest_bd_states as $st) {
-            $stLower = strtolower(trim((string) $st->name));
-            if ($stLower === 'dhaka') {
-                foreach (['Dhaka North', 'Dhaka South'] as $dhakaPart) {
-                    if (!in_array($dhakaPart, $guest_divisions['Dhaka'], true)) {
-                        $guest_divisions['Dhaka'][] = $dhakaPart;
-                    }
-                }
-                continue;
-            }
-            $matchedDiv = null;
-            foreach ($division_district_map as $divName => $keywords) {
-                if (in_array($stLower, $keywords, true)) {
-                    $matchedDiv = $divName;
-                    break;
-                }
-            }
-            if ($matchedDiv === null) {
-                if (!isset($guest_divisions['Other'])) {
-                    $guest_divisions['Other'] = [];
-                }
-                $matchedDiv = 'Other';
-            }
-            if (!in_array($st->name, $guest_divisions[$matchedDiv], true)) {
-                $guest_divisions[$matchedDiv][] = $st->name;
-            }
-        }
-        $guest_divisions = array_filter($guest_divisions, function ($list) { return !empty($list); });
     @endphp
     @if ($guest_carts->count() > 0)
         @include('frontend.partials.cart_coupon_box', ['carts' => $guest_carts, 'prefix' => 'guest'])
     @endif
     
         <div class="form-group">
-            <label><strong>Your Name*</strong></label>
-            <input class="form-control" type="text" placeholder="Your Name*" name="name" value="" required>
-            
+            <label for="guest-name-input"><strong>Full Name *</strong></label>
+            <input class="form-control" type="text" id="guest-name-input" placeholder="Full Name *" name="name" value="" required>
             <input class="form-control" type="hidden" name="email" value="@if(Auth()->check()){{Auth()->user()->email}} @else customer@gmail.com @endif">
         </div>
-        
+
         <div class="form-group">
-            <label><strong>Full Address*</strong></label>
-            <input class="form-control" type="text" placeholder="Full Address*" name="address" value="" required>
-        </div>
-        
-        <div class="form-group">
-            <label><strong>Mobile Number * </strong></label>
+            <label for="phone"><strong>Mobile Number *</strong></label>
             <input type="tel" id="phone" name="phone" class="form-control" placeholder="Mobile Number *" pattern="[0-9]{11}" required title="Example: 01xxxxxxxxxx">
-            
         </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label><strong>Division *</strong></label>
-                    <select name="division" id="guest-division-select" class="form-control" required>
-                        <option value="">Select Division</option>
-                        @foreach($guest_divisions as $divName => $divDistricts)
-                            <option value="{{ $divName }}">{{ $divName }}</option>
-                        @endforeach
-                    </select>
-                </div>
+        <div class="form-group">
+            <label for="guest-district-search"><strong>District *</strong></label>
+            <div class="guest-district-combobox" id="guest-district-combobox">
+                <input type="hidden" name="state" id="guest-district-value" value="">
+                <input type="text"
+                    id="guest-district-search"
+                    class="form-control guest-district-input"
+                    placeholder="Select or type District name (e.g. Dhaka) *"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="guest-district-dropdown"
+                    required>
+                <button type="button" class="guest-district-clear d-none" id="guest-district-clear" aria-label="Clear district" title="Clear">&times;</button>
+                <button type="button" class="guest-district-toggle" id="guest-district-toggle" aria-label="Toggle district list" tabindex="-1">
+                    <i class="las la-angle-down"></i>
+                </button>
+                <div class="guest-district-dropdown d-none" id="guest-district-dropdown" role="listbox" aria-label="Districts of Bangladesh"></div>
             </div>
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label><strong>District *</strong></label>
-                    <select name="state" id="guest-district-select" class="form-control" required disabled>
-                        <option value="">Select Division First</option>
-                    </select>
-                </div>
-            </div>
+            <small class="text-danger d-none mt-1" id="guest-district-error">Please select a valid district from the list.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="guest-address-input"><strong>Full Address *</strong></label>
+            <input class="form-control" type="text" id="guest-address-input" placeholder="Full Address *" name="address" value="" required>
         </div>
         
         @if($guest_delivery_area_enabled)
@@ -1074,7 +1090,11 @@
         $('#guest-payment-option').val(this.value);
     });
 
-    $('#guest-modal form').on('submit', function(e){
+    $('#guest-modal form').off('submit.guestCheckout').on('submit.guestCheckout', function(e){
+        if (window.guestEnsureDistrictSelected && !window.guestEnsureDistrictSelected(true)) {
+            e.preventDefault();
+            return;
+        }
         if (!$('input[name="guest_payment_type"]:checked').length) {
             e.preventDefault();
             return;
@@ -1113,21 +1133,268 @@
     $('#guest-modal').on('hidden.bs.modal', guest_save_incomplete_order);
 
     (function(){
-        var divisionDistricts = @json($guest_divisions);
-        $(document).on('change', '#guest-division-select', function(){
-            var div = $(this).val();
-            var $dist = $('#guest-district-select');
-            $dist.empty();
-            if (!div || !divisionDistricts[div] || !divisionDistricts[div].length) {
-                $dist.append('<option value="">Select Division First</option>').prop('disabled', true);
+        var districts = @json($guest_bd_districts);
+        var box = document.getElementById('guest-district-combobox');
+        var searchInput = document.getElementById('guest-district-search');
+        var valueInput = document.getElementById('guest-district-value');
+        var dropdown = document.getElementById('guest-district-dropdown');
+        var toggleBtn = document.getElementById('guest-district-toggle');
+        var clearBtn = document.getElementById('guest-district-clear');
+        var errorEl = document.getElementById('guest-district-error');
+        if (!box || !searchInput || !valueInput || !dropdown) {
+            return;
+        }
+
+        var activeIndex = -1;
+        var currentMatches = districts.slice();
+
+        function normalizeQuery(str){
+            return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function findExactMatch(query){
+            var q = normalizeQuery(query);
+            if (!q) return null;
+            for (var i = 0; i < districts.length; i++) {
+                var d = districts[i];
+                if (normalizeQuery(d.name) === q) return d;
+                var aliases = d.aliases || [];
+                for (var j = 0; j < aliases.length; j++) {
+                    if (normalizeQuery(aliases[j]) === q) return d;
+                }
+            }
+            return null;
+        }
+
+        function filterDistricts(query){
+            var q = normalizeQuery(query);
+            if (!q) return districts.slice();
+            var startsName = [];
+            var startsAlias = [];
+            var containsMatch = [];
+
+            districts.forEach(function(d){
+                var normName = normalizeQuery(d.name);
+                var aliases = (d.aliases || []).map(normalizeQuery);
+                if (normName.indexOf(q) === 0) {
+                    startsName.push(d);
+                } else if (aliases.some(function(a){ return a.indexOf(q) === 0; })) {
+                    startsAlias.push(d);
+                } else if (normName.indexOf(q) !== -1 || aliases.some(function(a){ return a.indexOf(q) !== -1; })) {
+                    containsMatch.push(d);
+                }
+            });
+
+            return startsName.concat(startsAlias, containsMatch);
+        }
+
+        function updateClearVisibility(){
+            if (!clearBtn) return;
+            var hasText = searchInput.value.trim().length > 0 || valueInput.value.trim().length > 0;
+            clearBtn.classList.toggle('d-none', !hasText);
+        }
+
+        function setInvalid(flag){
+            searchInput.classList.toggle('is-invalid', !!flag);
+            if (errorEl) {
+                errorEl.classList.toggle('d-none', !flag);
+            }
+        }
+
+        function closeDropdown(){
+            dropdown.classList.add('d-none');
+            searchInput.setAttribute('aria-expanded', 'false');
+            activeIndex = -1;
+        }
+
+        function renderOptions(list){
+            currentMatches = list;
+            dropdown.innerHTML = '';
+            if (!list.length) {
+                var empty = document.createElement('div');
+                empty.className = 'guest-district-empty';
+                empty.textContent = 'No district found';
+                dropdown.appendChild(empty);
+                activeIndex = -1;
                 return;
             }
-            $dist.append('<option value="">Select District</option>');
-            divisionDistricts[div].forEach(function(name){
-                $dist.append($('<option></option>').val(name).text(name));
+
+            if (activeIndex >= list.length) {
+                activeIndex = 0;
+            }
+
+            list.forEach(function(d, idx){
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'guest-district-option';
+                item.setAttribute('role', 'option');
+                item.setAttribute('data-value', d.name);
+                if (valueInput.value === d.name) {
+                    item.classList.add('is-selected');
+                    item.setAttribute('aria-selected', 'true');
+                }
+                if (idx === activeIndex) {
+                    item.classList.add('is-active');
+                }
+                item.textContent = d.name;
+                item.addEventListener('mousedown', function(e){
+                    e.preventDefault();
+                    selectDistrict(d.name);
+                });
+                dropdown.appendChild(item);
             });
-            $dist.prop('disabled', false);
+        }
+
+        function openDropdown(showAll){
+            var q = showAll ? '' : searchInput.value;
+            var matches = filterDistricts(q);
+            if (showAll && valueInput.value) {
+                var selIdx = -1;
+                for (var i = 0; i < matches.length; i++) {
+                    if (matches[i].name === valueInput.value) { selIdx = i; break; }
+                }
+                activeIndex = selIdx;
+            } else {
+                activeIndex = (!showAll && matches.length) ? 0 : -1;
+            }
+            renderOptions(matches);
+            dropdown.classList.remove('d-none');
+            searchInput.setAttribute('aria-expanded', 'true');
+            if (activeIndex >= 0) {
+                highlightActive();
+            }
+        }
+
+        function selectDistrict(name){
+            searchInput.value = name;
+            valueInput.value = name;
+            setInvalid(false);
+            updateClearVisibility();
+            closeDropdown();
+            $(valueInput).trigger('change');
+        }
+
+        function highlightActive(){
+            var opts = dropdown.querySelectorAll('.guest-district-option');
+            opts.forEach(function(el, i){
+                el.classList.toggle('is-active', i === activeIndex);
+                if (i === activeIndex) {
+                    el.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        searchInput.addEventListener('focus', function(){
+            var showAll = valueInput.value && searchInput.value === valueInput.value;
+            openDropdown(showAll);
         });
+
+        searchInput.addEventListener('input', function(){
+            var exact = findExactMatch(searchInput.value);
+            valueInput.value = exact ? exact.name : '';
+            setInvalid(false);
+            updateClearVisibility();
+            var matches = filterDistricts(searchInput.value);
+            activeIndex = matches.length ? 0 : -1;
+            renderOptions(matches);
+            dropdown.classList.remove('d-none');
+            searchInput.setAttribute('aria-expanded', 'true');
+        });
+
+        searchInput.addEventListener('keydown', function(e){
+            if (dropdown.classList.contains('d-none') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                openDropdown(valueInput.value && searchInput.value === valueInput.value);
+                return;
+            }
+            if (e.key === 'ArrowDown') {
+                if (!currentMatches.length) return;
+                e.preventDefault();
+                activeIndex = (activeIndex + 1) % currentMatches.length;
+                highlightActive();
+            } else if (e.key === 'ArrowUp') {
+                if (!currentMatches.length) return;
+                e.preventDefault();
+                activeIndex = activeIndex <= 0 ? currentMatches.length - 1 : activeIndex - 1;
+                highlightActive();
+            } else if (e.key === 'Enter') {
+                if (!dropdown.classList.contains('d-none') && currentMatches.length) {
+                    e.preventDefault();
+                    var pick = currentMatches[activeIndex >= 0 ? activeIndex : 0];
+                    if (pick) selectDistrict(pick.name);
+                }
+            } else if (e.key === 'Escape') {
+                closeDropdown();
+            }
+        });
+
+        searchInput.addEventListener('blur', function(){
+            setTimeout(function(){
+                if (box.contains(document.activeElement)) return;
+                var exact = findExactMatch(searchInput.value);
+                if (exact) {
+                    searchInput.value = exact.name;
+                    valueInput.value = exact.name;
+                }
+                closeDropdown();
+            }, 140);
+        });
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('mousedown', function(e){
+                e.preventDefault();
+            });
+            toggleBtn.addEventListener('click', function(){
+                if (dropdown.classList.contains('d-none')) {
+                    searchInput.focus();
+                    openDropdown(true);
+                } else {
+                    closeDropdown();
+                }
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('mousedown', function(e){
+                e.preventDefault();
+            });
+            clearBtn.addEventListener('click', function(){
+                searchInput.value = '';
+                valueInput.value = '';
+                setInvalid(false);
+                updateClearVisibility();
+                searchInput.focus();
+                openDropdown(true);
+                $(valueInput).trigger('change');
+            });
+        }
+
+        document.addEventListener('mousedown', function(e){
+            if (!box.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+
+        window.guestEnsureDistrictSelected = function(notify){
+            var exact = findExactMatch(searchInput.value);
+            if (exact) {
+                searchInput.value = exact.name;
+                valueInput.value = exact.name;
+                setInvalid(false);
+                updateClearVisibility();
+                return true;
+            }
+            valueInput.value = '';
+            setInvalid(true);
+            searchInput.focus();
+            openDropdown(false);
+            if (notify && window.AIZ && AIZ.plugins && AIZ.plugins.notify) {
+                AIZ.plugins.notify('warning', 'Please select your district from the list.');
+            }
+            return false;
+        };
+
+        updateClearVisibility();
     })();
 
 </script>

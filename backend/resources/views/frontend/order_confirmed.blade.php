@@ -46,12 +46,15 @@
             <div class="row">
                 <div class="col-xl-8 mx-auto">
                     @php
-                        $first_order = $combined_order->orders->first()
+                        $first_order = $combined_order->orders->first();
+                        $ship = parse_shipping_address($first_order->shipping_address);
                     @endphp
                     <div class="text-center py-4 mb-4">
                         <i class="la la-check-circle la-3x text-success mb-3"></i>
                         <h1 class="h3 mb-3 fw-600">{{ translate('Thank You for Your Order!')}}</h1>
-                        <p class="opacity-70 font-italic">{{  translate('A copy or your order summary has been sent to') }} {{ json_decode($first_order->shipping_address)->email }}</p>
+                        @if($ship['email'] !== '')
+                            <p class="opacity-70 font-italic">{{ translate('A copy or your order summary has been sent to') }} {{ $ship['email'] }}</p>
+                        @endif
                     </div>
                     <div class="mb-4 bg-white p-4 rounded shadow-sm">
                         <h5 class="fw-600 mb-3 fs-17 pb-2">{{ translate('Order Summary')}}</h5>
@@ -64,15 +67,36 @@
                                     </tr>
                                     <tr>
                                         <td class="w-50 fw-600">{{ translate('Name')}}:</td>
-                                        <td>{{ json_decode($first_order->shipping_address)->name }}</td>
+                                        <td>{{ $ship['name'] }}</td>
                                     </tr>
+                                    @if($ship['phone'] !== '')
+                                    <tr>
+                                        <td class="w-50 fw-600">{{ translate('Phone')}}:</td>
+                                        <td>{{ $ship['phone'] }}</td>
+                                    </tr>
+                                    @endif
+                                    @if($ship['email'] !== '')
                                     <tr>
                                         <td class="w-50 fw-600">{{ translate('Email')}}:</td>
-                                        <td>{{ json_decode($first_order->shipping_address)->email }}</td>
+                                        <td>{{ $ship['email'] }}</td>
                                     </tr>
+                                    @endif
+                                    @if($ship['district'] !== '')
                                     <tr>
-                                        <td class="w-50 fw-600">{{ translate('Shipping address')}}:</td>
-                                        <td>{{ json_decode($first_order->shipping_address)->address }}, {{ json_decode($first_order->shipping_address)->city }}, {{ json_decode($first_order->shipping_address)->country }}</td>
+                                        <td class="w-50 fw-600">{{ translate('District')}}:</td>
+                                        <td>{{ $ship['district'] }}</td>
+                                    </tr>
+                                    @endif
+                                    @php
+                                        $fullAddressDisplay = implode(', ', array_filter([
+                                            $ship['address'],
+                                            $ship['district'] === '' ? $ship['delivery_area'] : '',
+                                            $ship['country'],
+                                        ], function ($v) { return $v !== ''; }));
+                                    @endphp
+                                    <tr>
+                                        <td class="w-50 fw-600">{{ translate('Full Address')}}:</td>
+                                        <td>{{ $fullAddressDisplay }}</td>
                                     </tr>
                                 </table>
                             </div>
@@ -88,7 +112,7 @@
                                     </tr>
                                     <tr>
                                         <td class="w-50 fw-600">{{ translate('Shipping')}}:</td>
-                                        <td>{{ translate('Flat shipping rate')}}</td>
+                                        <td>{{ $ship['delivery_area'] !== '' ? $ship['delivery_area'] : translate('Flat shipping rate') }}</td>
                                     </tr>
                                     <tr>
                                         <td class="w-50 fw-600">{{ translate('Payment method')}}:</td>

@@ -50,6 +50,9 @@
                 <div class="p-3">
                     <div class="row">
                         <div class="col-lg-6">
+                            @php
+                                $trackShip = parse_shipping_address($order->shipping_address);
+                            @endphp
                             <table class="table table-borderless">
                                 <tr>
                                     <td class="w-50 fw-600">{{ translate('Order Code')}}:</td>
@@ -57,7 +60,7 @@
                                 </tr>
                                 <tr>
                                     <td class="w-50 fw-600">{{ translate('Customer')}}:</td>
-                                    <td>{{ json_decode($order->shipping_address)->name }}</td>
+                                    <td>{{ $trackShip['name'] }}</td>
                                 </tr>
                                 <tr>
                                     <td class="w-50 fw-600">{{ translate('Email')}}:</td>
@@ -65,9 +68,22 @@
                                         <td>{{ $order->user->email }}</td>
                                     @endif
                                 </tr>
+                                @if($trackShip['district'] !== '')
                                 <tr>
-                                    <td class="w-50 fw-600">{{ translate('Shipping address')}}:</td>
-                                    <td>{{ json_decode($order->shipping_address)->address }}, {{ json_decode($order->shipping_address)->city }}, {{ json_decode($order->shipping_address)->country }}</td>
+                                    <td class="w-50 fw-600">{{ translate('District')}}:</td>
+                                    <td>{{ $trackShip['district'] }}</td>
+                                </tr>
+                                @endif
+                                @php
+                                    $trackAddressLine = implode(', ', array_filter([
+                                        $trackShip['address'],
+                                        $trackShip['delivery_area'],
+                                        $trackShip['country'],
+                                    ], function ($v) { return $v !== ''; }));
+                                @endphp
+                                <tr>
+                                    <td class="w-50 fw-600">{{ translate('Full Address')}}:</td>
+                                    <td>{{ $trackAddressLine }}</td>
                                 </tr>
                             </table>
                         </div>

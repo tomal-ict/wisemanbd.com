@@ -99,13 +99,23 @@
 		<div style="padding: 1.5rem;padding-bottom: 0">
             <table>
 				@php
-					$shipping_address = json_decode($order->shipping_address);
+					$ship = parse_shipping_address($order->shipping_address);
 				@endphp
 				<tr><td class="strong small gry-color">{{ translate('Bill to') }}:</td></tr>
-				<tr><td class="strong">{{ $shipping_address->name }}</td></tr>
-				<tr><td class="gry-color small">{{ $shipping_address->address }}, {{ $shipping_address->city }}, {{ $shipping_address->country }}</td></tr>
-				<tr><td class="gry-color small">{{ translate('Email') }}: {{ $shipping_address->email }}</td></tr>
-				<tr><td class="gry-color small">{{ translate('Phone') }}: {{ $shipping_address->phone }}</td></tr>
+				<tr><td class="strong">{{ $ship['name'] }}</td></tr>
+				@if($ship['district'] !== '')
+				<tr><td class="gry-color small">{{ translate('District') }}: {{ $ship['district'] }}</td></tr>
+				@endif
+				@php
+					$emailAddressLine = implode(', ', array_filter([
+						$ship['address'],
+						$ship['delivery_area'],
+						$ship['country'],
+					], function ($v) { return $v !== ''; }));
+				@endphp
+				<tr><td class="gry-color small">{{ translate('Full Address') }}: {{ $emailAddressLine }}</td></tr>
+				<tr><td class="gry-color small">{{ translate('Email') }}: {{ $ship['email'] }}</td></tr>
+				<tr><td class="gry-color small">{{ translate('Phone') }}: {{ $ship['phone'] }}</td></tr>
 			</table>
 		</div>
 

@@ -70,7 +70,7 @@
     <link rel="stylesheet" href="{{ static_asset('assets/css/bootstrap-rtl.min.css') }}">
     @endif
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css') }}">
-    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261211_02') }}">
+    <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=20261219_02') }}">
     @if (addon_is_activated('otp_system'))
         <link rel="stylesheet" href="{{ static_asset('assets/css/intlTelInput.min.css') }}">
     @endif

@@ -3,6 +3,9 @@
     $redx_activated = $redxService->isActivated();
     $redx_sandbox = $redxService->isSandbox();
     $shipping = json_decode($order->shipping_address);
+    $ship = parse_shipping_address($order->shipping_address);
+    $courierAddress = format_courier_address($order->shipping_address);
+    $districtAliases = district_search_aliases($ship['district']);
 @endphp
 
 @if($redx_activated)
@@ -91,7 +94,10 @@
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="font-weight-600">{{ translate('Delivery Address') }}</label>
-                            <input type="text" class="form-control" name="customer_address" value="{{ $shipping->address ?? '' }}" required>
+                            <input type="text" class="form-control" name="customer_address" value="{{ $courierAddress }}" required>
+                            @if($ship['district'] !== '')
+                                <small class="text-muted">{{ translate('Customer Selected District') }}: <strong>{{ $ship['district'] }}</strong></small>
+                            @endif
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="font-weight-600">{{ translate('RedX Delivery Area') }}</label>
@@ -160,12 +166,26 @@ function trackRedxParcel(trackingId) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    var redxDistrictAliases = @json($districtAliases);
     $('#sendRedxModal').on('show.bs.modal', function() {
         var $sel = $('#redxAreaSelect');
         if ($sel.find('option').length <= 1) {
             $.get('{{ route("redx.areas") }}', function(res) {
                 if (res.success && res.areas) {
+                    var matched = [];
+                    var others = [];
                     res.areas.forEach(function(a) {
+                        var dist = String(a.district_name || '').toLowerCase().trim();
+                        var isDistMatch = dist && redxDistrictAliases.some(function(alias) {
+                            return dist === alias || dist.indexOf(alias) !== -1 || alias.indexOf(dist) !== -1;
+                        });
+                        if (isDistMatch) {
+                            matched.push(a);
+                        } else {
+                            others.push(a);
+                        }
+                    });
+                    matched.concat(others).forEach(function(a) {
                         $sel.append('<option value="' + a.id + '">' + a.name + (a.district_name ? ' (' + a.district_name + ')' : '') + '</option>');
                     });
                     if (window.AIZ && AIZ.plugins) AIZ.plugins.bootstrapSelect('refresh');

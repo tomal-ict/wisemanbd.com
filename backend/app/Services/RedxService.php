@@ -145,8 +145,36 @@ class RedxService
             return ['id' => $explicitAreaId, 'name' => 'Area #' . $explicitAreaId];
         }
 
-        $shipping = json_decode((string) $order->shipping_address, true) ?: [];
-        $haystack = strtolower(trim(($shipping['address'] ?? '') . ' ' . ($shipping['city'] ?? '') . ' ' . ($shipping['state'] ?? '')));
+        $ship = parse_shipping_address($order->shipping_address);
+        $districtAliases = district_search_aliases($ship['district']);
+        $addressText = strtolower(trim($ship['address'] . ' ' . $ship['delivery_area']));
+
+        if (!empty($districtAliases)) {
+            $districtAreas = array_values(array_filter($areas, function ($a) use ($districtAliases) {
+                $dist = strtolower(trim((string) ($a['district_name'] ?? '')));
+                if ($dist === '') {
+                    return false;
+                }
+                foreach ($districtAliases as $alias) {
+                    if ($dist === $alias || strpos($dist, $alias) !== false || strpos($alias, $dist) !== false) {
+                        return true;
+                    }
+                }
+                return false;
+            }));
+
+            if (!empty($districtAreas)) {
+                foreach ($districtAreas as $a) {
+                    $name = strtolower(trim((string) ($a['name'] ?? '')));
+                    if ($name !== '' && strpos($addressText, $name) !== false) {
+                        return $a;
+                    }
+                }
+                return $districtAreas[0];
+            }
+        }
+
+        $haystack = strtolower(trim($ship['address'] . ' ' . $ship['delivery_area'] . ' ' . $ship['district']));
 
         foreach ($areas as $a) {
             $name = strtolower(trim((string) ($a['name'] ?? '')));
@@ -176,8 +204,8 @@ class RedxService
             return ['success' => false, 'message' => 'RedX API Access Token is not configured.'];
         }
 
-        $shipping = json_decode((string) $order->shipping_address, true) ?: [];
-        $phoneRaw = preg_replace('/[^0-9]/', '', (string) ($shipping['phone'] ?? ''));
+        $ship = parse_shipping_address($order->shipping_address);
+        $phoneRaw = preg_replace('/[^0-9]/', '', $ship['phone']);
         if (strpos($phoneRaw, '880') === 0) {
             $phoneRaw = '0' . substr($phoneRaw, 3);
         } elseif (strlen($phoneRaw) === 10 && strpos($phoneRaw, '1') === 0) {
@@ -192,13 +220,15 @@ class RedxService
 
         $codAmount = $order->payment_status === 'paid' ? 0 : (int) round((float) $order->grand_total);
         $weight    = max(100, (int) ($options['parcel_weight'] ?? $this->defaultWeight ?: 500));
+        $customerName = trim((string) ($options['customer_name'] ?? ($ship['name'] !== '' ? $ship['name'] : 'Customer')));
+        $customerAddress = trim((string) ($options['customer_address'] ?? format_courier_address($order->shipping_address)));
 
         $payload = [
-            'customer_name'          => trim((string) ($options['customer_name'] ?? ($shipping['name'] ?? 'Customer'))),
+            'customer_name'          => $customerName,
             'customer_phone'         => $phoneRaw,
             'delivery_area'          => $area['name'] ?? ($options['delivery_area'] ?? 'Dhaka'),
             'delivery_area_id'       => (int) $area['id'],
-            'customer_address'       => trim((string) ($options['customer_address'] ?? ($shipping['address'] ?? 'Dhaka'))),
+            'customer_address'       => $customerAddress,
             'merchant_invoice_id'    => (string) $order->code,
             'cash_collection_amount' => $codAmount,
             'parcel_weight'          => $weight,

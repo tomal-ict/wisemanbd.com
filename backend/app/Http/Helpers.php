@@ -895,3 +895,233 @@ if (!function_exists('addon_is_activated')) {
         return $activation == null ? false : true;
     }
 }
+
+if (!function_exists('normalize_policy_html')) {
+    /**
+     * Normalize pasted rich-text/Word HTML on policy pages so legacy heading-wrapped
+     * paragraphs and oversized inline styles render with consistent typography.
+     */
+    function normalize_policy_html($html)
+    {
+        $html = trim((string) $html);
+        if ($html === '') {
+            return '';
+        }
+
+        // Strip Microsoft Word <o:p> tags before parsing.
+        $html = preg_replace('/<\/?o:p[^>]*>/i', '', $html);
+
+        if (!class_exists(\DOMDocument::class)) {
+            return $html;
+        }
+
+        $previous = libxml_use_internal_errors(true);
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $wrapped = '<!DOCTYPE html><html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head>'
+            . '<body><div id="__policy_root">' . $html . '</div></body></html>';
+
+        if (!$dom->loadHTML($wrapped)) {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+            return $html;
+        }
+
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $root = $dom->getElementById('__policy_root');
+        if (!$root) {
+            return $html;
+        }
+
+        $xpath = new \DOMXPath($dom);
+        $hasParagraphs = $xpath->query('.//p', $root)->length > 0;
+        $h2Nodes = iterator_to_array($xpath->query('.//h2', $root));
+        $convertBodyH2 = !$hasParagraphs && count($h2Nodes) > 1;
+
+        foreach ($h2Nodes as $h2) {
+            $hasLargeSpan = false;
+            foreach ($xpath->query('.//span[@style]', $h2) as $span) {
+                if (preg_match('/font-size\s*:\s*(?:2rem|[2-9](?:\.\d+)?em|1[89]px|[2-9]\dpx)/i', (string) $span->getAttribute('style'))) {
+                    $hasLargeSpan = true;
+                    break;
+                }
+            }
+
+            $text = trim(preg_replace('/\s+/u', ' ', str_replace("\xc2\xa0", ' ', $h2->textContent)));
+            if ($text === '') {
+                if ($h2->parentNode) {
+                    $h2->parentNode->removeChild($h2);
+                }
+                continue;
+            }
+
+            $looksLikeSectionHeading = $hasLargeSpan
+                || (preg_match('/^\d+\.\s+\S/u', $text) && mb_strlen($text) <= 80 && !preg_match('/[.!?]$/u', $text));
+
+            if ($convertBodyH2 && !$looksLikeSectionHeading) {
+                $p = $dom->createElement('p');
+                while ($h2->firstChild) {
+                    $p->appendChild($h2->firstChild);
+                }
+                $h2->parentNode->replaceChild($p, $h2);
+            } else {
+                $h2->removeAttribute('style');
+                $h2->removeAttribute('class');
+            }
+        }
+
+        // Remove Word classes, oversized inline styles, and empty spacer paragraphs.
+        foreach (iterator_to_array($xpath->query('.//*', $root)) as $node) {
+            if (!($node instanceof \DOMElement)) {
+                continue;
+            }
+
+            $tag = strtolower($node->tagName);
+            if ($node->hasAttribute('class') && stripos($node->getAttribute('class'), 'Mso') !== false) {
+                $node->removeAttribute('class');
+            }
+
+            if ($node->hasAttribute('style')) {
+                $style = $node->getAttribute('style');
+                if (preg_match('/margin\s*:\s*0in|margin-bottom\s*:\s*\.0001pt|background-image\s*:\s*initial|font-size\s*:\s*(?:2rem|2em|\d+(?:\.\d+)?pt)|mso-/i', $style)) {
+                    $node->removeAttribute('style');
+                }
+            }
+
+            if (in_array($tag, ['p', 'div'], true)) {
+                $plain = trim(str_replace("\xc2\xa0", ' ', $node->textContent));
+                $hasMedia = $xpath->query('.//img|.//table|.//iframe|.//hr', $node)->length > 0;
+                if ($plain === '' && !$hasMedia && $node->parentNode) {
+                    $node->parentNode->removeChild($node);
+                }
+            }
+        }
+
+        $output = '';
+        foreach ($root->childNodes as $child) {
+            $output .= $dom->saveHTML($child);
+        }
+
+        return $output !== '' ? $output : $html;
+    }
+}
+
+if (!function_exists('parse_shipping_address')) {
+    /**
+     * Normalize order shipping_address JSON/object/array into clean fields.
+     */
+    function parse_shipping_address($shippingAddress): array
+    {
+        if (is_string($shippingAddress)) {
+            $decoded = json_decode($shippingAddress, true);
+        } elseif (is_object($shippingAddress)) {
+            $decoded = (array) $shippingAddress;
+        } elseif (is_array($shippingAddress)) {
+            $decoded = $shippingAddress;
+        } else {
+            $decoded = [];
+        }
+
+        if (!is_array($decoded)) {
+            $decoded = [];
+        }
+
+        $clean = function ($key) use ($decoded) {
+            $val = trim((string) ($decoded[$key] ?? ''));
+            return strtolower($val) === 'null' ? '' : $val;
+        };
+
+        return [
+            'name'          => $clean('name'),
+            'email'         => $clean('email'),
+            'phone'         => $clean('phone'),
+            'address'       => $clean('address'),
+            'district'      => $clean('state'),
+            'delivery_area' => $clean('city'),
+            'postal_code'   => $clean('postal_code'),
+            'country'       => $clean('country'),
+        ];
+    }
+}
+
+if (!function_exists('format_courier_address')) {
+    /**
+     * Build a clean "Full Address, District" string for courier dispatch without duplicating the district.
+     */
+    function format_courier_address($shippingAddress): string
+    {
+        $ship = parse_shipping_address($shippingAddress);
+        $address = $ship['address'];
+        $district = $ship['district'];
+
+        if ($address !== '' && $district !== '') {
+            if (stripos($address, $district) === false) {
+                return $address . ', ' . $district;
+            }
+            return $address;
+        }
+
+        if ($address !== '') {
+            return $address;
+        }
+
+        if ($district !== '') {
+            return $district;
+        }
+
+        return $ship['delivery_area'] !== '' ? $ship['delivery_area'] : 'Dhaka';
+    }
+}
+
+if (!function_exists('district_search_aliases')) {
+    /**
+     * Return lowercase candidate names/aliases for matching Bangladesh districts against courier APIs.
+     */
+    function district_search_aliases(?string $district): array
+    {
+        $norm = strtolower(trim((string) $district));
+        if ($norm === '' || $norm === 'null') {
+            return [];
+        }
+
+        $aliasGroups = [
+            ['bagerhat', 'bagar hat', 'bagherhat'],
+            ['barishal', 'barisal'],
+            ['bogura', 'bogra', 'bogora'],
+            ['brahmanbaria', 'brahman bariya', 'b. baria', 'b baria'],
+            ['chapainawabganj', 'chapai nawabganj', 'nawabganj'],
+            ['chattogram', 'chittagong', 'chattagam'],
+            ["cox's bazar", 'coxs bazar', 'coxsbazar', 'koks bazar'],
+            ['cumilla', 'comilla', 'komilla'],
+            ['gaibandha', 'gaybanda'],
+            ['jashore', 'jessore', 'jessor'],
+            ['jhalokati', 'jhalakati', 'jhalokathi'],
+            ['jhenaidah', 'jhanaydah', 'jinaidah'],
+            ['joypurhat', 'jaipur hat', 'jaipurhat'],
+            ['khagrachhari', 'khagrachari'],
+            ['kishoreganj', 'kishorganj'],
+            ['kushtia', 'kushtiya'],
+            ['lakshmipur', 'laxmipur'],
+            ['lalmonirhat', 'lalmanir hat'],
+            ['moulvibazar', 'maulvi bazar', 'moulvi bazar'],
+            ['mymensingh', 'maimansingh'],
+            ['naogaon', 'naugaon'],
+            ['narail', 'naral'],
+            ['natore', 'nator'],
+            ['netrokona', 'netrakona'],
+            ['sylhet', 'silhat'],
+            ['tangail', 'tangayal'],
+        ];
+
+        $candidates = [$norm];
+        foreach ($aliasGroups as $group) {
+            if (in_array($norm, $group, true)) {
+                $candidates = array_merge($candidates, $group);
+                break;
+            }
+        }
+
+        return array_values(array_unique(array_filter($candidates)));
+    }
+}
