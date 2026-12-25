@@ -452,6 +452,7 @@ data-target=".home-banner2-target">
 													<optgroup label="{{ translate('Featured Homepage Sections') }}">
 														<option value="shop_by_category" {{ in_array((string)$val, ['shop_by_category', 'categories']) ? 'selected' : '' }}>🗂️ {{ translate('Shop by Category') }}</option>
 														<option value="new_arrivals" {{ (string)$val === 'new_arrivals' ? 'selected' : '' }}>⭐ {{ translate('New Arrivals') }}</option>
+														<option value="todays_deal" {{ (string)$val === 'todays_deal' ? 'selected' : '' }}>💥 {{ translate('Todays Deal') }}</option>
 														<option value="mega_deals" {{ in_array((string)$val, ['mega_deals', 'flash_deal']) ? 'selected' : '' }}>⚡ {{ translate('11.11 Mega Sale / Mega Deals') }}</option>
 														<option value="featured_products" {{ (string)$val === 'featured_products' ? 'selected' : '' }}>💎 {{ translate('Featured Products') }}</option>
 														<option value="best_selling" {{ (string)$val === 'best_selling' ? 'selected' : '' }}>🔥 {{ translate('Best Selling') }}</option>
@@ -710,6 +711,7 @@ data-target=".home-banner3-target">
 					<optgroup label="{{ translate('Featured Homepage Sections') }}">
 						<option value="shop_by_category">🗂️ {{ translate('Shop by Category') }}</option>
 						<option value="new_arrivals">⭐ {{ translate('New Arrivals') }}</option>
+						<option value="todays_deal">💥 {{ translate('Todays Deal') }}</option>
 						<option value="mega_deals">⚡ {{ translate('11.11 Mega Sale / Mega Deals') }}</option>
 						<option value="featured_products">💎 {{ translate('Featured Products') }}</option>
 						<option value="best_selling">🔥 {{ translate('Best Selling') }}</option>

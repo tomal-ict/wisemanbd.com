@@ -110,12 +110,25 @@ class SearchController extends Controller
             });
         }
 
+        if ($request->filled('todays_deal') && $request->todays_deal == 1) {
+            $products->where('todays_deal', 1);
+        }
+        if (($request->filled('new_arrival') && $request->new_arrival == 1) || ($request->filled('featured') && $request->featured == 1)) {
+            $products->where('featured', 1);
+        }
+        if ($request->filled('mega_deal') && $request->mega_deal == 1) {
+            $products->where('mega_deal', 1);
+        }
+
         switch ($sort_by) {
             case 'newest':
                 $products->orderBy('created_at', 'desc');
                 break;
             case 'oldest':
                 $products->orderBy('created_at', 'asc');
+                break;
+            case 'num_of_sale':
+                $products->orderBy('num_of_sale', 'desc');
                 break;
             case 'price-asc':
                 $products->orderByRaw("($effectivePriceSql) ASC");

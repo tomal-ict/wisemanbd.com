@@ -82,7 +82,7 @@
 
 
 	<script src="{{ static_asset('assets/js/vendors.js') }}" ></script>
-	<script src="{{ static_asset('assets/js/aiz-core.js') }}" ></script>
+	<script src="{{ static_asset('assets/js/aiz-core.js?v=20261225_01') }}" ></script>
 
     @yield('script')
 
@@ -141,22 +141,5 @@
             .aiz-main-content .btn-toolbar { float: none !important; flex-wrap: wrap; gap: 6px; }
         }
     </style>
-    <script>
-        (function () {
-            var prefetched = {};
-            document.addEventListener('pointerover', function (e) {
-                var a = e.target && e.target.closest ? e.target.closest('a') : null;
-                if (!a || !a.href || a.origin !== window.location.origin) return;
-                if (/\/(logout|destroy|delete|remove|ban|approve|reject|clear-cache|update)/i.test(a.pathname)) return;
-                if (a.getAttribute('data-toggle') || a.getAttribute('onclick') || prefetched[a.href]) return;
-                prefetched[a.href] = true;
-                var l = document.createElement('link');
-                l.rel = 'prefetch';
-                l.href = a.href;
-                l.as = 'document';
-                document.head.appendChild(l);
-            }, { passive: true });
-        })();
-    </script>
 </body>
 </html>

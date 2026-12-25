@@ -13,11 +13,14 @@ use App\Models\ProductTax;
 use App\Models\AttributeValue;
 use App\Models\Cart;
 use App\Models\Color;
+use App\Models\Review;
 use App\Models\User;
+use App\Models\Wishlist;
 use Auth;
 use Carbon\Carbon;
 use Combinations;
 use CoreComponentRepository;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Artisan;
 use Cache;
@@ -954,6 +957,41 @@ class ProductController extends Controller
     }
 
     /**
+     * Delete a single product and its dependent records inside a transaction.
+     */
+    private function deleteProductRecord(Product $product): bool
+    {
+        return (bool) DB::transaction(function () use ($product) {
+            $id = $product->id;
+
+            ProductTranslation::where('product_id', $id)->delete();
+            foreach ($product->stocks as $stock) {
+                $stock->delete();
+            }
+            SizeStock::where('product_id', $id)->delete();
+            ProductTax::where('product_id', $id)->delete();
+            FlashDealProduct::where('product_id', $id)->delete();
+            Wishlist::where('product_id', $id)->delete();
+            Review::where('product_id', $id)->delete();
+            Cart::where('product_id', $id)->delete();
+
+            return (bool) $product->delete();
+        });
+    }
+
+    /**
+     * Check whether the authenticated user is allowed to manage a product.
+     */
+    private function canManageProduct(Product $product): bool
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return false;
+        }
+        return in_array($user->user_type, ['admin', 'staff'], true) || (int) $product->user_id === (int) $user->id;
+    }
+
+    /**
      * Remove the specified resource from storage.
      *
      * @param  int  $id
@@ -961,35 +999,39 @@ class ProductController extends Controller
      */
     public function destroy($id)
     {
-        $product = Product::findOrFail($id);
-        foreach ($product->product_translations as $key => $product_translations) {
-            $product_translations->delete();
+        $product = Product::find($id);
+        if (!$product) {
+            flash(translate('Product not found or already deleted'))->warning();
+            return back();
         }
 
-        foreach ($product->stocks as $key => $stock) {
-            $stock->delete();
+        if (!$this->canManageProduct($product)) {
+            flash(translate('You do not have permission to delete this product'))->error();
+            return back();
         }
 
-        if(Product::destroy($id)){
-            Cart::where('product_id', $id)->delete();
-
+        if ($this->deleteProductRecord($product)) {
             flash(translate('Product has been deleted successfully'))->success();
-
-            Artisan::call('view:clear');
             Artisan::call('cache:clear');
+            return back();
+        }
 
-            return back();
-        }
-        else{
-            flash(translate('Something went wrong'))->error();
-            return back();
-        }
+        flash(translate('Something went wrong'))->error();
+        return back();
     }
 
-    public function bulk_product_delete(Request $request) {
-        if($request->id) {
+    public function bulk_product_delete(Request $request)
+    {
+        if ($request->id) {
+            $deleted = false;
             foreach ($request->id as $product_id) {
-                $this->destroy($product_id);
+                $product = Product::find($product_id);
+                if ($product && $this->canManageProduct($product) && $this->deleteProductRecord($product)) {
+                    $deleted = true;
+                }
+            }
+            if ($deleted) {
+                Artisan::call('cache:clear');
             }
         }
 
@@ -1006,7 +1048,7 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
 
-        if(Auth::user()->id == $product->user_id || Auth::user()->user_type == 'staff'){
+        if ($product && $this->canManageProduct($product)) {
             $product_new = $product->replicate();
             $product_new->slug = $product_new->slug.'-'.Str::random(5);
             $product_new->save();
@@ -1052,19 +1094,31 @@ class ProductController extends Controller
         return view('partials.product_select', compact('products'));
     }
 
+    /**
+     * Clear cached product feeds after a product status flag changes.
+     */
+    private function clearProductFlagCaches(): void
+    {
+        Cache::forget('todays_deal_products');
+        Cache::forget('featured_products');
+        Artisan::call('cache:clear');
+    }
+
     public function updateTodaysDeal(Request $request)
     {
         $product = Product::findOrFail($request->id);
-        $product->todays_deal = $request->status;
-        $product->save();
-        Cache::forget('todays_deal_products');
-        return 1;
+        $product->todays_deal = (int) $request->status;
+        if ($product->save()) {
+            $this->clearProductFlagCaches();
+            return 1;
+        }
+        return 0;
     }
 
     public function updatePublished(Request $request)
     {
         $product = Product::findOrFail($request->id);
-        $product->published = $request->status;
+        $product->published = (int) $request->status;
 
         if($product->added_by == 'seller' && addon_is_activated('seller_subscription')){
             $seller = $product->user->seller;
@@ -1073,14 +1127,17 @@ class ProductController extends Controller
             }
         }
 
-        $product->save();
-        return 1;
+        if ($product->save()) {
+            $this->clearProductFlagCaches();
+            return 1;
+        }
+        return 0;
     }
 
     public function updateProductApproval(Request $request)
     {
         $product = Product::findOrFail($request->id);
-        $product->approved = $request->approved;
+        $product->approved = (int) $request->approved;
 
         if($product->added_by == 'seller' && addon_is_activated('seller_subscription')){
             $seller = $product->user->seller;
@@ -1089,17 +1146,19 @@ class ProductController extends Controller
             }
         }
 
-        $product->save();
-        return 1;
+        if ($product->save()) {
+            $this->clearProductFlagCaches();
+            return 1;
+        }
+        return 0;
     }
 
     public function updateFeatured(Request $request)
     {
         $product = Product::findOrFail($request->id);
-        $product->featured = $request->status;
+        $product->featured = (int) $request->status;
         if($product->save()){
-            Artisan::call('view:clear');
-            Artisan::call('cache:clear');
+            $this->clearProductFlagCaches();
             return 1;
         }
         return 0;
@@ -1108,7 +1167,7 @@ class ProductController extends Controller
     public function updateMegaDeal(Request $request)
     {
         $product = Product::findOrFail($request->id);
-        $product->mega_deal = $request->status;
+        $product->mega_deal = (int) $request->status;
         if($product->save()){
             // Sync with active FlashDeal / Mega Sale if exists
             $flash_deal = \App\Models\FlashDeal::where('status', 1)->where('featured', 1)->first();
@@ -1116,7 +1175,7 @@ class ProductController extends Controller
                 $flash_deal = \App\Models\FlashDeal::where('status', 1)->first();
             }
             if ($flash_deal) {
-                if ($request->status == 1) {
+                if ((int) $request->status === 1) {
                     $fd_prod = \App\Models\FlashDealProduct::where('flash_deal_id', $flash_deal->id)
                         ->where('product_id', $product->id)
                         ->first();
@@ -1135,8 +1194,7 @@ class ProductController extends Controller
                 }
             }
 
-            Artisan::call('view:clear');
-            Artisan::call('cache:clear');
+            $this->clearProductFlagCaches();
             return 1;
         }
         return 0;

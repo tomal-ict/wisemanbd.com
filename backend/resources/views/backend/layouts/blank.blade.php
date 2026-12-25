@@ -34,7 +34,7 @@
 
     </div><!-- .aiz-main-wrapper -->
     <script src="{{ static_asset('assets/js/vendors.js') }}" ></script>
-    <script src="{{ static_asset('assets/js/aiz-core.js') }}" ></script>
+    <script src="{{ static_asset('assets/js/aiz-core.js?v=20261225_01') }}" ></script>
 
     @yield('script')
 

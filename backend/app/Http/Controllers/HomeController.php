@@ -42,7 +42,7 @@ class HomeController extends Controller
         $banner3_categories = $this->getHomeBannerCategories('home_banner3_categories');
 
         $todays_deal_products = Cache::rememberForever('todays_deal_products', function () {
-            return filter_products(Product::where('published', 1)->where('todays_deal', '1'))->get();            
+            return filter_products(Product::where('published', 1)->where('todays_deal', '1'))->latest()->get();
         });
        
 

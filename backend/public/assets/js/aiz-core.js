@@ -1077,7 +1077,6 @@ $.fn.toggleAttr = function (attr, attr1, attr2) {
                     cascade: true,
                     on: {
                         "ready.ft.table": function (e, ft) {
-                            AIZ.extra.deleteConfirm();
                             AIZ.plugins.bootstrapSelect("refresh");
                         },
                     },
@@ -1457,35 +1456,70 @@ $.fn.toggleAttr = function (attr, attr1, attr2) {
             });
         },
         deleteConfirm: function () {
-            $(".confirm-delete").click(function (e) {
-                e.preventDefault();
-                var url = $(this).data("href");
-                $("#delete-modal").modal("show");
-                $("#delete-link").attr("href", url);
-            });
+            $(document)
+                .off("click.aizConfirmDelete", ".confirm-delete")
+                .on("click.aizConfirmDelete", ".confirm-delete", function (e) {
+                    e.preventDefault();
+                    var url = $(this).attr("data-href") || $(this).data("href");
+                    if (!url) return;
+                    $("#delete-link")
+                        .removeClass("disabled")
+                        .removeData("deleting")
+                        .attr("href", url);
+                    $("#delete-modal").modal("show");
+                });
 
-            $(".confirm-cancel").click(function (e) {
-                e.preventDefault();
-                var url = $(this).data("href");
-                $("#cancel-modal").modal("show");
-                $("#cancel-link").attr("href", url);
-            });
+            $(document)
+                .off("click.aizDeleteLink", "#delete-link")
+                .on("click.aizDeleteLink", "#delete-link", function (e) {
+                    var href = $(this).attr("href");
+                    if (!href || href === "#" || $(this).data("deleting")) {
+                        e.preventDefault();
+                        return;
+                    }
+                    $(this).data("deleting", true).addClass("disabled");
+                });
 
-            $(".confirm-complete").click(function (e) {
-                e.preventDefault();
-                var url = $(this).data("href");
-                $("#complete-modal").modal("show");
-                $("#comfirm-link").attr("href", url);
-            });
+            $(document)
+                .off("hidden.bs.modal.aizDeleteModal", "#delete-modal")
+                .on("hidden.bs.modal.aizDeleteModal", "#delete-modal", function () {
+                    $("#delete-link")
+                        .removeClass("disabled")
+                        .removeData("deleting")
+                        .attr("href", "#");
+                });
 
-            $(".confirm-alert").click(function (e) {
-                e.preventDefault();
-                var url = $(this).data("href");
-                var target = $(this).data("target");
-                $(target).modal("show");
-                $(target).find(".comfirm-link").attr("href", url);
-                $("#comfirm-link").attr("href", url);
-            });
+            $(document)
+                .off("click.aizConfirmCancel", ".confirm-cancel")
+                .on("click.aizConfirmCancel", ".confirm-cancel", function (e) {
+                    e.preventDefault();
+                    var url = $(this).attr("data-href") || $(this).data("href");
+                    if (!url) return;
+                    $("#cancel-link").attr("href", url);
+                    $("#cancel-modal").modal("show");
+                });
+
+            $(document)
+                .off("click.aizConfirmComplete", ".confirm-complete")
+                .on("click.aizConfirmComplete", ".confirm-complete", function (e) {
+                    e.preventDefault();
+                    var url = $(this).attr("data-href") || $(this).data("href");
+                    if (!url) return;
+                    $("#comfirm-link").attr("href", url);
+                    $("#complete-modal").modal("show");
+                });
+
+            $(document)
+                .off("click.aizConfirmAlert", ".confirm-alert")
+                .on("click.aizConfirmAlert", ".confirm-alert", function (e) {
+                    e.preventDefault();
+                    var url = $(this).attr("data-href") || $(this).data("href");
+                    var target = $(this).attr("data-target") || $(this).data("target");
+                    if (!url || !target) return;
+                    $(target).find(".comfirm-link").attr("href", url);
+                    $("#comfirm-link").attr("href", url);
+                    $(target).modal("show");
+                });
         },
         bytesToSize: function (bytes) {
             var sizes = ["Bytes", "KB", "MB", "GB", "TB"];

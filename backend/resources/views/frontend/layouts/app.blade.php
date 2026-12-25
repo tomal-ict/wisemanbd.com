@@ -294,7 +294,7 @@
     @if (addon_is_activated('otp_system'))
         <script src="{{ static_asset('assets/js/intlTelInput.js') }}"></script>
     @endif
-    <script src="{{ static_asset('assets/js/aiz-core.js?v=20261208_01') }}"></script>
+    <script src="{{ static_asset('assets/js/aiz-core.js?v=20261225_01') }}"></script>
     
     
     
@@ -1002,7 +1002,7 @@
         if (a.origin !== window.location.origin) return false;
         if (a.hash && a.pathname === window.location.pathname && a.search === window.location.search) return false;
         if (/^mailto:|^tel:|^javascript:/i.test(a.getAttribute('href') || '')) return false;
-        if (/\/(logout|admin|cart|checkout|aiz-uploader|clear-cache|delete|destroy|remove)/i.test(a.pathname)) return false;
+        if (/\/(logout|admin|cart|cartupdate|cartdelete|checkout|aiz-uploader|clear-cache|cache-cache|delete|destroy|remove|duplicate|seller|dashboard|addresses|orders|purchase_history|wishlists|wallet|payment|social-login|verification|incomplete-order)/i.test(a.pathname)) return false;
         return !prefetched[a.href];
     }
     function doPrefetch(url) {

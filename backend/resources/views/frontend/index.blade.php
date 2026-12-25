@@ -809,6 +809,11 @@
         $hb3 = $resolveBannerGroup('home_banner3_images', 'home_banner3_links');
         $hb1Rendered = false;
         $hb2Rendered = false;
+        $has_configured_todays_deal = in_array('todays_deal', $home_sections, true);
+        $todaysDealRendered = false;
+        $todaysDealCollection = (isset($todays_deal_products) && $todays_deal_products instanceof \Illuminate\Support\Collection)
+            ? $todays_deal_products
+            : filter_products(\App\Models\Product::where('published', 1)->where('todays_deal', 1))->latest()->get();
     @endphp
 
     @foreach($home_sections as $section_key)
@@ -846,73 +851,38 @@
             @endif
 
         @elseif($section_key === 'new_arrivals')
-            {{-- New Arrivals (Dynamic Products + Swipe/Drag Scroll) --}}
+            {{-- New Arrivals (Only published products with New Arrival / featured = 1 enabled) --}}
             @php
-                $new_products = filter_products(\App\Models\Product::where('published', 1)->latest())->take(15)->get();
+                $new_products = filter_products(\App\Models\Product::where('published', 1)->where('featured', 1))->latest()->take(24)->get();
             @endphp
-            @if($new_products->count() > 0)
-            <div class="wrap">
-                <section class="sec">
-                    <div class="sechead">
-                        <div>
-                            <h2 class="stitle">New Arrivals</h2>
-                            <p class="stag">Fresh cuts just added to the collection</p>
-                        </div>
-                        <a class="vall" href="{{ route('search') }}">View all &rarr;</a>
-                    </div>
-                    <div class="track" id="t-new">
-                        @foreach($new_products as $product)
-                            @php
-                                $has_discount = discount_in_percentage($product) > 0;
-                                $pb_has_options = (count(json_decode($product->colors)) > 0)
-                                    || ($product->choice_options != null && count(json_decode($product->choice_options)) > 0)
-                                    || ($product->sizes != null && is_array(json_decode($product->sizes, true)) && count(json_decode($product->sizes, true)) > 0);
-                                $product_sizes = ($product->sizes != null && is_array(json_decode($product->sizes, true))) ? json_decode($product->sizes, true) : [];
-                            @endphp
-                            <article class="pcard" data-url="{{ route('product', $product->slug) }}">
-                                <div class="pimg">
-                                    <a href="{{ route('product', $product->slug) }}">
-                                        <img src="{{ uploaded_asset($product->thumbnail_img) }}" alt="{{ $product->getTranslation('name') }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder.jpg') }}';" draggable="false">
-                                    </a>
-                                    @if($has_discount)
-                                        <span class="badge-disc">{{ discount_in_percentage($product) }}% OFF</span>
-                                    @endif
-                                    <button type="button" class="wish" onclick="event.stopPropagation(); addToWishList({{ $product->id }})" aria-label="Wishlist" title="{{ translate('Add to wishlist') }}">
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                                    </button>
-                                </div>
-                                <div class="pbody">
-                                    <h3>
-                                        <a href="{{ route('product', $product->slug) }}" title="{{ $product->getTranslation('name') }}">
-                                            {{ Str::limit($product->getTranslation('name'), 45) }}
-                                        </a>
-                                    </h3>
-                                    <div class="price">
-                                        <b>{{ home_discounted_base_price($product) }}</b>
-                                        @if(home_base_price($product) != home_discounted_base_price($product))
-                                            <s>{{ home_base_price($product) }}</s>
-                                        @endif
-                                    </div>
-                                    <div class="sizes">
-                                        @if(!empty($product_sizes))
-                                            @foreach(array_slice($product_sizes, 0, 5) as $size)
-                                                <span>{{ $size }}</span>
-                                            @endforeach
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="actions">
-                                    <button type="button" class="cartbtn" onclick="event.stopPropagation(); addToCartDirect({{ $product->id }}, {{ $pb_has_options ? 'true' : 'false' }})" aria-label="Add to cart" title="{{ translate('Add to cart') }}">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
-                                    </button>
-                                    <button type="button" class="buy" onclick="event.stopPropagation(); buyNowDirect({{ $product->id }}, {{ $pb_has_options ? 'true' : 'false' }})">Buy Now &rarr;</button>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </section>
-            </div>
+            @include('frontend.partials.wiseman_product_track_section', [
+                'products'   => $new_products,
+                'title'      => 'New Arrivals',
+                'subtitle'   => 'Fresh cuts just added to the collection',
+                'viewAllUrl' => route('search', ['new_arrival' => 1]),
+                'trackId'    => 't-new',
+            ])
+
+            @if(!$has_configured_todays_deal && !$todaysDealRendered && $todaysDealCollection->count() > 0)
+                @php $todaysDealRendered = true; @endphp
+                @include('frontend.partials.wiseman_product_track_section', [
+                    'products'   => $todaysDealCollection->take(24),
+                    'title'      => 'Todays Deal',
+                    'subtitle'   => 'Special daily picks for you',
+                    'viewAllUrl' => route('search', ['todays_deal' => 1]),
+                    'trackId'    => 't-todays-deal',
+                ])
             @endif
+
+        @elseif($section_key === 'todays_deal')
+            @php $todaysDealRendered = true; @endphp
+            @include('frontend.partials.wiseman_product_track_section', [
+                'products'   => $todaysDealCollection->take(24),
+                'title'      => 'Todays Deal',
+                'subtitle'   => 'Special daily picks for you',
+                'viewAllUrl' => route('search', ['todays_deal' => 1]),
+                'trackId'    => 't-todays-deal',
+            ])
 
         @elseif($section_key === 'mega_deals' || $section_key === 'flash_deal')
             {{-- Mega Deals / Flash Sale Section (With Real-Time Countdown Timer) --}}
@@ -1173,7 +1143,7 @@
                 @php
                     $cat_prod_ids = \App\Utility\CategoryUtility::children_ids($cat_model->id);
                     $cat_prod_ids[] = $cat_model->id;
-                    $cat_products = filter_products(\App\Models\Product::where('published', 1)->whereIn('cat_prod_ids', $cat_prod_ids))->latest()->take(8)->get();
+                    $cat_products = filter_products(\App\Models\Product::where('published', 1)->whereIn('category_id', $cat_prod_ids))->latest()->take(8)->get();
                     if($cat_products->isEmpty()){
                         $cat_products = filter_products(\App\Models\Product::where('published', 1)->where('category_id', $cat_model->id))->latest()->take(8)->get();
                     }
@@ -1274,6 +1244,16 @@
             @endif
         @endif
     @endforeach
+
+    @if(!$todaysDealRendered && $todaysDealCollection->count() > 0)
+        @include('frontend.partials.wiseman_product_track_section', [
+            'products'   => $todaysDealCollection->take(24),
+            'title'      => 'Todays Deal',
+            'subtitle'   => 'Special daily picks for you',
+            'viewAllUrl' => route('search', ['todays_deal' => 1]),
+            'trackId'    => 't-todays-deal',
+        ])
+    @endif
 
     @if(!$hb1Rendered && count($hb1) > 0)
         <div class="wrap">

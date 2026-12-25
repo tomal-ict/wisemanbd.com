@@ -35,7 +35,7 @@
                     <th data-breakpoints="lg">{{ translate('Level') }}</th>
                     <th data-breakpoints="lg">{{translate('Banner')}}</th>
                     <th data-breakpoints="lg">{{translate('Icon')}}</th>
-                    <th data-breakpoints="lg">{{translate('Featured')}}</th>
+                    <th data-breakpoints="lg">{{translate('Featured View')}}</th>
                     <th data-breakpoints="lg">{{translate('Commission')}}</th>
                     <th width="10%" class="text-right">{{translate('Options')}}</th>
                 </tr>
