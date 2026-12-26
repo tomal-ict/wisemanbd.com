@@ -35,6 +35,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin']], function(
     Route::get('/products/admin/{id}/edit', 'ProductController@admin_product_edit')->name('products.admin.edit');
     Route::get('/products/seller/{id}/edit', 'ProductController@seller_product_edit')->name('products.seller.edit');
     Route::post('/products/todays_deal', 'ProductController@updateTodaysDeal')->name('products.todays_deal');
+    Route::post('/products/new_arrival', 'ProductController@updateNewArrival')->name('products.new_arrival');
     Route::post('/products/featured', 'ProductController@updateFeatured')->name('products.featured');
     Route::post('/products/mega_deal', 'ProductController@updateMegaDeal')->name('products.mega_deal');
     Route::post('/products/approved', 'ProductController@updateProductApproval')->name('products.approved');

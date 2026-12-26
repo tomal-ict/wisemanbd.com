@@ -3,16 +3,46 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use App;
 
 class Product extends Model {
 
     protected $fillable = [
         'name', 'added_by', 'user_id', 'category_id', 'brand_id', 'video_provider', 'video_link', 'unit_price',
-        'purchase_price', 'unit', 'slug', 'colors', 'choice_options', 'variations', 'thumbnail_img', 'meta_title', 'meta_description','shortdescription'
+        'purchase_price', 'unit', 'slug', 'colors', 'choice_options', 'variations', 'thumbnail_img', 'meta_title', 'meta_description','shortdescription',
+        'featured', 'new_arrival', 'todays_deal', 'mega_deal'
     ];
 
     protected $with = ['product_translations', 'taxes'];
+
+    /**
+     * Ensure the new_arrival column exists on products (safe fallback before migrations run).
+     */
+    public static function ensureNewArrivalColumn(): void
+    {
+        static $checked = false;
+        if ($checked) {
+            return;
+        }
+        $checked = true;
+
+        try {
+            if (Schema::hasTable('products') && !Schema::hasColumn('products', 'new_arrival')) {
+                Schema::table('products', function (Blueprint $table) {
+                    $table->boolean('new_arrival')->default(false)->after('featured');
+                });
+                DB::table('products')->where('featured', 1)->update([
+                    'new_arrival' => 1,
+                    'featured'    => 0,
+                ]);
+            }
+        } catch (\Throwable $e) {
+            // Safe no-op if schema cannot be altered dynamically
+        }
+    }
 
     public function getTranslation($field = '', $lang = false) {
         $lang = $lang == false ? App::getLocale() : $lang;

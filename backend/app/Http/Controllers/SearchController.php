@@ -113,7 +113,11 @@ class SearchController extends Controller
         if ($request->filled('todays_deal') && $request->todays_deal == 1) {
             $products->where('todays_deal', 1);
         }
-        if (($request->filled('new_arrival') && $request->new_arrival == 1) || ($request->filled('featured') && $request->featured == 1)) {
+        if ($request->filled('new_arrival') && $request->new_arrival == 1) {
+            Product::ensureNewArrivalColumn();
+            $products->where('new_arrival', 1);
+        }
+        if ($request->filled('featured') && $request->featured == 1) {
             $products->where('featured', 1);
         }
         if ($request->filled('mega_deal') && $request->mega_deal == 1) {

@@ -570,6 +570,27 @@
                                     <label class="col-md-6 col-from-label">{{translate('Status')}}</label>
                                     <div class="col-md-6">
                                         <label class="aiz-switch aiz-switch-success mb-0">
+                                            <input type="checkbox" name="new_arrival" value="1" @if($product->new_arrival == 1) checked @endif>
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0 h6">{{translate('Featured Product')}}</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="col-md-6 col-from-label">{{translate('Status')}}</label>
+                                    <div class="col-md-6">
+                                        <label class="aiz-switch aiz-switch-success mb-0">
                                             <input type="checkbox" name="featured" value="1" @if($product->featured == 1) checked @endif>
                                             <span></span>
                                         </label>

@@ -809,6 +809,7 @@
         $hb3 = $resolveBannerGroup('home_banner3_images', 'home_banner3_links');
         $hb1Rendered = false;
         $hb2Rendered = false;
+        \App\Models\Product::ensureNewArrivalColumn();
         $has_configured_todays_deal = in_array('todays_deal', $home_sections, true);
         $todaysDealRendered = false;
         $todaysDealCollection = (isset($todays_deal_products) && $todays_deal_products instanceof \Illuminate\Support\Collection)
@@ -851,9 +852,9 @@
             @endif
 
         @elseif($section_key === 'new_arrivals')
-            {{-- New Arrivals (Only published products with New Arrival / featured = 1 enabled) --}}
+            {{-- New Arrivals (Only published products with New Arrival = 1 enabled) --}}
             @php
-                $new_products = filter_products(\App\Models\Product::where('published', 1)->where('featured', 1))->latest()->take(24)->get();
+                $new_products = filter_products(\App\Models\Product::where('published', 1)->where('new_arrival', 1))->latest()->get();
             @endphp
             @include('frontend.partials.wiseman_product_track_section', [
                 'products'   => $new_products,
@@ -991,71 +992,23 @@
             @endif
 
         @elseif($section_key === 'featured_products')
-            {{-- Featured Products Grid (With View All) --}}
+            {{-- Featured Products Grid (Only published products with Featured Product = 1 enabled) --}}
             @php
-                $featured_products = filter_products(\App\Models\Product::where('published', 1)->where('featured', 1))->latest()->take(8)->get();
-                if($featured_products->isEmpty()){
-                    $featured_products = filter_products(\App\Models\Product::where('published', 1))->latest()->take(8)->get();
-                }
+                $featured_products = filter_products(\App\Models\Product::where('published', 1)->where('featured', 1))->latest()->get();
             @endphp
             @if($featured_products->count() > 0)
             <div class="wrap">
-                <section class="sec">
+                <section class="sec" id="sec-featured">
                     <div class="sechead">
                         <div>
                             <h2 class="stitle">Featured Products</h2>
                             <p class="stag">Handpicked styles, just for you</p>
                         </div>
-                        <a class="vall" href="{{ route('search') }}">View all &rarr;</a>
+                        <a class="vall" href="{{ route('search', ['featured' => 1]) }}">View all &rarr;</a>
                     </div>
                     <div class="bgrid">
                         @foreach($featured_products as $product)
-                            @php
-                                $has_discount = discount_in_percentage($product) > 0;
-                                $pb_has_options = (count(json_decode($product->colors)) > 0)
-                                    || ($product->choice_options != null && count(json_decode($product->choice_options)) > 0)
-                                    || ($product->sizes != null && is_array(json_decode($product->sizes, true)) && count(json_decode($product->sizes, true)) > 0);
-                                $product_sizes = ($product->sizes != null && is_array(json_decode($product->sizes, true))) ? json_decode($product->sizes, true) : [];
-                            @endphp
-                            <article class="pcard" data-url="{{ route('product', $product->slug) }}">
-                                <div class="pimg">
-                                    <a href="{{ route('product', $product->slug) }}">
-                                        <img src="{{ uploaded_asset($product->thumbnail_img) }}" alt="{{ $product->getTranslation('name') }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder.jpg') }}';" draggable="false">
-                                    </a>
-                                    @if($has_discount)
-                                        <span class="badge-disc">{{ discount_in_percentage($product) }}% OFF</span>
-                                    @endif
-                                    <button type="button" class="wish" onclick="event.stopPropagation(); addToWishList({{ $product->id }})" aria-label="Wishlist">
-                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 0L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                                    </button>
-                                </div>
-                                <div class="pbody">
-                                    <h3>
-                                        <a href="{{ route('product', $product->slug) }}" title="{{ $product->getTranslation('name') }}">
-                                            {{ Str::limit($product->getTranslation('name'), 45) }}
-                                        </a>
-                                    </h3>
-                                    <div class="price">
-                                        <b>{{ home_discounted_base_price($product) }}</b>
-                                        @if(home_base_price($product) != home_discounted_base_price($product))
-                                            <s>{{ home_base_price($product) }}</s>
-                                        @endif
-                                    </div>
-                                    <div class="sizes">
-                                        @if(!empty($product_sizes))
-                                            @foreach(array_slice($product_sizes, 0, 5) as $size)
-                                                <span>{{ $size }}</span>
-                                            @endforeach
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="actions">
-                                    <button type="button" class="cartbtn" onclick="event.stopPropagation(); addToCartDirect({{ $product->id }}, {{ $pb_has_options ? 'true' : 'false' }})" aria-label="Add to cart">
-                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
-                                    </button>
-                                    <button type="button" class="buy" onclick="event.stopPropagation(); buyNowDirect({{ $product->id }}, {{ $pb_has_options ? 'true' : 'false' }})">Buy Now &rarr;</button>
-                                </div>
-                            </article>
+                            @include('frontend.partials.wiseman_product_card', ['product' => $product])
                         @endforeach
                     </div>
                 </section>

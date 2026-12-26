@@ -291,6 +291,8 @@ class StorefrontController extends Controller
                 ];
             })->values();
 
+        Product::ensureNewArrivalColumn();
+
         $featuredProducts = filter_products(
             Product::where('published', 1)->where('featured', '1')
         )->latest()->limit(12)->get()->map(function ($p) {
@@ -310,7 +312,7 @@ class StorefrontController extends Controller
         })->values();
 
         $newArrivals = filter_products(
-            Product::where('published', 1)
+            Product::where('published', 1)->where('new_arrival', 1)
         )->latest()->limit(12)->get()->map(function ($p) {
             return $this->formatProductCard($p);
         })->values();

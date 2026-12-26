@@ -101,6 +101,7 @@
                             <th data-breakpoints="lg">{{translate('Approved')}}</th>
                         @endif
                         <th data-breakpoints="lg">{{translate('New Arrival')}}</th>
+                        <th data-breakpoints="lg">{{translate('Featured Product')}}</th>
                         <th data-breakpoints="lg">{{translate('11.11 Mega Sale')}}</th>
                         <th data-breakpoints="sm" class="text-right">{{translate('Options')}}</th>
                     </tr>
@@ -175,6 +176,12 @@
                                 </label>
                             </td>
                         @endif
+                        <td>
+                            <label class="aiz-switch aiz-switch-success mb-0">
+                                <input onchange="update_new_arrival(this)" value="{{ $product->id }}" type="checkbox" <?php if ($product->new_arrival == 1) echo "checked"; ?> >
+                                <span class="slider round"></span>
+                            </label>
+                        </td>
                         <td>
                             <label class="aiz-switch aiz-switch-success mb-0">
                                 <input onchange="update_featured(this)" value="{{ $product->id }}" type="checkbox" <?php if ($product->featured == 1) echo "checked"; ?> >
@@ -294,6 +301,23 @@
             }, function(data){
                 if(data == 1){
                     AIZ.plugins.notify('success', '{{ translate('Product approval update successfully') }}');
+                }
+                else{
+                    AIZ.plugins.notify('danger', '{{ translate('Something went wrong') }}');
+                }
+            });
+        }
+
+        function update_new_arrival(el){
+            if(el.checked){
+                var status = 1;
+            }
+            else{
+                var status = 0;
+            }
+            $.post('{{ route('products.new_arrival') }}', {_token:'{{ csrf_token() }}', id:el.value, status:status}, function(data){
+                if(data == 1){
+                    AIZ.plugins.notify('success', '{{ translate('New Arrival products updated successfully') }}');
                 }
                 else{
                     AIZ.plugins.notify('danger', '{{ translate('Something went wrong') }}');

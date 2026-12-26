@@ -34,6 +34,7 @@ class ProductController extends Controller
      */
     public function admin_products(Request $request)
     {
+        Product::ensureNewArrivalColumn();
         CoreComponentRepository::instantiateShopRepository();
 
         $type = 'In House';
@@ -68,6 +69,7 @@ class ProductController extends Controller
      */
     public function seller_products(Request $request)
     {
+        Product::ensureNewArrivalColumn();
         $col_name = null;
         $query = null;
         $seller_id = null;
@@ -98,6 +100,7 @@ class ProductController extends Controller
 
     public function all_products(Request $request)
     {
+        Product::ensureNewArrivalColumn();
         $col_name = null;
         $query = null;
         $seller_id = null;
@@ -350,6 +353,10 @@ class ProductController extends Controller
         if ($request->has('cash_on_delivery')) {
             $product->cash_on_delivery = 1;
         }
+        Product::ensureNewArrivalColumn();
+        if ($request->has('new_arrival')) {
+            $product->new_arrival = 1;
+        }
         if ($request->has('featured')) {
             $product->featured = 1;
         }
@@ -556,6 +563,7 @@ class ProductController extends Controller
      */
      public function admin_product_edit(Request $request, $id)
      {
+        Product::ensureNewArrivalColumn();
         CoreComponentRepository::initializeCache();
 
         $product = Product::findOrFail($id);
@@ -580,6 +588,7 @@ class ProductController extends Controller
      */
     public function seller_product_edit(Request $request, $id)
     {
+        Product::ensureNewArrivalColumn();
         $product = Product::findOrFail($id);
         if($product->digital == 1) {
             return redirect('digitalproducts/' . $id . '/edit');
@@ -599,11 +608,13 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
+        Product::ensureNewArrivalColumn();
         $product                    = Product::findOrFail($id);
         $product->category_id       = $request->category_id;
         $product->brand_id          = $request->brand_id;
         $product->barcode           = $request->barcode;
         $product->cash_on_delivery = 0;
+        $product->new_arrival = 0;
         $product->featured = 0;
         $product->todays_deal = 0;
         $product->is_quantity_multiplied = 0;
@@ -688,6 +699,10 @@ class ProductController extends Controller
         }
         if ($request->has('cash_on_delivery')) {
             $product->cash_on_delivery = 1;
+        }
+
+        if ($request->has('new_arrival')) {
+            $product->new_arrival = 1;
         }
 
         if ($request->has('featured')) {
@@ -1146,6 +1161,18 @@ class ProductController extends Controller
             }
         }
 
+        if ($product->save()) {
+            $this->clearProductFlagCaches();
+            return 1;
+        }
+        return 0;
+    }
+
+    public function updateNewArrival(Request $request)
+    {
+        Product::ensureNewArrivalColumn();
+        $product = Product::findOrFail($request->id);
+        $product->new_arrival = (int) $request->status;
         if ($product->save()) {
             $this->clearProductFlagCaches();
             return 1;
